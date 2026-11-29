@@ -80,6 +80,7 @@
     "colores": { "principal": "#ffc94a", "secundario": "#f08a24" },
     "cuadro": { "fondo": "img/t-cf-bg.jpg", "logo": "img/t-cf-logo.png", "tamanoLogo": 70, "posicionLogo": "centro", "oscurecer": 0 },
     "imagenDisco": "img/itch-chronofish.png",
+    "disco": "img/disco-chronofish.webp",
     "trailer": { "url": "https://www.youtube.com/watch?v=g6t-Ix3g1V0", "titulo": "Release Trailer", "miniatura": "img/yt-g6t-Ix3g1V0.jpg" },
     "descripcion": "Un pez viajero en el tiempo que no puede atacar: solo esquivar y hacer parry. La demo transcurre en un templo azteca y termina con el jefe Kukulkán, la serpiente emplumada.",
     "papel": "Pixel artist y artista general del juego",
