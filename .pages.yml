@@ -71,8 +71,13 @@ content:
       - name: cuadro
         label: Cuadro del menú
         type: object
-        description: El cuadrado que se ve en la cuadrícula. Fondo sin logo + logo PNG transparente encima.
+        description: El cuadrado que se ve en la cuadrícula. Fondo sin logo + logo PNG transparente encima, o un cuadro completo hecho con la plantilla.
         fields:
+          - name: completo
+            label: Cuadro completo (plantilla)
+            type: image
+            description: PNG cuadrado de 1200x1200 hecho con la plantilla de cuadros. Si lo subes, sustituye al fondo y al logo.
+            options: { media: imagenes }
           - name: fondo
             label: Imagen de fondo
             type: image
@@ -107,6 +112,11 @@ content:
         label: Disco completo (plantilla)
         type: image
         description: PNG cuadrado del disco entero hecho con la plantilla de Photoshop (sin la capa del centro ni las guías). Si lo subes, sustituye al disco automático.
+        options: { media: imagenes }
+      - name: manual
+        label: Manual completo (plantilla)
+        type: image
+        description: PNG de 1140x1260 hecho con la plantilla de manuales. Si lo subes, sustituye al manual automático del estuche.
         options: { media: imagenes }
       - name: trailer
         label: Tráiler
