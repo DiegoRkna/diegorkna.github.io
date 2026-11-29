@@ -11,7 +11,7 @@
 :root{
   color-scheme: light;
   --bg:#ebebeb; --bg-hi:#f7f7f7; --tile:#f3f3f3; --white:#ffffff;
-  --ink:#2f3134; --muted:#8b8e93; --line:#dedfe1;
+  --ink:#2f3134; --muted:#8b8e93; --line:#dedfe1; --grid:rgba(0,0,0,.08);
   --sel:#14c0e8; --sel-soft:#9ee9fa;
   --surface-1:#f5f6f7; --surface-2:#efeff0; --surface-3:#f2f2f3; --surface-hover:#e4e5e7; --card:#ffffff;
   --edge:#e1e2e4; --hl:rgba(255,255,255,.9); --dot:#d3d4d7; --link:#0a8fb5; --overlay:rgba(235,235,235,.86);
@@ -20,13 +20,18 @@
   --f-body:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
 *{box-sizing:border-box}
-html,body{background:var(--bg)}
-body{color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55;
-  background:radial-gradient(1200px 700px at 50% 30%,var(--bg-hi),var(--bg) 75%) fixed;
+html{background:radial-gradient(1200px 700px at 50% 30%,var(--bg-hi),var(--bg) 75%) fixed var(--bg)}
+body{color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55;background:none;
   padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px));
   padding-block:20px 36px;min-height:100%}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg-hi)}
 body.locked{overflow:hidden}
+/* cuadrícula de fondo que se desliza muy despacio, como en los menús de DS */
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:34px 34px;animation:grid-move 14s linear infinite;
+  -webkit-mask:radial-gradient(130% 100% at 50% 40%,rgba(0,0,0,.55),#000 75%);mask:radial-gradient(130% 100% at 50% 40%,rgba(0,0,0,.7),#000 75%)}
+@keyframes grid-move{to{background-position:34px 34px}}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--sel);outline-offset:3px}
 a{color:var(--link)}
@@ -397,7 +402,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 :root[data-mode="dark"]{
   color-scheme: dark;
   --bg:#2b2c30; --bg-hi:#35373c; --tile:#3b3d42; --white:#33353a;
-  --ink:#eceef2; --muted:#a3a8b0; --line:#474a50;
+  --ink:#eceef2; --muted:#a3a8b0; --line:#474a50; --grid:rgba(255,255,255,.065);
   --sel:#1bc7ee; --sel-soft:#0f8fb0;
   --surface-1:#2f3135; --surface-2:#41444a; --surface-3:#3d4045; --surface-hover:#4b4f56; --card:#383a3f;
   --edge:#4a4d53; --hl:rgba(255,255,255,.06); --dot:#55585e; --link:#57d3f2; --overlay:rgba(36,37,41,.88);
