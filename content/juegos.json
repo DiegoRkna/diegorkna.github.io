@@ -145,7 +145,7 @@
     "publisher": "",
     "plataformas": "",
     "colores": { "principal": "#5aa8ff", "secundario": "#2f5fd8" },
-    "cuadro": { "fondo": "img/t-lot-bg.jpg", "logo": "img/t-lot-logo.png", "tamanoLogo": 62, "posicionLogo": "centro", "oscurecer": 0 },
+    "cuadro": { "completo": "img/cuadro-lightontime.webp", "fondo": "img/t-lot-bg.jpg", "logo": "img/t-lot-logo.png", "tamanoLogo": 62, "posicionLogo": "centro", "oscurecer": 0 },
     "imagenDisco": "img/itch-lightontime.png",
     "disco": "img/disco-lightontime.webp",
     "trailer": { "url": "https://www.youtube.com/watch?v=GyDNhcqSBAo", "titulo": "Gameplay de la comunidad", "miniatura": "img/yt-GyDNhcqSBAo.jpg" },
