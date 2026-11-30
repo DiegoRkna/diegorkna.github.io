@@ -739,7 +739,7 @@ function dressBox(i){
 const ease='cubic-bezier(.2,.7,.2,1)';
 const anim=(el,kf,dur,e=ease)=>el.animate(kf,{duration:dur,easing:e,fill:'forwards'}).finished;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-function clearAnims(){[fly,box,lid].forEach(el=>el.getAnimations().forEach(a=>a.cancel()))}
+function clearAnims(){[stage,fly,box,lid].forEach(el=>el.getAnimations().forEach(a=>a.cancel()))}
 const TILT='translateZ(0px) rotateY(-22deg) rotateX(8deg)', OPEN='translateZ(0px) rotateY(-6deg) rotateX(3deg)';
 
 /* ---------- ficha ---------- */
@@ -789,7 +789,7 @@ async function insertDisc(g){
   const cx = vw/2 - size/2, cy = vh/2 - size/2 - big*.08, k = big / size;
   tone([523,659,784],.06);
   // 1) sale del estuche hacia el centro y crece mientras el estuche se desvanece
-  anim(fly,[{opacity:1},{opacity:0}],420);
+  anim(stage,[{opacity:1},{opacity:0}],420);   // se desvanece el escenario, no la caja: si la caja 3D tiene opacidad, el navegador la aplana y se ve su cara trasera
   await anim(d,[{transform:`translate(${x0}px,${y0}px) scale(1)`},{transform:`translate(${cx}px,${cy}px) scale(${k})`}],560,'cubic-bezier(.3,.6,.2,1)');
   // 2) empieza a girar, coge velocidad y, sin frenar, entra en la ranura
   const spinning = anim(spin,[{transform:'rotate(0deg)'},{transform:'rotate(1260deg)'}],900,'cubic-bezier(.45,0,1,1)');
