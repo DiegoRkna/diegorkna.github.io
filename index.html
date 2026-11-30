@@ -418,6 +418,10 @@ html,body{transition:background-color .3s ease}
 .mode svg{width:15px;height:15px;position:relative;z-index:1}
 .mode::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--white);
   box-shadow:0 1px 3px rgba(0,0,0,.25),0 0 0 1px var(--line);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+/* iconos de arriba en modo oscuro: todos del mismo azul que la luna; los trazos blancos interiores pasan al color del botón */
+:root[data-mode="dark"] .ico svg [fill]:not([fill="none"]):not([fill="#fff"]){fill:var(--sel)}
+:root[data-mode="dark"] .ico svg [stroke]:not([stroke="#fff"]){stroke:var(--sel)}
+:root[data-mode="dark"] .ico svg [stroke="#fff"]{stroke:var(--white)}
 /* estuche en modo oscuro: caras interiores y laterales en gris carbón para que no asomen rectángulos blancos */
 :root[data-mode="dark"] .f-left,:root[data-mode="dark"] .f-right{background:linear-gradient(90deg,#46484d,#2e3034)}
 :root[data-mode="dark"] .f-top,:root[data-mode="dark"] .f-bottom{background:linear-gradient(180deg,#4a4c51,#303236)}
