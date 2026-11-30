@@ -246,10 +246,11 @@ a.ico{text-decoration:none;color:inherit}
     rgba(255,255,255,.28) 56.5% 61%,rgba(170,175,180,.7) 61.5% 63%,rgba(255,255,255,.4) 63.5% 92%,rgba(170,175,180,.7) 92.5% 94%,rgba(255,255,255,.45) 94.5% 98%,rgba(150,155,160,.9) 98.5% 100%)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .f-back{width:var(--w);height:var(--h);transform:rotateY(180deg) translateZ(calc(var(--d) / 2));border-radius:calc(var(--w) * .082);background:#f1f1f1;box-shadow:inset 0 0 0 1px var(--line)}
-.f-left,.f-right{width:var(--d);height:var(--h);left:calc((var(--w) - var(--d)) / 2);background:linear-gradient(90deg,#f7f7f7,#dcdddf)}
+/* los laterales acaban donde empieza la curva de las esquinas, para que no asome una esquina cuadrada */
+.f-left,.f-right{width:var(--d);height:calc(var(--h) - var(--w) * .164);top:calc(var(--w) * .082);left:calc((var(--w) - var(--d)) / 2);background:linear-gradient(90deg,#f7f7f7,#dcdddf)}
 .f-left{transform:rotateY(-90deg) translateZ(calc(var(--w) / 2))}
 .f-right{transform:rotateY(90deg) translateZ(calc(var(--w) / 2))}
-.f-top,.f-bottom{width:var(--w);height:var(--d);top:calc((var(--h) - var(--d)) / 2);background:linear-gradient(180deg,#fafafa,#dedfe1)}
+.f-top,.f-bottom{width:calc(var(--w) - var(--w) * .164);left:calc(var(--w) * .082);height:var(--d);top:calc((var(--h) - var(--d)) / 2);background:linear-gradient(180deg,#fafafa,#dedfe1)}
 .f-top{transform:rotateX(90deg) translateZ(calc(var(--h) / 2))}
 .f-bottom{transform:rotateX(-90deg) translateZ(calc(var(--h) / 2))}
 
