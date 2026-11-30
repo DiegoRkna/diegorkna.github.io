@@ -117,7 +117,7 @@
     "cuadro": { "completo": "img/cuadro-untitled.webp", "fondo": "img/t-up-bg.jpg", "logo": "img/t-up-logo.png", "tamanoLogo": 66, "posicionLogo": "centro", "oscurecer": 45 },
     "imagenDisco": "img/itch-untitled.png",
     "disco": "img/disco-untitled.webp",
-    "manual": "img/manual-untitled.webp",
+    "manual": "img/manual-untitled2.webp",
     "trailer": { "url": "https://www.youtube.com/watch?v=8kLaOsb12aU", "titulo": "Teaser Trailer", "miniatura": "img/yt-8kLaOsb12aU.jpg" },
     "descripcion": "Estás atrapado dentro de un videojuego abandonado y corrupto. Para escapar usas \"exploits\" que activan o desactivan la física, las colisiones, la visibilidad y la animación de los objetos.",
     "papel": "Artista 3D, VFX, Tech Art y diseño de niveles",
