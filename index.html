@@ -67,10 +67,10 @@ a.ico{text-decoration:none;color:inherit}
 .group{display:flex;flex-direction:column;gap:12px}
 .group[hidden]{display:none}
 /* separador entre secciones: línea discontinua que se desplaza lentamente */
-.group ~ .group::before{content:"";display:block;height:2px;margin:6px 0 14px;border-radius:2px;
-  background:repeating-linear-gradient(90deg,var(--muted) 0 10px,transparent 10px 20px);background-size:20px 2px;opacity:.45;
-  animation:dash-move 2.6s linear infinite}
-@keyframes dash-move{to{background-position:20px 0}}
+.group ~ .group::before{content:"";display:block;height:4px;margin:6px 0 14px;border-radius:4px;
+  background:repeating-linear-gradient(90deg,var(--muted) 0 14px,transparent 14px 24px);background-size:24px 4px;opacity:.45;
+  animation:dash-move 3s linear infinite}
+@keyframes dash-move{to{background-position:24px 0}}
 
 /* ---------- cintas VHS ---------- */
 .vhs-grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
