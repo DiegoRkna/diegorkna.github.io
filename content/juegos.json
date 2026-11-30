@@ -176,6 +176,7 @@
     "cuadro": { "fondo": "img/t-pl-bg.jpg", "logo": "img/t-pl-logo.png", "tamanoLogo": 80, "posicionLogo": "centro", "oscurecer": 0 },
     "imagenDisco": "img/itch-platform.png",
     "disco": "img/disco-platform.webp",
+    "manual": "img/manual-platform.webp",
     "trailer": { "url": "", "titulo": "", "miniatura": "" },
     "descripcion": "Escapa de un laboratorio con una pistola que cambia las plataformas: azul las convierte en trampolín, amarillo las extruye y fucsia genera un cubo.",
     "papel": "Proyecto individual",
