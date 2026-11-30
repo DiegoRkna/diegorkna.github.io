@@ -181,7 +181,7 @@ a.ico{text-decoration:none;color:inherit}
 .lid-back::before{top:13%}
 .lid-back::after{bottom:13%}
 .manual{width:76%;height:84%;margin-right:7%;background:#fff;border-radius:2cqw;display:flex;flex-direction:column;gap:3.2cqw;padding:0 5cqw 5cqw;overflow:hidden;
-  box-shadow:.8cqw .8cqw 0 #ececef,1.6cqw 1.6cqw 0 #dcdde1,0 1.4cqw 3cqw rgba(0,0,0,.22)}   /* hojas apiladas pegadas, sin hueco entre ellas */
+  box-shadow:.8cqw .8cqw 0 var(--pg1,#ececef),1.6cqw 1.6cqw 0 var(--pg2,#dcdde1),0 1.4cqw 3cqw rgba(0,0,0,.22)}   /* hojas apiladas pegadas, sin hueco entre ellas */
 .manual.custom{padding:0;gap:0;background:#fff center/cover no-repeat}
 .m-head{display:flex;justify-content:space-between;align-items:center;margin:0 -5cqw;padding:3cqw 5cqw;background:var(--b);color:#fff;
   font:800 4.2cqw/1 var(--f-display);letter-spacing:.1em}
@@ -706,6 +706,24 @@ const manualHTML = it => { if(it.manualImg) return `<div class="manual custom" s
     <div class="m-title">${it.title}</div>
     <div class="m-row">${PAD}<div class="m-lines"><i></i><i></i><i></i></div></div>
     <div class="m-foot"><span>Diego Requena</span><span>p. 1</span></div></div>`; };
+/* las hojas de detrás del manual toman el color del papel del manual (el color más repetido), un poco más oscuro */
+const paperCache = {};
+function paperTone(el, src){
+  if(!el || !src) return;
+  if(!paperCache[src]) paperCache[src] = new Promise(res => {
+    const im = new Image();
+    im.onload = () => { try {
+      const c = document.createElement('canvas'); c.width = 57; c.height = 63; const x = c.getContext('2d'); x.drawImage(im, 0, 0, 57, 63);
+      const d = x.getImageData(0, 0, 57, 63).data, n = {}; let best = null;
+      for(let k = 0; k < d.length; k += 4){ const key = (d[k]>>4)+','+(d[k+1]>>4)+','+(d[k+2]>>4); n[key] = (n[key]||0)+1; if(!best || n[key] > n[best]) best = key; }
+      let r=0,g=0,b=0,m=0; for(let k = 0; k < d.length; k += 4){ if((d[k]>>4)+','+(d[k+1]>>4)+','+(d[k+2]>>4) === best){ r+=d[k]; g+=d[k+1]; b+=d[k+2]; m++; } }
+      res([r/m, g/m, b/m]);
+    } catch(e){ res(null); } };
+    im.onerror = () => res(null); im.src = src;
+  });
+  paperCache[src].then(c => { if(!c) return; const t = f => `rgb(${c.map(v => Math.round(v*f)).join(',')})`;
+    el.style.setProperty('--pg1', t(.93)); el.style.setProperty('--pg2', t(.85)); });
+}
 const iriCache = {};
 function iriMask(src){
   if(!iriCache[src]) iriCache[src] = new Promise(res => {
@@ -735,7 +753,7 @@ function dressBox(i){
   const W=r.width*s, H=r.height*s, D=Math.max(10,Math.round(W*.08));
   fly.style.cssText=`--w:${W}px;--h:${H}px;--d:${D}px;${vars(it)}`;
   document.getElementById('lid-front').innerHTML=artHTML(it);
-  document.getElementById('lid-back').innerHTML=manualHTML(it);
+  document.getElementById('lid-back').innerHTML=manualHTML(it); paperTone(document.querySelector('#lid-back .manual'), it.manualImg);
   const discImg = it.img;
   const code=`DR-${String(i+1).padStart(4,'0')}`;
   // si hay un disco diseñado entero (plantilla de Photoshop), se usa tal cual y solo se dibuja el centro encima
