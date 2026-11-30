@@ -111,7 +111,7 @@
     "publisher": "",
     "plataformas": "",
     "colores": { "principal": "#ff9a3c", "secundario": "#f2661f" },
-    "cuadro": { "fondo": "img/t-up-bg.jpg", "logo": "img/t-up-logo.png", "tamanoLogo": 66, "posicionLogo": "centro", "oscurecer": 45 },
+    "cuadro": { "completo": "img/cuadro-untitled.webp", "fondo": "img/t-up-bg.jpg", "logo": "img/t-up-logo.png", "tamanoLogo": 66, "posicionLogo": "centro", "oscurecer": 45 },
     "imagenDisco": "img/itch-untitled.png",
     "disco": "img/disco-untitled.webp",
     "trailer": { "url": "https://www.youtube.com/watch?v=8kLaOsb12aU", "titulo": "Teaser Trailer", "miniatura": "img/yt-8kLaOsb12aU.jpg" },
