@@ -440,9 +440,9 @@ html,body{transition:background-color .3s ease}
 /* scanlines + rejilla RGB muy suave */
 .crt .scan{background:repeating-linear-gradient(180deg,rgba(0,0,0,.055) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
 .crt .rgb{background:repeating-linear-gradient(90deg,rgba(255,40,40,.035) 0 1px,rgba(40,255,90,.03) 1px 2px,rgba(50,90,255,.035) 2px 3px);mix-blend-mode:multiply}
-/* curvatura: el centro de la pantalla abomba (brillo) y los bordes se oscurecen hacia las esquinas redondeadas del tubo */
-.crt .curve{border-radius:7vw/9vh;box-shadow:0 0 0 60px #0c0c0e,inset 0 0 0 1px rgba(0,0,0,.4),inset 0 0 40px 4px rgba(0,0,0,.22),inset 0 0 110px 18px rgba(0,0,0,.13),inset 0 0 240px 40px rgba(0,0,0,.06);
-  background:radial-gradient(110% 90% at 50% 46%,rgba(255,255,255,.08) 0 30%,transparent 55%,rgba(0,0,0,.08) 82%,rgba(0,0,0,.2) 100%)}
+/* ojo de pez: la página se abomba como el cristal de un tubo (filtro SVG, solo Chromium y con ratón) */
+:root.lens-on .wrap{filter:url(#ojo-pez)}
+:root.lens-on .screen,:root.lens-on .tv,:root.lens-on .lightbox{filter:url(#ojo-pez-fijo)}
 /* reflejo del cristal y una banda que baja muy despacio */
 .crt .glass{background:radial-gradient(60% 40% at 22% 10%,rgba(255,255,255,.07),transparent 70%)}
 .crt .roll{inset:auto 0 auto 0;top:0;height:18vh;background:linear-gradient(180deg,transparent,rgba(255,255,255,.035) 50%,transparent);animation:crt-roll 9s linear infinite}
@@ -450,8 +450,6 @@ html,body{transition:background-color .3s ease}
 @keyframes crt-roll{from{transform:translateY(-20vh)}to{transform:translateY(105vh)}}
 @keyframes crt-flick{0%,100%{opacity:0}48%{opacity:1}50%{opacity:0}83%{opacity:.6}84%{opacity:0}}
 :root[data-mode="dark"] .crt .scan{background:repeating-linear-gradient(180deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px)}
-:root[data-mode="dark"] .crt .curve{box-shadow:0 0 0 60px #0c0c0e,inset 0 0 0 1px rgba(0,0,0,.55),inset 0 0 50px 6px rgba(0,0,0,.4),inset 0 0 130px 22px rgba(0,0,0,.22),inset 0 0 260px 44px rgba(0,0,0,.1)}
-@media (max-width:700px){.crt .curve{border-radius:9vw/6vh}}
 /* ---------- encendido de la tele al abrir la web (estilo Wii) ---------- */
 .boot{position:fixed;inset:0;z-index:2147483646;pointer-events:none;background:#050506;display:grid;place-items:center;overflow:hidden;
   animation:boot-bg 1.5s linear forwards}
@@ -524,7 +522,10 @@ html.booting .wrap{animation:boot-in .8s .85s cubic-bezier(.2,.8,.2,1) both}
     <div class="tv-bar"><strong id="tv-title"></strong><div><a class="btn primary" id="tv-yt" href="#" target="_blank" rel="noopener">Ver en YouTube ↗</a><button type="button" class="btn" id="tv-close">Cerrar ✕</button></div></div></div>
 </div>
 <div class="lightbox" id="lb" hidden role="dialog" aria-modal="true" aria-label="Imagen ampliada"><button type="button" class="btn" id="lb-close">Cerrar ✕</button><div class="lb-media" id="lb-media"></div><p id="lb-cap"></p></div>
-<div class="crt" aria-hidden="true"><i class="rgb"></i><i class="scan"></i><i class="flick"></i><i class="roll"></i><i class="glass"></i><i class="curve"></i></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<filter id="ojo-pez" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage class="ojo-mapa" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="ojo-pez-fijo" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage class="ojo-mapa" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<div class="crt" aria-hidden="true"><i class="rgb"></i><i class="scan"></i><i class="flick"></i><i class="roll"></i><i class="glass"></i></div>
 <div class="screen" id="screen" hidden role="dialog" aria-modal="true" aria-labelledby="scr-title"><div class="panel" id="panel"></div></div>
 
 <script>
@@ -583,6 +584,36 @@ try {
 }
 const pc = PERFIL.colores || {};
 document.documentElement.classList.toggle('crt-on', PERFIL.filtroCRT !== false);   // filtro de tele antigua, se apaga desde el panel
+  // ojo de pez: mapa de desplazamiento en cañón; las esquinas quedan fijas y el centro se abomba.
+  // El filtro de .wrap se recoloca en la parte visible al hacer scroll; las capas fijas ya ocupan la pantalla.
+  if (PERFIL.filtroCRT !== false && navigator.userAgentData && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    const K = .08, wrapEl = document.querySelector('.wrap');
+    const fWrap = document.getElementById('ojo-pez'), fFijo = document.getElementById('ojo-pez-fijo');
+    const setBox = (f, x, y, w, h) => {
+      for (const el of [f, f.querySelector('feImage')]) { el.setAttribute('x', x); el.setAttribute('y', y); el.setAttribute('width', w); el.setAttribute('height', h); }
+    };
+    const buildMap = () => {
+      const W = innerWidth, H = innerHeight, S = K * Math.max(W, H);
+      const cv = document.createElement('canvas'); cv.width = W; cv.height = H;   // un píxel del mapa por píxel de pantalla: sin escalones
+      const cx = cv.getContext('2d'), im = cx.createImageData(W, H);
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+        const u = (x + .5) / W * 2 - 1, v = (y + .5) / H * 2 - 1, f = -K * (1 - (u * u + v * v) / 2), o = (y * W + x) * 4;
+        im.data[o] = 128 + 255 * u * f * W / 2 / S; im.data[o + 1] = 128 + 255 * v * f * H / 2 / S; im.data[o + 3] = 255;
+      }
+      cx.putImageData(im, 0, 0);
+      const url = cv.toDataURL();
+      document.querySelectorAll('.ojo-mapa').forEach(e => e.setAttribute('href', url));
+      document.querySelectorAll('#ojo-pez feDisplacementMap, #ojo-pez-fijo feDisplacementMap').forEach(e => e.setAttribute('scale', S));
+      setBox(fFijo, 0, 0, W, H);
+    };
+    let raf = 0;
+    const place = () => { raf = 0; const r = wrapEl.getBoundingClientRect(); setBox(fWrap, -r.left, -r.top, innerWidth, innerHeight); };
+    const queue = () => { if (!raf) raf = requestAnimationFrame(place); };
+    buildMap(); place();
+    addEventListener('scroll', queue, { passive: true });
+    let rt; addEventListener('resize', () => { queue(); clearTimeout(rt); rt = setTimeout(buildMap, 150); });
+    document.documentElement.classList.add('lens-on');
+  }
 const ITEMS = [
   ...list(juegos).map(fromGame),
   ...(PERFIL.mostrarArte === false ? [] : list(arte).map(fromArt)),   // la sección Arte se puede ocultar desde el panel
