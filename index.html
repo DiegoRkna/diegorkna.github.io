@@ -961,12 +961,14 @@ function setHash(h){ selfHash=true;
 /* ---------- plantillas ---------- */
 const chips = t => `<div class="chips">${t.map(x=>`<span class="chip">${x}</span>`).join('')}</div>`;
 /* programas con su icono: en tira que se mueve sola (Software) o en fila quieta (Software de trabajo) */
+const SW_PNG = ['photoshop','illustrator','painter','designer','3dsmax','zbrush'];   // dibujados a mano; el resto, SVG de Simple Icons
 const SW_ICON = ['photoshop','illustrator','painter','designer',['3ds','3dsmax'],'maya','blender','zbrush','unreal','unity','spine','aseprite',
-  'jira','confluence','bitbucket','sourcetree','gitkraken','github','fork'].map(k => Array.isArray(k) ? k : [k, k]);
+  'jira','confluence','bitbucket','sourcetree','gitkraken','github','fork'].map(k => Array.isArray(k) ? k : [k, k])
+  .map(([k, f]) => [k, f + (SW_PNG.includes(f) ? '.png' : '.svg')]);
 const swItem = n => {
   const l = String(n).toLowerCase(), m = SW_ICON.find(([k]) => l.includes(k));
   const ini = String(n).split(/\s+/).map(w => w[0]).join('').slice(0, 2);
-  return `<span class="sw">${m ? `<img src="img/software/${m[1]}.svg" alt="" width="46" height="46" decoding="async">` : `<span class="sw-ini">${esc(ini)}</span>`}<span class="sw-n">${esc(n)}</span></span>`;
+  return `<span class="sw">${m ? `<img src="img/software/${m[1]}" alt="" width="46" height="46" decoding="async">` : `<span class="sw-ini">${esc(ini)}</span>`}<span class="sw-n">${esc(n)}</span></span>`;
 };
 const swSec = (label, v, moving) => {
   const names = list(v).filter(Boolean); if (!names.length) return '';

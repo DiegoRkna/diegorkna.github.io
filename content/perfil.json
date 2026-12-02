@@ -30,18 +30,19 @@
     "3D Animation",
     "2D Animation",
     "Tech Art",
-    "VFX"
+    "VFX",
+    "Pixel Art"
   ],
   "software": [
     "Photoshop",
     "Illustrator",
     "Substance Painter",
     "Substance Designer",
-    "3ds Max",
     "Maya",
+    "3ds Max",
     "Blender",
     "ZBrush",
-    "Unreal Engine 4 / 5",
+    "Unreal Engine 5",
     "Unity",
     "Spine",
     "Aseprite"
