@@ -914,18 +914,11 @@ async function closeItem(){
   const i=current;
   await screenOff();
   if(tiles[i] && !reduce){
-    markOut(-1); const g=dressBox(i); markOut(i);
-    clearAnims(); stage.hidden=false;
-    const lz=`translateZ(${g.D/2}px)`;
-    fly.style.transform=`translate(${g.x1}px,${g.y1}px) scale(1)`;
-    await Promise.all([anim(lid,[{transform:lz+' rotateY(-150deg)'},{transform:lz+' rotateY(0deg)'}],300),
-                       anim(box,[{transform:OPEN},{transform:TILT}],300)]);
-    await Promise.all([anim(fly,[{transform:`translate(${g.x1}px,${g.y1}px) scale(1)`},{transform:`translate(${g.x0}px,${g.y0-10}px) scale(${g.k})`}],520),
-                       anim(box,[{transform:TILT},{transform:`translateZ(${g.z}px)`}],520),
-                       sidesFade([{opacity:1},{opacity:1,offset:.5},{opacity:0,offset:.85},{opacity:0}],520)]);
-    await Promise.all([anim(fly,[{transform:`translate(${g.x0}px,${g.y0-10}px) scale(${g.k})`},{transform:`translate(${g.x0}px,${g.y0}px) scale(${g.k})`}],180),
-                       anim(box,[{transform:`translateZ(${g.z}px)`},{transform:'translateZ(0px)'}],180)]);
-    stage.hidden=true; clearAnims(); sidesReset(); fly.style.transform='';
+    // al salir no se cierra la caja: el cuadro del juego reaparece en su sitio con un pequeño rebote
+    const fr=tiles[i].querySelector('.frame');
+    markOut(-1); tiles[i].scrollIntoView({block:'nearest'});
+    await anim(fr,[{opacity:0,transform:'scale(.86)'},{opacity:1,transform:'scale(1.04)',offset:.6},{opacity:1,transform:'scale(1)'}],320);
+    fr.getAnimations().forEach(a=>a.cancel());
   }
   markOut(-1); current=-1; setHash('');
   if(tiles[i]){ tiles[i].focus({preventScroll:true}); select(i,{sound:false}); }
