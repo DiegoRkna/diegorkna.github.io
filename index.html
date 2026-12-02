@@ -101,7 +101,6 @@ a.ico{text-decoration:none;color:inherit}
 @keyframes reel-spin{to{transform:rotate(360deg)}}
 .vhs-label{position:absolute;left:15cqw;top:21%;width:70cqw;aspect-ratio:16/9;border-radius:1cqw;background:#111 center/cover no-repeat;
   box-shadow:0 0 0 .35cqw #0d0e0f,0 .2cqw 0 .35cqw rgba(255,255,255,.07)}
-.vhs-dur{position:absolute;right:1.2cqw;bottom:1.2cqw;padding:.5cqw 1cqw;border-radius:.7cqw;background:rgba(0,0,0,.78);color:#fff;font:700 3cqw/1 var(--f-display)}
 .tile.vhs-tile .caption{white-space:normal}
 .tile.vhs-tile .caption .vt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
@@ -997,7 +996,7 @@ const VIDS = list(videos).map(v => { const id = ytId(v.url); return id ? {id, ti
   date: v.fecha ? new Date(v.fecha + 'T12:00').toLocaleDateString('es-ES', {day:'numeric', month:'short', year:'numeric'}) : '',
   thumb: v.miniatura ? P(v.miniatura) : `https://i.ytimg.com/vi/${id}/hqdefault.jpg`} : null; }).filter(Boolean);
 const vhsHTML = v => `<div class="vhs"><div class="vhs-top"></div><div class="vhs-win l"><span class="reel"></span></div><div class="vhs-win r"><span class="reel"></span></div>
-  <div class="vhs-label" style="background-image:url(${v.thumb})">${v.dur ? `<span class="vhs-dur">${v.dur}</span>` : ''}</div></div>`;
+  <div class="vhs-label" style="background-image:url(${v.thumb})"></div></div>`;
 if (VIDS.length) {
   document.getElementById('sec-vid').hidden = false;
   const grid = document.getElementById('grid-vid');
