@@ -576,7 +576,7 @@ try {
   console.error(err); return;
 }
 const pc = PERFIL.colores || {};
-document.documentElement.classList.toggle('crt-on', PERFIL.filtroCRT !== false);   // filtro de tele antigua, se apaga desde el panel
+document.documentElement.classList.toggle('crt-on', PERFIL.filtroCRT !== false && !/[?&]crt=0/.test(location.search));   // ?crt=0 lo apaga para comparar;   // filtro de tele antigua, se apaga desde el panel
   // las scanlines se miden en píxeles reales de la pantalla: con zoom de Windows (125 %, 150 %...) un "1px" de CSS
   // no cae en un píxel exacto y salen líneas irregulares que hacen moiré sobre textos y capturas
   const crtPx = () => {
