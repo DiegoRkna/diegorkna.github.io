@@ -438,7 +438,7 @@ html,body{transition:background-color .3s ease}
 :root.crt-on .crt{display:block}
 .crt>i{position:absolute;inset:0;display:block}
 /* scanlines + rejilla RGB muy suave */
-.crt .scan{background:repeating-linear-gradient(180deg,rgba(0,0,0,.05) 0 var(--sl,1px),transparent var(--sl,1px) var(--sp,3px));mix-blend-mode:multiply}
+.crt .scan{opacity:var(--so,1);background:repeating-linear-gradient(180deg,rgba(0,0,0,.05) 0 var(--sl,1px),transparent var(--sl,1px) var(--sp,3px));mix-blend-mode:multiply}
 /* reflejo del cristal y una banda que baja muy despacio */
 .crt .glass{background:radial-gradient(60% 40% at 22% 10%,rgba(255,255,255,.07),transparent 70%)}
 .crt .roll{inset:auto 0 auto 0;top:0;height:18vh;background:linear-gradient(180deg,transparent,rgba(255,255,255,.035) 50%,transparent);animation:crt-roll 9s linear infinite}
@@ -583,6 +583,7 @@ document.documentElement.classList.toggle('crt-on', PERFIL.filtroCRT !== false &
     const d = devicePixelRatio || 1, line = Math.max(1, Math.round(d)), per = Math.max(3, Math.round(3 * d));
     document.documentElement.style.setProperty('--sl', line / d + 'px');
     document.documentElement.style.setProperty('--sp', per / d + 'px');
+    document.documentElement.style.setProperty('--so', d < 1.5 ? .4 : 1);   // en pantallas 1080 las líneas se notan mucho más: más suaves
   };
   crtPx(); addEventListener('resize', crtPx);
 const ITEMS = [
