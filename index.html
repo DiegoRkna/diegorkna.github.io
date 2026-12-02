@@ -267,6 +267,11 @@ a.ico{text-decoration:none;color:inherit}
 .btn:focus-visible{outline:none;box-shadow:0 0 0 3px var(--white),0 0 0 6px var(--sel)}
 .btn.primary{background:var(--sel);color:#fff}
 .btn.primary:hover{background:#0eaed4}
+.btn.store{color:#fff}.btn.store:hover{filter:brightness(1.12)}
+.btn.steam{background:linear-gradient(135deg,#1b2838,#2a475e)}
+.btn.nintendo{background:#e60012}
+.btn.playstation{background:#0070d1}
+.btn.xbox{background:#107c10}
 .btn.round{width:44px;height:44px;padding:0}
 .btn .arr{width:18px;height:18px;flex:0 0 auto}
 .btn.round .arr{width:20px;height:20px}
@@ -972,7 +977,10 @@ const swSec = (label, v, moving) => {
   return `<div class="sec"><span class="lbl">${label}</span><div class="sw-strip" style="--n:${names.length * reps}">
     <div class="sw-track"><div class="sw-set">${half}</div><div class="sw-set" aria-hidden="true">${half}</div></div></div></div>`;
 };
-const linksHTML = (l,first=true) => !l || !l.length ? '' : `<div class="actions">${l.map(([t,u],k)=>`<a class="btn${k===0&&first?' primary':''}" href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join('')}</div>`;
+const BRAND = [[/steampowered/,'steam'],[/nintendo\./,'nintendo'],[/playstation\./,'playstation'],[/xbox\./,'xbox']];   // botones con el color de cada tienda
+const linksHTML = (l,first=true) => !l || !l.length ? '' : `<div class="actions">${l.map(([t,u],k)=>{
+  const b=(BRAND.find(([r])=>r.test(u))||[])[1];
+  return `<a class="btn${b?' store '+b:k===0&&first?' primary':''}" href="${u}" target="_blank" rel="noopener">${t} ↗</a>`; }).join('')}</div>`;
 const isVid = f => /\.mp4$/.test(f);
 const isPx = f => /(cf-[abc]|an-run|an-jump)\.gif$/.test(f);
 const media = (im,t,cls='') => isVid(im) ? `<video src="${im}" muted loop autoplay playsinline preload="metadata"${cls?` class="${cls}"`:''}></video>` : `<img src="${im}" alt="${t.replace(/"/g,'')}" loading="lazy"${cls?` class="${cls}"`:''}>`;
@@ -1006,7 +1014,7 @@ function render(i){
   if(it.kind==='game'){
     const gi=GAMES.indexOf(it)+1;
     // el enlace para jugar o comprar (itch.io, Steam, tienda o página del juego) va justo debajo del tráiler
-    const L=it.links||[], STORE=/itch\.io|steampowered|store\.|fireshine|epicgames|gog\.com|nintendo|playstation|xbox/i;
+    const L=it.links||[], STORE=/itch\.io|steampowered|epicgames|gog\.com|nintendo\.|playstation\.|xbox\./i;
     let buy=L.filter(([,u])=>STORE.test(u)); if(!buy.length && L.length) buy=[L[0]];
     const rest=L.filter(x=>!buy.includes(x));
     info=`<div class="tags"><span class="tag">Juego ${gi} de ${GAMES.length}</span>${it.year?`<span class="tag">${it.year}</span>`:''}${it.engine?`<span class="tag">${it.engine}</span>`:''}</div>
