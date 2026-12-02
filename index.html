@@ -453,6 +453,19 @@ html,body{transition:background-color .3s ease}
 :root[data-mode="dark"] .crt .scan{background:repeating-linear-gradient(180deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px)}
 :root[data-mode="dark"] .crt .curve{box-shadow:0 0 0 40px #0c0c0e,inset 0 0 0 1px rgba(0,0,0,.5),inset 0 0 70px 8px rgba(0,0,0,.3),inset 0 0 160px 24px rgba(0,0,0,.12)}
 @media (max-width:700px){.crt .curve{border-radius:16px/20px}}
+/* ---------- encendido de la tele al abrir la web (estilo Wii) ---------- */
+.boot{position:fixed;inset:0;z-index:2147483646;pointer-events:none;background:#050506;display:grid;place-items:center;overflow:hidden;
+  animation:boot-bg 1.5s linear forwards}
+.boot i{display:block;width:100%;height:100%;background:#fff;transform:scale(0,.003);opacity:0;
+  box-shadow:0 0 40px 10px rgba(140,225,255,.85);animation:boot-line 1.5s cubic-bezier(.6,0,.3,1) forwards}
+.boot b{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:#fff;opacity:0;
+  box-shadow:0 0 18px 6px rgba(140,225,255,.9);animation:boot-dot 1.5s ease-out forwards}
+@keyframes boot-dot{0%,8%{opacity:0;transform:scale(.2)}16%{opacity:1;transform:scale(1)}30%{opacity:0;transform:scale(1.6)}100%{opacity:0}}
+@keyframes boot-line{0%,16%{opacity:0;transform:scale(0,.003)}18%{opacity:1;transform:scale(.02,.003)}40%{opacity:1;transform:scale(1,.003)}
+  58%{opacity:1;transform:scale(1,1)}100%{opacity:0;transform:scale(1,1)}}
+@keyframes boot-bg{0%,57%{background:#050506}58%,100%{background:transparent}}
+html.booting .wrap{animation:boot-in .8s .85s cubic-bezier(.2,.8,.2,1) both}
+@keyframes boot-in{from{transform:scale(1.035);filter:brightness(1.35) saturate(.7)}to{transform:none;filter:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 
@@ -460,6 +473,15 @@ html,body{transition:background-color .3s ease}
 (function(){ var m=null; try{ m=localStorage.getItem('modo'); }catch(e){}
   if(m!=='dark' && m!=='light') m = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
   document.documentElement.setAttribute('data-mode', m); })();
+</script>
+<div class="boot" id="boot" aria-hidden="true"><i></i><b></b></div>
+<script>
+/* la tele se enciende una vez por visita; si el sistema pide menos animaciones, no sale */
+(function(){ var el=document.getElementById('boot'), seen=false;
+  try{ seen=sessionStorage.getItem('encendido')==='1'; sessionStorage.setItem('encendido','1'); }catch(e){}
+  if(seen || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)){ el.remove(); return; }
+  document.documentElement.classList.add('booting');
+  setTimeout(function(){ el.remove(); document.documentElement.classList.remove('booting'); }, 1750); })();
 </script>
 <div class="wrap">
   <header class="top">
