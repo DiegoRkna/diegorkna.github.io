@@ -11,7 +11,7 @@
 :root{
   color-scheme: light;
   --bg:#ebebeb; --bg-hi:#f7f7f7; --tile:#f3f3f3; --white:#ffffff;
-  --ink:#2f3134; --muted:#8b8e93; --line:#dedfe1; --grid:rgba(0,0,0,.08);
+  --ink:#2f3134; --muted:#8b8e93; --line:#dedfe1; --grid:rgba(0,0,0,.08); --dash:#c3c5c9;
   --sel:#14c0e8; --sel-soft:#9ee9fa;
   --surface-1:#f5f6f7; --surface-2:#efeff0; --surface-3:#f2f2f3; --surface-hover:#e4e5e7; --card:#ffffff;
   --edge:#e1e2e4; --hl:rgba(255,255,255,.9); --dot:#d3d4d7; --link:#0a8fb5; --overlay:rgba(235,235,235,.86);
@@ -68,7 +68,7 @@ a.ico{text-decoration:none;color:inherit}
 .group[hidden]{display:none}
 /* separador entre secciones: línea discontinua que se desplaza lentamente */
 .group ~ .group::before{content:"";display:block;height:4px;margin:6px 0 14px;border-radius:4px;
-  background:repeating-linear-gradient(90deg,var(--muted) 0 14px,transparent 14px 24px);background-size:24px 4px;opacity:.45;
+  background:repeating-linear-gradient(90deg,var(--dash) 0 14px,transparent 14px 24px);background-size:24px 4px;position:relative;z-index:1;   /* color opaco: la cuadrícula del fondo ya no se transparenta */
   animation:dash-move 3s linear infinite}
 @keyframes dash-move{to{background-position:24px 0}}
 
@@ -404,7 +404,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 :root[data-mode="dark"]{
   color-scheme: dark;
   --bg:#2b2c30; --bg-hi:#35373c; --tile:#3b3d42; --white:#33353a;
-  --ink:#eceef2; --muted:#a3a8b0; --line:#474a50; --grid:rgba(255,255,255,.065);
+  --ink:#eceef2; --muted:#a3a8b0; --line:#474a50; --grid:rgba(255,255,255,.065); --dash:#5b5e64;
   --sel:#1bc7ee; --sel-soft:#0f8fb0;
   --surface-1:#2f3135; --surface-2:#41444a; --surface-3:#3d4045; --surface-hover:#4b4f56; --card:#383a3f;
   --edge:#4a4d53; --hl:rgba(255,255,255,.06); --dot:#55585e; --link:#57d3f2; --overlay:rgba(36,37,41,.88);
