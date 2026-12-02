@@ -1005,9 +1005,14 @@ function render(i){
   let info='';
   if(it.kind==='game'){
     const gi=GAMES.indexOf(it)+1;
+    // el enlace para jugar o comprar (itch.io, Steam, tienda o página del juego) va justo debajo del tráiler
+    const L=it.links||[], STORE=/itch\.io|steampowered|store\.|fireshine|epicgames|gog\.com|nintendo|playstation|xbox/i;
+    let buy=L.filter(([,u])=>STORE.test(u)); if(!buy.length && L.length) buy=[L[0]];
+    const rest=L.filter(x=>!buy.includes(x));
     info=`<div class="tags"><span class="tag">Juego ${gi} de ${GAMES.length}</span>${it.year?`<span class="tag">${it.year}</span>`:''}${it.engine?`<span class="tag">${it.engine}</span>`:''}</div>
       <h3 id="scr-title">${it.title}</h3>
       ${trailer(it)}
+      ${linksHTML(buy)}
       <p>${it.blurb}</p>
       <div class="role"><span class="lbl">Mi papel</span>${it.role?`<strong>${it.role}</strong>`:`<span class="tag todo">Por completar</span>`}</div>
       ${it.did?`<div class="sec"><span class="lbl">Qué hice</span><ul class="did">${it.did.map(t=>`<li>${t}</li>`).join('')}</ul></div>`:''}
@@ -1015,7 +1020,7 @@ function render(i){
       ${reception(it)}
       ${it.tools?`<div class="sec"><span class="lbl">Herramientas</span>${chips(it.tools)}</div>`:''}
       <dl class="meta"><dt>Estudio</dt><dd>${it.studio}</dd>${it.publisher?`<dt>Publisher</dt><dd>${it.publisher}</dd>`:''}${it.platforms?`<dt>Plataformas</dt><dd>${it.platforms}</dd>`:''}<dt>Género</dt><dd>${it.genre}</dd></dl>
-      ${linksHTML(it.links)}`;
+      ${linksHTML(rest,false)}`;
   } else if(it.kind==='art'){
     info=`<div class="tags"><span class="tag">${it.genre}</span><span class="tag">${it.pieces.length} piezas</span></div>
       <h3 id="scr-title">${it.title}</h3><p>${it.blurb}</p>
