@@ -331,6 +331,16 @@ a.ico{text-decoration:none;color:inherit}
 .sc-txt{display:flex;flex-direction:column;gap:1px;min-width:0;font-size:13.5px;line-height:1.3}
 .sc-txt strong{font:700 15px var(--f-display)}
 .sc-txt span{color:var(--muted)}
+.sw-strip{overflow:hidden;margin:0 -6px;padding:4px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.sw-track{display:flex;width:max-content;animation:sw-move calc(var(--n) * 2.2s) linear infinite}
+.sw-strip:hover .sw-track{animation-play-state:paused}
+.sw-set{display:flex}
+@keyframes sw-move{to{transform:translateX(-50%)}}
+.sw-row{display:flex;flex-wrap:wrap;gap:6px 0}
+.sw{display:flex;flex-direction:column;align-items:center;gap:7px;width:92px;flex:none;text-align:center}
+.sw img,.sw-ini{width:46px;height:46px;border-radius:12px;box-shadow:0 2px 6px rgba(0,0,0,.16)}
+.sw-ini{display:grid;place-items:center;background:var(--surface-3);font:800 17px var(--f-display);color:var(--muted)}
+.sw-n{font:700 12px/1.25 var(--f-display);color:var(--ink,inherit)}
 .chip{background:var(--surface-3);border-radius:10px;padding:6px 12px;font:700 14px var(--f-display)}
 .meta{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:15px}
 .meta dt{font:700 12px/1.9 var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
@@ -589,7 +599,7 @@ document.documentElement.classList.toggle('crt-on', PERFIL.filtroCRT !== false &
 const ITEMS = [
   ...list(juegos).map(fromGame),
   ...(PERFIL.mostrarArte === false ? [] : list(arte).map(fromArt)),   // la sección Arte se puede ocultar desde el panel
-  {id:'sobre-mi', key:'about', kind:'about', title:'Sobre mí', genre:'Ficha', a: esc(pc.principal || '#f0a070'), b: esc(pc.secundario || '#e97f45'), img: P(PERFIL.avatar)},
+  {id:'sobre-mi', key:'about', kind:'about', title:'Sobre mí', genre:'Ficha', a: esc(pc.principal || '#f0a070'), b: esc(pc.secundario || '#e97f45'), img: P(PERFIL.foto || PERFIL.avatar)},
   {id:'contacto', key:'contact', kind:'contact', title:'Contacto', genre:'Hablemos', a:'#ffd06b', b:'#f5a524'}
 ];
 const GAMES = ITEMS.filter(i=>i.kind==='game');
@@ -950,6 +960,23 @@ function setHash(h){ selfHash=true;
 
 /* ---------- plantillas ---------- */
 const chips = t => `<div class="chips">${t.map(x=>`<span class="chip">${x}</span>`).join('')}</div>`;
+/* programas con su icono: en tira que se mueve sola (Software) o en fila quieta (Software de trabajo) */
+const SW_ICON = ['photoshop','illustrator','painter','designer',['3ds','3dsmax'],'maya','blender','zbrush','unreal','unity','spine','aseprite',
+  'jira','confluence','bitbucket','sourcetree','gitkraken','github','fork'].map(k => Array.isArray(k) ? k : [k, k]);
+const swItem = n => {
+  const l = String(n).toLowerCase(), m = SW_ICON.find(([k]) => l.includes(k));
+  const ini = String(n).split(/\s+/).map(w => w[0]).join('').slice(0, 2);
+  return `<span class="sw">${m ? `<img src="img/software/${m[1]}.svg" alt="" width="46" height="46" decoding="async">` : `<span class="sw-ini">${esc(ini)}</span>`}<span class="sw-n">${esc(n)}</span></span>`;
+};
+const swSec = (label, v, moving) => {
+  const names = list(v).filter(Boolean); if (!names.length) return '';
+  const one = names.map(swItem).join('');
+  if (!moving || reduce) return `<div class="sec"><span class="lbl">${label}</span><div class="sw-row">${one}</div></div>`;
+  const reps = Math.max(1, Math.ceil(10 / names.length));          // la mitad de la tira tiene que ser más ancha que la ficha
+  const half = one.repeat(reps);
+  return `<div class="sec"><span class="lbl">${label}</span><div class="sw-strip" style="--n:${names.length * reps}">
+    <div class="sw-track"><div class="sw-set">${half}</div><div class="sw-set" aria-hidden="true">${half}</div></div></div></div>`;
+};
 const linksHTML = (l,first=true) => !l || !l.length ? '' : `<div class="actions">${l.map(([t,u],k)=>`<a class="btn${k===0&&first?' primary':''}" href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join('')}</div>`;
 const isVid = f => /\.mp4$/.test(f);
 const isPx = f => /(cf-[abc]|an-run|an-jump)\.gif$/.test(f);
@@ -1000,14 +1027,17 @@ function render(i){
       ${gallery(it.pieces.map(([t,s,u,im])=>[im,t,u,s]))}`;
   } else if(it.kind==='about'){
     const bio = String(PERFIL.bio || '').split(/\n\s*\n/).map(t => t.trim()).filter(Boolean).map(t => `<p>${esc(t)}</p>`).join('');
-    const tags = [PERFIL.ciudad, PERFIL.idiomas].filter(Boolean).map(t => `<span class="tag">${esc(t)}</span>`).join('');
+    const tags = [PERFIL.ciudad].filter(Boolean).map(t => `<span class="tag">${esc(t)}</span>`).join('');
     const sec = (l, v) => { const x = strs(v); return x ? `<div class="sec"><span class="lbl">${l}</span>${chips(x)}</div>` : ''; };
+    const idiomas = Array.isArray(PERFIL.idiomas) ? PERFIL.idiomas : String(PERFIL.idiomas || '').split(/\s*[·,]\s*/).filter(Boolean);
     info=`<div class="tags">${tags}</div>
       <h3 id="scr-title">Sobre mí</h3>
       ${bio}
+      ${sec('Idiomas', idiomas)}
       ${sec('Especialidades', PERFIL.especialidades)}
-      ${sec('Software', PERFIL.software)}
-      ${sec('Trabajo en equipo', PERFIL.equipo)}`;
+      ${sec('Otras habilidades', PERFIL.habilidadesBasicas)}
+      ${swSec('Software', PERFIL.software, true)}
+      ${swSec('Software de trabajo', PERFIL.equipo, false)}`;
   } else {
     const redes = list(PERFIL.redes).filter(x => x.url).map(x => [esc(x.texto || x.url), esc(x.url)]);
     info=`${PERFIL.disponibilidad ? `<span class="status">${esc(PERFIL.disponibilidad)}</span>` : ''}

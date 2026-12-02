@@ -343,7 +343,11 @@ content:
         label: Ciudad
         type: string
       - name: avatar
-        label: Foto de perfil
+        label: Avatar de la cabecera
+        type: image
+        options: { media: imagenes }
+      - name: foto
+        label: Foto real (Sobre mí)
         type: image
         options: { media: imagenes }
       - name: cv
@@ -357,7 +361,7 @@ content:
       - name: filtroCRT
         label: Filtro de tele antigua (CRT)
         type: boolean
-        description: Scanlines y curvatura suave por encima de toda la web.
+        description: Scanlines suaves por encima de toda la web.
       - name: colores
         component: colores
       - name: bio
@@ -367,18 +371,25 @@ content:
       - name: idiomas
         label: Idiomas
         type: string
+        list: true
       - name: especialidades
         label: Especialidades
+        type: string
+        list: true
+      - name: habilidadesBasicas
+        label: Otras habilidades (nivel básico)
         type: string
         list: true
       - name: software
         label: Software
         type: string
         list: true
+        description: El icono sale solo si el nombre contiene photoshop, illustrator, painter, designer, 3ds, maya, blender, zbrush, unreal, unity, spine o aseprite; si no, se ponen sus iniciales.
       - name: equipo
-        label: Trabajo en equipo
+        label: Software de trabajo
         type: string
         list: true
+        description: Iconos para jira, confluence, bitbucket, sourcetree, gitkraken, github y fork.
       - name: disponibilidad
         label: Disponibilidad
         type: string
