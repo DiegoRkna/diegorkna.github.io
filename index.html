@@ -652,6 +652,15 @@ html.poster .lid-front.case.cs-light .cs-top{color:#1d1e22}
 .g-role::before{content:"";width:9px;height:9px;background:currentColor;flex:none}
 .g-role.light{color:#1d1e22}
 .g-sheet .did li::before{background:var(--cc)}
+.ab-ban{color:var(--poster-ink)}
+:root[data-mode="dark"] .ab-ban::before{background-image:radial-gradient(rgba(0,0,0,.16) 1.2px,transparent 1.6px)}
+.ab-top{display:flex;align-items:center;gap:clamp(16px,2.6vw,28px)}
+.ab-top > div{min-width:0}
+.ab-foto{flex:none;width:clamp(84px,13vw,128px);aspect-ratio:1;object-fit:cover;border-radius:14px;border:3px solid currentColor;box-shadow:6px 6px 0 var(--poster-2)}
+.ab-sheet .g-lead + .g-lead{margin-top:-4px}
+@media (max-width:560px){.ab-top{flex-direction:column;align-items:flex-start;gap:14px}.ab-ban #scr-title{font-size:clamp(22px,8.4vw,40px)}}
+.ab-sheet .chip{display:inline-flex;align-items:center;gap:8px}
+.ab-sheet .chip::before{content:"";width:8px;height:8px;background:var(--cc);flex:none}
 .g-lead{white-space:pre-line;margin:0;font-size:17px;line-height:1.55;max-width:68ch}
 .g-sheet .did li::before{border-radius:0;background:var(--cc)}
 @media (max-width:760px){.g-meta{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.g-meta div:nth-child(odd){border-left:0;padding-left:clamp(20px,3vw,34px)}.g-meta div:nth-child(n+3){border-top:2px solid color-mix(in srgb,currentColor 35%,transparent)}.g-str{display:none}}
@@ -1261,6 +1270,27 @@ function setHash(h){ selfHash=true;
   setTimeout(()=>selfHash=false,0); }
 
 /* ---------- plantillas ---------- */
+// los puntos del banner caen justo sobre las líneas de los datos: el paso de la trama divide el ancho de cada casilla y la altura de cada fila
+function fitBan(ban){
+  const gm=ban && ban.querySelector('.g-meta'); if(!gm) return;
+  const fit=()=>{
+    // el panel entra con una animación de escala: se corrige dividiendo por ella
+    const br=ban.getBoundingClientRect(), k=br.width/ban.offsetWidth||1;
+    const cw=gm.children[0].getBoundingClientRect().width/k; if(!cw) return;
+    const sp=cw/Math.max(1,Math.round(cw/14));
+    // cada fila se redondea a un múltiplo del paso (contando la línea de 2px), así las líneas entre filas también caen sobre los puntos
+    gm.style.gridTemplateRows='';
+    const nc=getComputedStyle(gm).gridTemplateColumns.split(' ').length, rows=[];
+    [...gm.children].forEach((e,i)=>{ const r=Math.floor(i/nc); rows[r]=Math.max(rows[r]||0,e.getBoundingClientRect().height/k); });
+    gm.style.gridTemplateRows=rows.map(h=>(Math.ceil((h+2)/sp)*sp-2)+'px').join(' ');
+    const gr=gm.getBoundingClientRect(), x0=(gr.left-br.left)/k+1, y0=(gr.top-br.top)/k+1;
+    ban.style.setProperty('--gs',sp+'px');
+    ban.style.setProperty('--gx',(x0%sp-sp/2)+'px');
+    ban.style.setProperty('--gy',(y0%sp-sp/2)+'px');
+  };
+  fit(); document.fonts.ready.then(fit); new ResizeObserver(fit).observe(ban);
+}
+const n2=k=>String(k).padStart(2,'0');
 const chips = t => `<div class="chips">${t.map(x=>`<span class="chip">${x}</span>`).join('')}</div>`;
 /* programas con su icono: en tira que se mueve sola (Software) o en fila quieta (Software de trabajo) */
 const SW_PNG = ['photoshop','illustrator','painter','designer','3dsmax','zbrush'];   // dibujados a mano; el resto, SVG de Simple Icons
@@ -1272,13 +1302,14 @@ const swItem = n => {
   const ini = String(n).split(/\s+/).map(w => w[0]).join('').slice(0, 2);
   return `<span class="sw">${m ? `<img src="img/software/${m[1]}" alt="" width="46" height="46" decoding="async">` : `<span class="sw-ini">${esc(ini)}</span>`}<span class="sw-n">${esc(n)}</span></span>`;
 };
-const swSec = (label, v, moving) => {
+const swSec = (label, v, moving, bare) => {
+  const L = bare ? '' : `<span class="lbl">${label}</span>`;
   const names = list(v).filter(Boolean); if (!names.length) return '';
   const one = names.map(swItem).join('');
-  if (!moving || reduce) return `<div class="sec"><span class="lbl">${label}</span><div class="sw-row">${one}</div></div>`;
+  if (!moving || reduce) return `<div class="sec">${L}<div class="sw-row">${one}</div></div>`;
   const reps = Math.max(1, Math.ceil(10 / names.length));          // la mitad de la tira tiene que ser más ancha que la ficha
   const half = one.repeat(reps);
-  return `<div class="sec"><span class="lbl">${label}</span><div class="sw-strip" style="--n:${names.length * reps}">
+  return `<div class="sec">${L}<div class="sw-strip" style="--n:${names.length * reps}">
     <div class="sw-track"><div class="sw-set">${half}</div><div class="sw-set" aria-hidden="true">${half}</div></div></div></div>`;
 };
 const BRAND = [[/steampowered/,'steam'],[/nintendo\./,'nintendo'],[/playstation\./,'playstation'],[/xbox\./,'xbox'],[/itch\.io/,'itch']];   // botones con el color de cada tienda
@@ -1321,7 +1352,7 @@ function render(i){
     let buy=L.filter(([,u])=>STORE.test(u)); if(!buy.length && L.length) buy=[L[0]];
     const rest=L.filter(x=>!buy.includes(x));
     // ficha del juego: banner con el color del disco, tráiler, tiendas, mi trabajo, premios/críticas y enlaces
-    const n2=k=>String(k).padStart(2,'0'); let sn=0;
+    let sn=0;
     const H=(t)=>`<h4 class="g-h"><span>${t}</span><i></i><em>// ${n2(++sn)}</em></h4>`;
     const meta=[['Estudio',it.studio],['Publisher',it.publisher],['Plataformas',it.platforms],['Género',it.genre]].filter(([,v])=>v);
     const kick=[it.year,it.engine].filter(Boolean).join(' // ');
@@ -1344,42 +1375,38 @@ function render(i){
       ${it.awards||it.scores?`<section class="g-block">${H('Premios y críticas')}${reception(it)}</section>`:''}
       ${rest.length?`<section class="g-block">${H('Enlaces')}${linksHTML(rest,false)}</section>`:''}
     </article>`;
-    // los puntos del banner caen justo sobre las líneas de los datos: el paso de la trama divide el ancho de cada casilla y la altura de cada fila
-    const ban=panel.querySelector('.g-ban'), gm=ban.querySelector('.g-meta');
-    if(gm){
-      const fitBan=()=>{
-        // el panel entra con una animación de escala: se corrige dividiendo por ella
-        const br=ban.getBoundingClientRect(), k=br.width/ban.offsetWidth||1;
-        const cw=gm.children[0].getBoundingClientRect().width/k; if(!cw) return;
-        const sp=cw/Math.max(1,Math.round(cw/14));
-        gm.style.gridAutoRows='';
-        const h=Math.max(...[...gm.children].map(e=>e.getBoundingClientRect().height/k));
-        gm.style.gridAutoRows=(Math.ceil((h+2)/sp)*sp-2)+'px';
-        const gr=gm.getBoundingClientRect(), x0=(gr.left-br.left)/k+1, y0=(gr.top-br.top)/k+1;
-        ban.style.setProperty('--gs',sp+'px');
-        ban.style.setProperty('--gx',(x0%sp-sp/2)+'px');
-        ban.style.setProperty('--gy',(y0%sp-sp/2)+'px');
-      };
-      fitBan(); document.fonts.ready.then(fitBan); new ResizeObserver(fitBan).observe(ban);
-    }
+    fitBan(panel.querySelector('.g-ban'));
     return;
   } else if(it.kind==='art'){
     info=`<div class="tags"><span class="tag">${it.genre}</span><span class="tag">${it.pieces.length} piezas</span></div>
       <h3 id="scr-title">${it.title}</h3><p>${it.blurb}</p>
       ${gallery(it.pieces.map(([t,s,u,im])=>[im,t,u,s]))}`;
   } else if(it.kind==='about'){
-    const bio = String(PERFIL.bio || '').split(/\n\s*\n/).map(t => t.trim()).filter(Boolean).map(t => `<p>${esc(t)}</p>`).join('');
-    const tags = [PERFIL.ciudad].filter(Boolean).map(t => `<span class="tag">${esc(t)}</span>`).join('');
-    const sec = (l, v) => { const x = strs(v); return x ? `<div class="sec"><span class="lbl">${l}</span>${chips(x)}</div>` : ''; };
+    // misma ficha que los juegos: banner del color del cartel (azul; amarillo en modo oscuro) con la foto, datos y secciones numeradas
+    const bio = String(PERFIL.bio || '').split(/\n\s*\n/).map(t => t.trim()).filter(Boolean).map(t => `<p class="g-lead">${esc(t)}</p>`).join('');
     const idiomas = Array.isArray(PERFIL.idiomas) ? PERFIL.idiomas : String(PERFIL.idiomas || '').split(/\s*[·,]\s*/).filter(Boolean);
-    info=`<div class="tags">${tags}</div>
-      <h3 id="scr-title">Sobre mí</h3>
-      ${bio}
-      ${sec('Idiomas', idiomas)}
-      ${sec('Especialidades', PERFIL.especialidades)}
-      ${sec('Otras habilidades', PERFIL.habilidadesBasicas)}
-      ${swSec('Software', PERFIL.software, true)}
-      ${swSec('Software de trabajo', PERFIL.equipo, false)}`;
+    const meta=[['Profesión',PERFIL.profesion],['Ciudad',PERFIL.ciudad],['Idiomas',idiomas.join(' · ')],['Disponibilidad',PERFIL.disponibilidad]].filter(([,v])=>v);
+    let sn=0; const H=(t)=>`<h4 class="g-h"><span>${t}</span><i></i><em>// ${n2(++sn)}</em></h4>`;
+    const cs=(t,v)=>{ const x=strs(v); return x?`<section class="g-block">${H(t)}${chips(x)}</section>`:''; };
+    const sw=(t,v,m)=>{ const x=swSec(t,v,m,true); return x?`<section class="g-block">${H(t)}${x}</section>`:''; };
+    const foto = P(PERFIL.foto || PERFIL.avatar);
+    panel.innerHTML = bar + `<article class="g-sheet ab-sheet" style="--cc:var(--poster)">
+      <header class="g-ban ab-ban">
+        <span class="g-str" aria-hidden="true"></span>
+        <div class="ab-top">
+          ${foto?`<img class="ab-foto" src="${foto}" alt="Foto de ${esc(PERFIL.nombre||'')}" decoding="async">`:''}
+          <div><span class="g-kick">Sobre mí</span><h3 id="scr-title">${esc(PERFIL.nombre||'Sobre mí')}</h3></div>
+        </div>
+        ${meta.length?`<dl class="g-meta">${meta.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`:''}
+      </header>
+      ${bio?`<section class="g-block">${H('Quién soy')}${bio}</section>`:''}
+      ${cs('Especialidades',PERFIL.especialidades)}
+      ${cs('Otras habilidades',PERFIL.habilidadesBasicas)}
+      ${sw('Software',PERFIL.software,true)}
+      ${sw('Software de trabajo',PERFIL.equipo,false)}
+    </article>`;
+    fitBan(panel.querySelector('.g-ban'));
+    return;
   } else {
     const redes = list(PERFIL.redes).filter(x => x.url).map(x => [esc(x.texto || x.url), esc(x.url)]);
     info=`${PERFIL.disponibilidad ? `<span class="status">${esc(PERFIL.disponibilidad)}</span>` : ''}
