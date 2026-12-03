@@ -664,14 +664,15 @@ html.poster .deco{--gr:round(down,100vw - 16px,50px);--gb:round(down,100vh,50px)
   --stripes-thick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpolygon points='0,0 14,0 0,14'/%3E%3Cpolygon points='20,0 20,14 14,20 0,20'/%3E%3C/svg%3E");
   --stripes-sq:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpolygon points='0,0 10,0 0,10'/%3E%3Cpolygon points='20,0 20,10 10,20 0,20'/%3E%3C/svg%3E")}
 /* crucecitas centradas en casillas libres de la cuadrícula, que giran a saltos (cada una con su desfase) */
-.dc-plus{width:50px;height:50px;opacity:.6}
-.dc-plus::before,.dc-plus::after{content:"";position:absolute;left:50%;top:50%;width:20px;height:2px;margin:-1px 0 0 -10px;background:currentColor}
+/* cada cruz (14px) va dentro de su casilla en un punto distinto: --x/--y es su esquina dentro de la casilla */
+.dc-plus{width:14px;height:14px;opacity:.6;margin:var(--y,18px) 0 0 var(--x,18px)}
+.dc-plus::before,.dc-plus::after{content:"";position:absolute;left:0;top:6px;width:14px;height:2px;background:currentColor}
 .dc-plus::after{transform:rotate(90deg)}
-.dc-plus.p1{left:150px;top:100px}
-.dc-plus.p2{left:200px;top:calc(var(--gd) + 200px);animation-delay:-1.3s!important}
-.dc-plus.p3{left:300px;top:calc(var(--gd) + 50px);animation-delay:-2.1s!important}
-.dc-plus.p4{left:calc(var(--gr) - 50px);top:150px;animation-delay:-.7s!important}
-.dc-plus.p5{left:calc(var(--gr) - 300px);top:calc(var(--gb) - 150px);animation-delay:-2.9s!important}
+.dc-plus.p1{--x:30px;--y:7px;left:150px;top:100px}
+.dc-plus.p2{--x:7px;--y:29px;left:200px;top:calc(var(--gd) + 200px);animation-delay:-1.3s!important}
+.dc-plus.p3{--x:28px;--y:27px;left:300px;top:calc(var(--gd) + 50px);animation-delay:-2.1s!important}
+.dc-plus.p4{--x:9px;--y:9px;left:calc(var(--gr) - 50px);top:150px;animation-delay:-.7s!important}
+.dc-plus.p5{--x:22px;--y:30px;left:calc(var(--gr) - 300px);top:calc(var(--gb) - 150px);animation-delay:-2.9s!important}
 @media (max-width:1100px){.dc-jp,.dc-rg,.dc-ring,.dc-chev{opacity:.25}}
 @media (prefers-reduced-motion:no-preference){html.poster .dc-ring::before{animation:ring-spin 60s linear infinite}}
 @keyframes ring-spin{to{transform:rotate(360deg)}}
