@@ -490,7 +490,7 @@ html.booting .wrap{animation:boot-in .8s .85s cubic-bezier(.2,.8,.2,1) both}
 :root{--poster:#3d63f2;--poster-2:#ffc531;--poster-3:#ff6a3d;--poster-ink:#ffffff;
   --f-tech:'Tektur','M PLUS Rounded 1c',system-ui,sans-serif;--f-title:'Archivo','Arial Black',system-ui,sans-serif;--f-mono:'Space Mono',ui-monospace,monospace;--f-jp:'Dela Gothic One','M PLUS Rounded 1c',sans-serif;
   --case:#fbfbfc;--case-edge:#dcdde2;--deco:rgba(61,99,242,.55)}
-:root[data-mode="dark"]{--poster:#3557d8;--case:#34363b;--case-edge:#4a4d53;--deco:rgba(120,148,255,.45)}
+:root[data-mode="dark"]{--poster:#ffc531;--poster-2:#3d63f2;--poster-ink:#1d1e22;--case:#34363b;--case-edge:#4a4d53;--deco:rgba(255,197,49,.38)}
 
 /* --- banner --- */
 html.poster .top{position:relative;overflow:hidden;isolation:isolate;border-radius:22px;background:var(--poster);color:var(--poster-ink);
@@ -536,6 +536,22 @@ html.poster .bn-foot i{flex:1;height:2px;min-width:20px;background:repeating-lin
 html.poster .bn-foot b{color:var(--poster-2)}
 @media (max-width:760px){html.poster .bn-str,html.poster .bn-ring{display:none} html.poster .bn-foot .opt{display:none}
   html.poster .ico .tip{font:700 10px/1.1 var(--f-tech);letter-spacing:.04em;white-space:normal;width:66px;text-align:center}}
+
+/* modo oscuro: el banner se invierte (fondo amarillo, acentos azules) y los textos pasan a tinta oscura */
+html.poster[data-mode="dark"] .top{box-shadow:0 22px 44px -28px rgba(255,180,20,.45)}
+html.poster[data-mode="dark"] .top::before{background:radial-gradient(rgba(0,0,0,.18) 1.2px,transparent 1.6px) 0 0/14px 14px}
+html.poster[data-mode="dark"] .bn-jp{color:rgba(0,0,0,.09)}
+html.poster[data-mode="dark"] .bn-ring{border-color:rgba(0,0,0,.2);box-shadow:0 0 0 14px transparent,0 0 0 16px rgba(0,0,0,.1)}
+html.poster[data-mode="dark"] .me h1,html.poster[data-mode="dark"] .clock,html.poster[data-mode="dark"] .ico .tip{color:#1d1e22}
+html.poster[data-mode="dark"] .me p,html.poster[data-mode="dark"] .bn-kicker,html.poster[data-mode="dark"] .bn-foot{color:rgba(20,22,26,.82)}
+html.poster[data-mode="dark"] .avatar{box-shadow:0 0 0 4px #1d1e22,0 10px 20px -10px rgba(0,0,0,.45)}
+html.poster[data-mode="dark"] .bn-foot{border-top-color:rgba(0,0,0,.22)}
+html.poster[data-mode="dark"] .bn-foot i{background:repeating-linear-gradient(90deg,rgba(0,0,0,.4) 0 8px,transparent 8px 14px)}
+html.poster[data-mode="dark"] .mode{background:rgba(0,0,0,.16);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25);color:rgba(0,0,0,.55)}
+html.poster[data-mode="dark"] .ico{background:#1d1e22}
+html.poster[data-mode="dark"] .ico svg [stroke="#fff"]{stroke:#1d1e22}
+html.poster[data-mode="dark"]{--sel:#ffc531;--sel-soft:#a37a12}
+html.poster[data-mode="dark"] .btn.primary{color:#1d1e22}
 
 /* --- títulos de sección y nombre seleccionado --- */
 html.poster .now h2{font:900 clamp(22px,2.8vw,32px)/1.05 var(--f-title);font-stretch:125%;text-transform:uppercase;letter-spacing:-.01em}
