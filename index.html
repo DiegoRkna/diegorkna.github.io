@@ -621,6 +621,35 @@ html.poster .lid-front.case.cs-light .cs-top{color:#1d1e22}
 /* el manual mantiene su forma aunque la caja sea más alta que ancha */
 .manual{height:auto;aspect-ratio:.905}
 
+/* --- ficha del juego en una columna: banner del color del disco y bloques con cabecera técnica --- */
+.g-sheet{--ink-on:#fff;display:flex;flex-direction:column;gap:clamp(22px,3vw,34px);max-width:920px;margin:0 auto}
+.g-ban{position:relative;overflow:hidden;isolation:isolate;border-radius:18px;background:var(--cc);color:#fff;padding:clamp(20px,3vw,32px) clamp(20px,3vw,34px) 0;
+  box-shadow:0 18px 36px -26px color-mix(in srgb,var(--cc) 80%,#000)}
+.g-ban::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(rgba(255,255,255,.22) 1.2px,transparent 1.6px) 0 0/14px 14px;
+  -webkit-mask:linear-gradient(100deg,transparent 40%,#000 85%);mask:linear-gradient(100deg,transparent 40%,#000 85%)}
+.g-ban.light{color:#1d1e22}
+.g-ban.light::before{background-image:radial-gradient(rgba(0,0,0,.16) 1.2px,transparent 1.6px)}
+.g-str{position:absolute;right:clamp(20px,3vw,34px);top:clamp(22px,3vw,34px);width:72px;height:12px;background:currentColor;opacity:.85;
+  -webkit-mask:var(--stripes) 0 0/auto 100% repeat-x;mask:var(--stripes) 0 0/auto 100% repeat-x}
+.g-kick{display:flex;align-items:center;gap:8px;font:700 11px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;opacity:.9}
+.g-kick::before{content:"";width:9px;height:9px;background:currentColor}
+.g-ban #scr-title{margin:12px 0 0;font:900 clamp(22px,6.6vw,60px)/.95 var(--f-title);font-stretch:125%;text-transform:uppercase;letter-spacing:-.01em;text-wrap:balance;overflow-wrap:anywhere;color:inherit}
+.g-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;margin:22px calc(-1 * clamp(20px,3vw,34px)) 0;border-top:2px solid currentColor}
+.g-meta div{padding:12px clamp(14px,2vw,20px) 14px;border-left:2px solid color-mix(in srgb,currentColor 35%,transparent)}
+.g-meta div:first-child{border-left:0;padding-left:clamp(20px,3vw,34px)}
+.g-meta dt{font:700 10px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-bottom:6px}
+.g-meta dd{margin:0;font:700 15px/1.25 var(--f-tech)}
+.g-block{display:flex;flex-direction:column;gap:16px;min-width:0}
+.g-block .yt{border-radius:14px;box-shadow:0 0 0 2px var(--cc),0 18px 34px -24px rgba(0,0,0,.6)}
+.g-buy .actions{padding-top:0}
+.g-h{display:flex;align-items:center;gap:10px;margin:0;font:800 13px var(--f-title);font-stretch:125%;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.g-h::before{content:"";width:11px;height:11px;background:var(--cc)}
+.g-h i{flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--dash) 0 8px,transparent 8px 14px)}
+.g-h em{font:700 11px var(--f-mono);font-style:normal;letter-spacing:.12em;color:var(--muted)}
+.g-lead{margin:0;font-size:17px;line-height:1.55;max-width:68ch}
+.g-sheet .did li::before{border-radius:0;background:var(--cc)}
+@media (max-width:760px){.g-meta{grid-template-columns:1fr 1fr}.g-meta div:nth-child(odd){border-left:0;padding-left:clamp(20px,3vw,34px)}.g-meta div:nth-child(n+3){border-top:2px solid color-mix(in srgb,currentColor 35%,transparent)}.g-str{display:none}}
+
 /* --- ficha del juego: mismos títulos técnicos --- */
 html.poster #scr-title{font-family:var(--f-title);font-weight:900;font-stretch:125%;text-transform:uppercase;letter-spacing:-.01em}
 html.poster .lbl{font-family:var(--f-mono);letter-spacing:.14em}
@@ -1285,18 +1314,31 @@ function render(i){
     const L=it.links||[], STORE=/itch\.io|steampowered|epicgames|gog\.com|nintendo\.|playstation\.|xbox\./i;
     let buy=L.filter(([,u])=>STORE.test(u)); if(!buy.length && L.length) buy=[L[0]];
     const rest=L.filter(x=>!buy.includes(x));
-    info=`<div class="tags"><span class="tag">Juego ${gi} de ${GAMES.length}</span>${it.year?`<span class="tag">${it.year}</span>`:''}${it.engine?`<span class="tag">${it.engine}</span>`:''}</div>
-      <h3 id="scr-title">${it.title}</h3>
-      ${trailer(it)}
-      ${linksHTML(buy)}
-      <p>${it.blurb}</p>
-      <div class="role"><span class="lbl">Mi papel</span>${it.role?`<strong>${it.role}</strong>`:`<span class="tag todo">Por completar</span>`}</div>
-      ${it.did?`<div class="sec"><span class="lbl">Qué hice</span><ul class="did">${it.did.map(t=>`<li>${t}</li>`).join('')}</ul></div>`:''}
-      ${it.gallery?`<div class="sec"><span class="lbl">Arte del proyecto</span>${gallery(it.gallery)}</div>`:''}
-      ${reception(it)}
-      ${it.tools?`<div class="sec"><span class="lbl">Herramientas</span>${chips(it.tools)}</div>`:''}
-      <dl class="meta"><dt>Estudio</dt><dd>${it.studio}</dd>${it.publisher?`<dt>Publisher</dt><dd>${it.publisher}</dd>`:''}${it.platforms?`<dt>Plataformas</dt><dd>${it.platforms}</dd>`:''}<dt>Género</dt><dd>${it.genre}</dd></dl>
-      ${linksHTML(rest,false)}`;
+    // ficha del juego: banner con el color del disco, tráiler, tiendas, mi trabajo, premios/críticas y enlaces
+    const n2=k=>String(k).padStart(2,'0'); let sn=0;
+    const H=(t)=>`<h4 class="g-h"><span>${t}</span><i></i><em>// ${n2(++sn)}</em></h4>`;
+    const meta=[['Estudio',it.studio],['Publisher',it.publisher],['Plataformas',it.platforms],['Género',it.genre]].filter(([,v])=>v);
+    const kick=[`Juego ${n2(gi)}/${n2(GAMES.length)}`,it.year,it.engine].filter(Boolean).join(' // ');
+    panel.innerHTML = bar + `<article class="g-sheet" style="--cc:${it.cc||it.b}">
+      <header class="g-ban${it.ccLight?' light':''}">
+        <span class="g-str" aria-hidden="true"></span>
+        <span class="g-kick">${kick}</span>
+        <h3 id="scr-title">${it.title}</h3>
+        ${meta.length?`<dl class="g-meta">${meta.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`:''}
+      </header>
+      ${it.video?`<div class="g-block">${trailer(it)}</div>`:''}
+      ${buy.length?`<div class="g-block g-buy">${linksHTML(buy)}</div>`:''}
+      <section class="g-block">${H('Mi trabajo')}
+        ${it.blurb?`<p class="g-lead">${it.blurb}</p>`:''}
+        <div class="role"><span class="lbl">Mi papel</span>${it.role?`<strong>${it.role}</strong>`:`<span class="tag todo">Por completar</span>`}</div>
+        ${it.did?`<div class="sec"><span class="lbl">Qué hice</span><ul class="did">${it.did.map(t=>`<li>${t}</li>`).join('')}</ul></div>`:''}
+        ${it.tools?`<div class="sec"><span class="lbl">Herramientas</span>${chips(it.tools)}</div>`:''}
+      </section>
+      ${it.gallery?`<section class="g-block">${H('Arte del proyecto')}${gallery(it.gallery)}</section>`:''}
+      ${it.awards||it.scores?`<section class="g-block">${H('Premios y críticas')}${reception(it)}</section>`:''}
+      ${rest.length?`<section class="g-block">${H('Enlaces')}${linksHTML(rest,false)}</section>`:''}
+    </article>`;
+    return;
   } else if(it.kind==='art'){
     info=`<div class="tags"><span class="tag">${it.genre}</span><span class="tag">${it.pieces.length} piezas</span></div>
       <h3 id="scr-title">${it.title}</h3><p>${it.blurb}</p>
