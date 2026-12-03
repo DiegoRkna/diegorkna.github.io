@@ -663,7 +663,15 @@ html.poster .deco{--gr:round(down,100vw - 16px,50px);--gb:round(down,100vh,50px)
 :root{--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50' viewBox='0 0 50 50'%3E%3Cpolygon points='4,3 22,3 45,25 22,47 4,47 27,25'/%3E%3C/svg%3E");
   --stripes-thick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpolygon points='0,0 14,0 0,14'/%3E%3Cpolygon points='20,0 20,14 14,20 0,20'/%3E%3C/svg%3E");
   --stripes-sq:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpolygon points='0,0 10,0 0,10'/%3E%3Cpolygon points='20,0 20,10 10,20 0,20'/%3E%3C/svg%3E")}
-.dc-plus{left:16vw;top:9vh;font:400 30px/1 var(--f-mono);opacity:.6;transform-origin:50% 52%}
+/* crucecitas centradas en casillas libres de la cuadrícula, que giran a saltos (cada una con su desfase) */
+.dc-plus{width:50px;height:50px;opacity:.6}
+.dc-plus::before,.dc-plus::after{content:"";position:absolute;left:50%;top:50%;width:20px;height:2px;margin:-1px 0 0 -10px;background:currentColor}
+.dc-plus::after{transform:rotate(90deg)}
+.dc-plus.p1{left:150px;top:100px}
+.dc-plus.p2{left:200px;top:calc(var(--gd) - 100px);animation-delay:-1.3s!important}
+.dc-plus.p3{left:300px;top:calc(var(--gd) + 50px);animation-delay:-2.1s!important}
+.dc-plus.p4{left:calc(var(--gr) - 50px);top:150px;animation-delay:-.7s!important}
+.dc-plus.p5{left:calc(var(--gr) - 300px);top:calc(var(--gb) - 150px);animation-delay:-2.9s!important}
 @media (max-width:1100px){.dc-jp,.dc-rg,.dc-ring,.dc-chev{opacity:.25}}
 @media (prefers-reduced-motion:no-preference){html.poster .dc-ring::before{animation:ring-spin 60s linear infinite}}
 @keyframes ring-spin{to{transform:rotate(360deg)}}
@@ -698,7 +706,7 @@ html.poster .deco{--gr:round(down,100vw - 16px,50px);--gb:round(down,100vh,50px)
   <span class="dc-ring"><svg class="dc-sph" viewBox="-110 -110 220 220"><circle r="108"/><ellipse rx="83" ry="108"/><ellipse rx="54" ry="108"/><ellipse rx="22" ry="108"/><g id="sph-lat"></g></svg></span>
   <span class="dc-sq"><i></i></span><span class="dc-chev"></span>
   <span class="dc-rg"><i class="dc-bar"></i><i class="dc-box"></i><i class="dc-arr"><svg viewBox="0 0 68 68"><path d="M0 0H68V68H49V36L17 68H0V53L34 19H0Z"/></svg></i><span class="dc-code">RKNA // SYS-01<br>GAME ART UNIT<br>BCN · ES</span></span>
-  <span class="dc-dots"></span><span class="dc-plus">+</span>
+  <span class="dc-dots"></span><span class="dc-plus p1"></span><span class="dc-plus p2"></span><span class="dc-plus p3"></span><span class="dc-plus p4"></span><span class="dc-plus p5"></span>
 </div>
 <div class="wrap">
   <header class="top">
