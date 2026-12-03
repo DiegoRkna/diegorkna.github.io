@@ -567,6 +567,8 @@ html.poster .top{view-transition-name:banner}
 html.poster[data-mode="dark"]{--sel:#ffc531;--sel-soft:#a37a12}
 /* cuadrícula del fondo del mismo tono que los gráficos del fondo (azul en claro, amarillo en oscuro) */
 html.poster{--grid:rgba(61,99,242,.14)}
+/* cuadrícula quieta en el estilo póster */
+html.poster body::after{animation:none}
 html.poster[data-mode="dark"]{--grid:rgba(255,197,49,.09)}
 html.poster[data-mode="dark"] .btn.primary{color:#1d1e22}
 
