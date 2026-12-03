@@ -5,7 +5,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Nunito:wght@400;600;700&family=Tektur:wght@500;700;800;900&family=Dela+Gothic+One&family=Space+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Nunito:wght@400;600;700&family=Archivo:wdth,wght@125,800;125,900&family=Tektur:wght@500;700;800;900&family=Dela+Gothic+One&family=Space+Mono:wght@400;700&display=swap">
 <style>
 /* Layout: menú de inicio de consola; barra de iconos redondos y reloj arriba, cuadrícula de juegos cuadrados, ficha blanca al abrir. */
 :root{
@@ -484,7 +484,7 @@ html.booting .wrap{animation:boot-in .8s .85s cubic-bezier(.2,.8,.2,1) both}
    gráficos sueltos en el fondo. Todo cuelga de html.poster.
    ====================================================================== */
 :root{--poster:#3d63f2;--poster-2:#ffc531;--poster-3:#ff6a3d;--poster-ink:#ffffff;
-  --f-tech:'Tektur','M PLUS Rounded 1c',system-ui,sans-serif;--f-mono:'Space Mono',ui-monospace,monospace;--f-jp:'Dela Gothic One','M PLUS Rounded 1c',sans-serif;
+  --f-tech:'Tektur','M PLUS Rounded 1c',system-ui,sans-serif;--f-title:'Archivo','Arial Black',system-ui,sans-serif;--f-mono:'Space Mono',ui-monospace,monospace;--f-jp:'Dela Gothic One','M PLUS Rounded 1c',sans-serif;
   --case:#fbfbfc;--case-edge:#dcdde2;--deco:rgba(61,99,242,.55)}
 :root[data-mode="dark"]{--poster:#3557d8;--case:#34363b;--case-edge:#4a4d53;--deco:rgba(120,148,255,.45)}
 
@@ -507,7 +507,7 @@ html.poster .bn-kicker{display:flex;align-items:center;gap:8px;font:700 11px/1 v
 html.poster .bn-kicker::before{content:"";width:9px;height:9px;background:var(--poster-2)}
 html.poster .me{gap:clamp(12px,2vw,20px);align-items:center;flex:1 1 360px}
 html.poster .avatar{width:clamp(58px,7vw,86px);height:clamp(58px,7vw,86px);border-radius:16px;box-shadow:0 0 0 4px #fff,0 10px 20px -10px rgba(0,0,0,.45)}
-html.poster .me h1{font:900 clamp(26px,4.6vw,58px)/.92 var(--f-tech);text-transform:uppercase;letter-spacing:.005em;color:#fff;text-wrap:balance}
+html.poster .me h1{font:900 clamp(24px,4vw,50px)/.95 var(--f-title);font-stretch:125%;text-transform:uppercase;letter-spacing:-.01em;color:#fff;text-wrap:balance}
 html.poster .me p{margin-top:8px;color:rgba(255,255,255,.9);font:700 clamp(12px,1.2vw,14px)/1.2 var(--f-mono);letter-spacing:.08em;text-transform:uppercase}
 html.poster .clock{color:#fff;font-family:var(--f-tech);font-weight:700}
 /* reloj y modo claro/oscuro en la esquina de arriba a la derecha del banner; los iconos bajan a la línea del nombre */
@@ -534,9 +534,9 @@ html.poster .bn-foot b{color:var(--poster-2)}
   html.poster .ico .tip{font:700 10px/1.1 var(--f-tech);letter-spacing:.04em;white-space:normal;width:66px;text-align:center}}
 
 /* --- títulos de sección y nombre seleccionado --- */
-html.poster .now h2{font:800 clamp(24px,3.2vw,36px)/1.05 var(--f-tech);text-transform:uppercase;letter-spacing:.01em}
+html.poster .now h2{font:900 clamp(22px,2.8vw,32px)/1.05 var(--f-title);font-stretch:125%;text-transform:uppercase;letter-spacing:-.01em}
 html.poster .now p{font:700 12px/1.4 var(--f-mono);letter-spacing:.06em;text-transform:uppercase}
-html.poster .group-label{display:flex;align-items:center;gap:10px;font:800 14px var(--f-tech);letter-spacing:.14em;color:var(--ink)}
+html.poster .group-label{display:flex;align-items:center;gap:10px;font:800 13px var(--f-title);font-stretch:125%;letter-spacing:.08em;color:var(--ink)}
 html.poster .group-label::before{content:"";width:11px;height:11px;background:var(--poster)}
 html.poster .group-label::after{content:attr(data-code);margin-left:auto;font:700 11px var(--f-mono);letter-spacing:.12em;color:var(--muted)}
 html.poster .hints{font-family:var(--f-mono);text-transform:uppercase;font-size:11px;letter-spacing:.08em}
@@ -547,7 +547,7 @@ html.poster .tile .frame.case{aspect-ratio:auto;padding:0;border-radius:12px;bac
   box-shadow:inset 0 0 0 1px var(--case-edge),0 8px 16px -10px rgba(0,0,0,.35)}
 html.poster .tile .frame.case::after{border-radius:17px}
 html.poster .cs-top{display:flex;align-items:center;gap:3cqw;height:14cqw;padding:0 4.5cqw;border-radius:12px 12px 0 0;background:var(--cc,var(--b));color:#fff;
-  font:800 6.6cqw/1 var(--f-tech);letter-spacing:.03em;text-transform:uppercase;overflow:hidden}
+  font:900 5.6cqw/1 var(--f-title);font-stretch:125%;letter-spacing:0;text-transform:uppercase;overflow:hidden}
 html.poster .cs-t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* rayas como imagen SVG enmascarada: con gradientes inclinados salían dientes de sierra */
 :root{--stripes:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpolygon points='0,10 4.4,10 10,0 5.6,0'/%3E%3C/svg%3E")}
@@ -574,7 +574,7 @@ html.poster .lid-front.case.cs-light .cs-top{color:#1d1e22}
 .manual{height:auto;aspect-ratio:.905}
 
 /* --- ficha del juego: mismos títulos técnicos --- */
-html.poster #scr-title{font-family:var(--f-tech);font-weight:800;text-transform:uppercase;letter-spacing:.01em}
+html.poster #scr-title{font-family:var(--f-title);font-weight:900;font-stretch:125%;text-transform:uppercase;letter-spacing:-.01em}
 html.poster .lbl{font-family:var(--f-mono);letter-spacing:.14em}
 html.poster .tag{font-family:var(--f-mono);letter-spacing:.06em;text-transform:uppercase;font-size:11px}
 
