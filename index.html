@@ -279,6 +279,9 @@ a.ico{text-decoration:none;color:inherit}
 .btn.playstation{background:#0070d1}
 .btn.xbox{background:#107c10}
 .btn.itch{background:#fa5c5c}
+.btn.artstation{background:#13aff0}
+.btn.xcom{background:#0f1419}
+:root[data-mode="dark"] .btn.xcom{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28)}
 .btn.round{width:44px;height:44px;padding:0}
 .btn .arr{width:18px;height:18px;flex:0 0 auto}
 .btn.round .arr{width:20px;height:20px}
@@ -653,12 +656,20 @@ html.poster .lid-front.case.cs-light .cs-top{color:#1d1e22}
 .g-role.light{color:#1d1e22}
 .g-sheet .did li::before{background:var(--cc)}
 .ab-ban{color:var(--poster-ink)}
+.ab-ban #scr-title{overflow-wrap:normal}
 :root[data-mode="dark"] .ab-ban::before{background-image:radial-gradient(rgba(0,0,0,.16) 1.2px,transparent 1.6px)}
 .ab-top{display:flex;align-items:center;gap:clamp(16px,2.6vw,28px)}
 .ab-top > div{min-width:0}
 .ab-foto{flex:none;width:clamp(84px,13vw,128px);aspect-ratio:1;object-fit:cover;border-radius:14px;border:3px solid currentColor;box-shadow:6px 6px 0 var(--poster-2)}
+.ct-msg{margin:12px 0 0;max-width:52ch;font-size:16px;line-height:1.5;opacity:.92}
+.ct-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#3ddc84;margin-right:8px;vertical-align:1px;box-shadow:0 0 0 3px rgba(61,220,132,.3)}
+@media (prefers-reduced-motion:no-preference){.ct-dot{animation:ct-pulse 1.8s ease-in-out infinite}}
+@keyframes ct-pulse{50%{box-shadow:0 0 0 6px rgba(61,220,132,0)}}
+.ct-mail{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:16px;border-radius:16px;border:2px dashed color-mix(in srgb,var(--cc) 60%,transparent);background:color-mix(in srgb,var(--cc) 8%,transparent)}
+.ct-mail code{flex:1 1 auto;min-width:0;font:800 clamp(16px,2.6vw,24px)/1.2 var(--f-title);font-stretch:125%;user-select:all;word-break:break-all;color:var(--ink)}
+.ct-mail .btn.primary{background:var(--cc);color:var(--poster-ink)}
 .ab-sheet .g-lead + .g-lead{margin-top:-4px}
-@media (max-width:560px){.ab-top{flex-direction:column;align-items:flex-start;gap:14px}.ab-ban #scr-title{font-size:clamp(22px,8.4vw,40px)}}
+@media (max-width:560px){.ab-top{flex-direction:column;align-items:flex-start;gap:14px}.ab-ban #scr-title{font-size:clamp(22px,7.6vw,40px)}}
 .ab-sheet .chip{display:inline-flex;align-items:center;gap:8px}
 .ab-sheet .chip::before{content:"";width:8px;height:8px;background:var(--cc);flex:none}
 .g-lead{white-space:pre-line;margin:0;font-size:17px;line-height:1.55;max-width:68ch}
@@ -1312,7 +1323,7 @@ const swSec = (label, v, moving, bare) => {
   return `<div class="sec">${L}<div class="sw-strip" style="--n:${names.length * reps}">
     <div class="sw-track"><div class="sw-set">${half}</div><div class="sw-set" aria-hidden="true">${half}</div></div></div></div>`;
 };
-const BRAND = [[/steampowered/,'steam'],[/nintendo\./,'nintendo'],[/playstation\./,'playstation'],[/xbox\./,'xbox'],[/itch\.io/,'itch']];   // botones con el color de cada tienda
+const BRAND = [[/artstation\.com/,'artstation'],[/(^|\/\/)(www\.)?(x|twitter)\.com/,'xcom'],[/steampowered/,'steam'],[/nintendo\./,'nintendo'],[/playstation\./,'playstation'],[/xbox\./,'xbox'],[/itch\.io/,'itch']];   // botones con el color de cada tienda
 const linksHTML = (l,first=true) => !l || !l.length ? '' : `<div class="actions">${l.map(([t,u],k)=>{
   const b=(BRAND.find(([r])=>r.test(u))||[])[1];
   return `<a class="btn${b?' store '+b:k===0&&first?' primary':''}" href="${u}" target="_blank" rel="noopener">${t} ↗</a>`; }).join('')}</div>`;
@@ -1408,12 +1419,23 @@ function render(i){
     fitBan(panel.querySelector('.g-ban'));
     return;
   } else {
+    // contacto con la misma ficha: banner de color con el mensaje y la disponibilidad, correo grande para copiar y redes con su color
     const redes = list(PERFIL.redes).filter(x => x.url).map(x => [esc(x.texto || x.url), esc(x.url)]);
-    info=`${PERFIL.disponibilidad ? `<span class="status">${esc(PERFIL.disponibilidad)}</span>` : ''}
-      <h3 id="scr-title">¿Hablamos?</h3>
-      ${PERFIL.mensajeContacto ? `<p>${esc(PERFIL.mensajeContacto)}</p>` : ''}
-      ${PERFIL.email ? `<div class="sec"><span class="lbl">Correo</span><div class="mail"><code id="mail">${esc(PERFIL.email)}</code><button type="button" class="btn primary" data-act="copy">Copiar</button></div></div>` : ''}
-      ${redes.length ? `<div class="sec"><span class="lbl">Dónde encontrarme</span>${linksHTML(redes,false)}</div>` : ''}`;
+    const meta=[['Disponibilidad',PERFIL.disponibilidad],['Ciudad',PERFIL.ciudad]].filter(([,v])=>v);
+    let sn=0; const H=(t)=>`<h4 class="g-h"><span>${t}</span><i></i><em>// ${n2(++sn)}</em></h4>`;
+    panel.innerHTML = bar + `<article class="g-sheet ab-sheet" style="--cc:var(--poster)">
+      <header class="g-ban ab-ban">
+        <span class="g-str" aria-hidden="true"></span>
+        <span class="g-kick">Contacto</span>
+        <h3 id="scr-title">¿Hablamos?</h3>
+        ${PERFIL.mensajeContacto ? `<p class="ct-msg">${esc(PERFIL.mensajeContacto)}</p>` : ''}
+        ${meta.length?`<dl class="g-meta">${meta.map(([k,v],i)=>`<div><dt>${k}</dt><dd>${i===0?'<span class="ct-dot" aria-hidden="true"></span>':''}${esc(v)}</dd></div>`).join('')}</dl>`:''}
+      </header>
+      ${PERFIL.email ? `<section class="g-block">${H('Correo')}<div class="ct-mail"><code id="mail">${esc(PERFIL.email)}</code><button type="button" class="btn primary" data-act="copy">Copiar</button></div></section>` : ''}
+      ${redes.length ? `<section class="g-block">${H('Dónde encontrarme')}${linksHTML(redes,false)}</section>` : ''}
+    </article>`;
+    fitBan(panel.querySelector('.g-ban'));
+    return;
   }
   panel.innerHTML = bar + `<div class="scr-grid${it.video?' has-video':''}"><div class="media"><div class="frame">${artHTML(it)}</div></div><div class="info">${info}</div></div>`;
 }
