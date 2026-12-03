@@ -642,7 +642,9 @@ html.poster .deco{--gr:round(down,100vw - 16px,50px);--gb:round(down,100vh,50px)
 .dc-sq{left:0;top:max(calc(var(--gd) + 250px),calc(var(--gb) - 150px));width:250px;height:100px;opacity:.5}
 .dc-sq i{position:absolute;inset:0;background:currentColor;-webkit-mask:var(--stripes-sq) 0 0/70px 70px;mask:var(--stripes-sq) 0 0/70px 70px}
 /* cuadrado de puntos (4x4) a una casilla del borde, cuatro puntos por casilla */
-.dc-dots{left:50px;top:var(--gd);width:200px;height:200px;background:radial-gradient(currentColor 2.2px,transparent 2.7px) 0 0/25px 25px;opacity:.5}
+@property --dr{syntax:'<length>';inherits:false;initial-value:2.2px}
+.dc-dots{--dr:2.2px;left:50px;top:var(--gd);width:200px;height:200px;background:radial-gradient(currentColor var(--dr),transparent calc(var(--dr) + .5px)) 0 0/25px 25px;opacity:.5}
+@keyframes dot-pulse{0%,100%{--dr:1px}50%{--dr:4.5px}}
 /* grupo de la derecha: rayas que se mueven, recuadro con X, recuadro de color con flecha y el texto con su borde */
 .dc-rg{left:calc(var(--gr) - 100px);top:100px;width:100px;height:50px}
 .dc-rg > *{position:absolute}
@@ -670,6 +672,7 @@ html[data-mode="dark"] .dc-arr path{stroke:#1d1e22}
 @media (prefers-reduced-motion:no-preference){
   html.poster .bn-kicker::after{animation:str-move 1.4s linear infinite;--sx:9px}
   html.poster .dc-bar{animation:str-move 1.8s linear infinite;--sx:18px}
+  html.poster .dc-dots{animation:dot-pulse 2.4s ease-in-out infinite}
   html.poster .dc-sq i{animation:str-move 2.8s linear infinite;--sx:70px}
   html.poster .dc-plus{animation:x-tick 4s cubic-bezier(.6,0,.2,1.4) infinite}
 }
