@@ -512,6 +512,7 @@ html.poster .me p{margin-top:8px;color:rgba(255,255,255,.9);font:700 clamp(12px,
 html.poster .clock{color:#fff;font-family:var(--f-tech);font-weight:700}
 /* iconos de la cabecera: recuadros claros (también en modo oscuro) con el dibujo del azul del banner */
 html.poster .ico{border-radius:8px;background:#f4f5f7;box-shadow:0 6px 14px -8px rgba(0,0,0,.45)}
+html.poster .ico svg{width:36px;height:36px}
 html.poster .ico svg [fill]:not([fill="none"]):not([fill="#fff"]){fill:var(--poster)}
 html.poster .ico svg [stroke]:not([stroke="#fff"]){stroke:var(--poster)}
 html.poster .ico svg [stroke="#fff"]{stroke:#f4f5f7}
@@ -618,10 +619,10 @@ html.poster .deco{display:block;position:fixed;inset:0;z-index:-1;pointer-events
     <span class="bn-jp" aria-hidden="true">ディエゴ・レケナ</span><span class="bn-str" aria-hidden="true"></span><span class="bn-ring" aria-hidden="true"></span>
     <div class="me"><img class="avatar" src="img/avatar.png" alt="Avatar de Diego Requena"><div><span class="bn-kicker">Portfolio // Game Art</span><h1>Diego Requena</h1><p>Artista 2D / 3D · Barcelona</p></div></div>
     <nav class="icons" aria-label="Secciones">
-      <button type="button" class="ico" data-open="about" aria-label="Sobre mí"><svg viewBox="0 0 32 32"><circle cx="16" cy="10" r="6" fill="#3cb54a"/><path d="M5 28c0-6.5 5-10.5 11-10.5S27 21.5 27 28z" fill="#3cb54a"/></svg><span class="tip">Sobre mí</span></button>
-      <a class="ico" id="cv-link" href="docs/cv.pdf" download="CV_Diego_Requena.pdf" target="_blank" rel="noopener" aria-label="Descargar CV"><svg viewBox="0 0 32 32"><rect x="5" y="4" width="22" height="24" rx="4" fill="#2f8fe8"/><path d="M16 9v10M11.5 14.5 16 19l4.5-4.5M11 23h10" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tip">Descargar CV</span></a>
-      <button type="button" class="ico" data-open="contact" aria-label="Contacto"><svg viewBox="0 0 32 32"><rect x="4" y="7" width="24" height="18" rx="4" fill="#f0553a"/><path d="M7 11l9 6.5 9-6.5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tip">Contacto</span></button>
-      <button type="button" class="ico" id="snd" aria-pressed="true" aria-label="Sonido"><svg viewBox="0 0 32 32"><path d="M6 12h5l7-6v20l-7-6H6z" fill="#8b8e93"/><path d="M22 11c2 2.7 2 7.3 0 10" stroke="#8b8e93" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><span class="tip">Sonido</span></button>
+      <button type="button" class="ico" data-open="about" aria-label="Sobre mí"><svg viewBox="0 0 32 32"><path d="M12 3h8l3 3v7l-3 3h-8l-3-3V6z" fill="#3cb54a"/><path d="M3 29l2.5-8 4.5-3h12l4.5 3 2.5 8z" fill="#3cb54a"/></svg><span class="tip">Sobre mí</span></button>
+      <a class="ico" id="cv-link" href="docs/cv.pdf" download="CV_Diego_Requena.pdf" target="_blank" rel="noopener" aria-label="Descargar CV"><svg viewBox="0 0 32 32"><path d="M5 2h15l7 7v21H5z" fill="#2f8fe8"/><path d="M16 11v10M11 16.5l5 5 5-5M10 25.5h12" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="square"/></svg><span class="tip">Descargar CV</span></a>
+      <button type="button" class="ico" data-open="contact" aria-label="Contacto"><svg viewBox="0 0 32 32"><path d="M2 6h28v20H2z" fill="#f0553a"/><path d="M3 8l13 9.5L29 8" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="square"/></svg><span class="tip">Contacto</span></button>
+      <button type="button" class="ico" id="snd" aria-pressed="true" aria-label="Sonido"><svg viewBox="0 0 32 32"><path d="M2 11h7l9-7v24l-9-7H2z" fill="#8b8e93"/><path d="M22 12l3 4-3 4M26.5 8.5l4 7.5-4 7.5" stroke="#8b8e93" stroke-width="2.6" fill="none" stroke-linecap="square"/></svg><span class="tip">Sonido</span></button>
     </nav>
     <div class="mode-wrap">
       <div class="clock" id="clock" aria-hidden="true">--:--</div>
