@@ -633,7 +633,7 @@ html.poster .deco{display:block;position:fixed;inset:0;z-index:-1;pointer-events
 /* todo encajado en la cuadrícula de 50px del fondo: --gr es la última línea vertical completa y --gb la última horizontal */
 html.poster .deco{--gr:round(down,100vw - 16px,50px);--gb:round(down,100vh,50px);--gd:round(down,40vh,50px)}
 /* círculos: centro en un cruce de la cuadrícula, aro exterior más grueso, aro discontinuo y una esfera de alambre dentro */
-.dc-ring{left:calc(var(--gr) - 250px);top:calc(round(down,52vh,50px) - 200px);width:400px;height:400px;border-radius:50%;border:4px solid currentColor;opacity:.5;
+.dc-ring{left:calc(var(--gr) - 250px);top:calc(round(down,52vh,50px) - 150px);width:400px;height:400px;border-radius:50%;border:4px solid currentColor;opacity:.5;
   display:grid;place-items:center}
 .dc-ring::before{content:"";position:absolute;inset:46px;border-radius:50%;border:2px dashed currentColor}
 .dc-sph{width:216px;height:216px;overflow:visible}
@@ -979,7 +979,7 @@ modeBtn.addEventListener('click',()=>{
   const draw = t => L.forEach((l, i) => { const a = ((i / N + t) % 1) * Math.PI, y = -R * Math.cos(a), x = R * Math.sin(a);
     l.setAttribute('x1', -x); l.setAttribute('x2', x); l.setAttribute('y1', y); l.setAttribute('y2', y); });
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return draw(.05);
-  const loop = ms => { draw(ms / 9000); requestAnimationFrame(loop); }; requestAnimationFrame(loop);
+  const loop = ms => { draw(ms / 18000); requestAnimationFrame(loop); }; requestAnimationFrame(loop);
 })();
 /* la línea blanca del pie del banner cae justo sobre una fila de puntitos */
 (() => {
