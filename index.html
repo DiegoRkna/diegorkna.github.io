@@ -278,6 +278,7 @@ a.ico{text-decoration:none;color:inherit}
 .btn.nintendo{background:#e60012}
 .btn.playstation{background:#0070d1}
 .btn.xbox{background:#107c10}
+.btn.itch{background:#fa5c5c}
 .btn.round{width:44px;height:44px;padding:0}
 .btn .arr{width:18px;height:18px;flex:0 0 auto}
 .btn.round .arr{width:20px;height:20px}
@@ -1280,7 +1281,7 @@ const swSec = (label, v, moving) => {
   return `<div class="sec"><span class="lbl">${label}</span><div class="sw-strip" style="--n:${names.length * reps}">
     <div class="sw-track"><div class="sw-set">${half}</div><div class="sw-set" aria-hidden="true">${half}</div></div></div></div>`;
 };
-const BRAND = [[/steampowered/,'steam'],[/nintendo\./,'nintendo'],[/playstation\./,'playstation'],[/xbox\./,'xbox']];   // botones con el color de cada tienda
+const BRAND = [[/steampowered/,'steam'],[/nintendo\./,'nintendo'],[/playstation\./,'playstation'],[/xbox\./,'xbox'],[/itch\.io/,'itch']];   // botones con el color de cada tienda
 const linksHTML = (l,first=true) => !l || !l.length ? '' : `<div class="actions">${l.map(([t,u],k)=>{
   const b=(BRAND.find(([r])=>r.test(u))||[])[1];
   return `<a class="btn${b?' store '+b:k===0&&first?' primary':''}" href="${u}" target="_blank" rel="noopener">${t} ↗</a>`; }).join('')}</div>`;
