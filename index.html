@@ -554,10 +554,9 @@ html.poster[data-mode="dark"] .ico svg [fill="#fff"]{fill:#1d1e22}
 /* cambio de modo: el banner va en su propia capa (lo pinta el círculo) y el resto de la página se barre de arriba abajo */
 html.poster .top{view-transition-name:banner}
 ::view-transition-old(*),::view-transition-new(*),::view-transition-group(*){animation:none;mix-blend-mode:normal}
-.mode.knob-dark::after{transform:translateX(28px)}
-::view-transition-new(root){-webkit-mask:var(--vt-mask) 0 0/10px auto repeat-x;mask:var(--vt-mask) 0 0/10px auto repeat-x}
-.mode.knob-dark::after,.mode.knob-light::after{transition-duration:.14s}
-.mode.knob-light::after{transform:none}
+:root[data-mode] .mode.knob-dark::after{transform:translateX(28px)}
+:root[data-mode] .mode.knob-dark::after,:root[data-mode] .mode.knob-light::after{transition-duration:.14s}
+:root[data-mode] .mode.knob-light::after{transform:none}
 html.poster[data-mode="dark"]{--sel:#ffc531;--sel-soft:#a37a12}
 html.poster[data-mode="dark"] .btn.primary{color:#1d1e22}
 
@@ -918,18 +917,12 @@ modeBtn.addEventListener('click',()=>{
     const src=hasDot ? rr : modeBtn.getBoundingClientRect();
     const x=src.left+src.width/2-tr.left, y=src.top+src.height/2-tr.top;
     const R=Math.hypot(Math.max(x,tr.width-x),Math.max(y,tr.height-y))+4;
-    /* máscara halftone: arriba opaco, una banda de puntos que van encogiendo y abajo transparente; al deslizarla barre la página */
-    const H=innerHeight, BAND=150; let dots='';
-    for(let k=0,yy=H;yy<H+BAND+5;k++,yy+=5){ const r=Math.max(0,7.5*(1-(yy-H)/BAND)).toFixed(2);
-      dots+= k%2 ? `<circle cx="5" cy="${yy}" r="${r}"/>` : `<circle cx="0" cy="${yy}" r="${r}"/><circle cx="10" cy="${yy}" r="${r}"/>`; }
-    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="10" height="${2*H+BAND}"><rect width="10" height="${H}"/>${dots}</svg>`;
-    root.style.setProperty('--vt-mask',`url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
     const vt=document.startViewTransition(go);
     vt.ready.then(()=>{
       const ease='cubic-bezier(.7,0,.25,1)';
       if(root.classList.contains('poster'))
         root.animate({clipPath:[`circle(${hasDot?9:4}px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:480,easing:ease,fill:'both',pseudoElement:'::view-transition-new(banner)'});
-      root.animate({maskPosition:[`0 ${-(H+BAND)}px`,'0 0'],webkitMaskPosition:[`0 ${-(H+BAND)}px`,'0 0']},{duration:1000,delay:200,easing:'cubic-bezier(.5,0,.3,1)',fill:'both',pseudoElement:'::view-transition-new(root)'});
+      root.animate({clipPath:['inset(0 0 100% 0)','inset(0 0 0% 0)']},{duration:1000,delay:200,easing:'cubic-bezier(.5,0,.3,1)',fill:'both',pseudoElement:'::view-transition-new(root)'});
     }).catch(()=>{});
     vt.finished.finally(()=>{ modeBtn.classList.remove('knob-dark','knob-light'); modeBusy=false; });
   },140);
