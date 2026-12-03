@@ -565,6 +565,9 @@ html.poster .top{view-transition-name:banner}
 :root[data-mode] .mode.knob-dark::after,:root[data-mode] .mode.knob-light::after{transition-duration:.14s}
 :root[data-mode] .mode.knob-light::after{transform:none}
 html.poster[data-mode="dark"]{--sel:#ffc531;--sel-soft:#a37a12}
+/* cuadrícula del fondo del mismo tono que los gráficos del fondo (azul en claro, amarillo en oscuro) */
+html.poster{--grid:rgba(61,99,242,.14)}
+html.poster[data-mode="dark"]{--grid:rgba(255,197,49,.09)}
 html.poster[data-mode="dark"] .btn.primary{color:#1d1e22}
 
 /* --- títulos de sección y nombre seleccionado --- */
