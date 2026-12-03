@@ -60,6 +60,17 @@ content:
       - name: estudio
         label: Estudio o equipo
         type: string
+      - name: desarrollador
+        label: Desarrollador (pie de la caja)
+        type: string
+        description: Nombre corto del estudio que sale abajo en la caja del menú.
+      - name: colorCaja
+        label: Color de la caja
+        type: string
+        description: "Color de la franja de arriba de la caja, como #5b9df8 (el del CD)."
+        pattern:
+          regex: "^#[0-9a-fA-F]{6}$"
+          message: "Escribe un color como #5b9df8"
       - name: publisher
         label: Publisher
         type: string

@@ -496,7 +496,7 @@ html.poster .top::before{content:"";position:absolute;inset:0;z-index:-1;pointer
 html.poster .bn-jp{display:block;position:absolute;z-index:-1;right:-.04em;bottom:-.2em;font:400 clamp(70px,13vw,170px)/1 var(--f-jp);
   color:rgba(255,255,255,.12);white-space:nowrap;pointer-events:none;letter-spacing:-.02em}
 html.poster .bn-str{display:block;position:absolute;z-index:-1;right:clamp(150px,22vw,330px);top:clamp(22px,3vw,34px);width:120px;height:12px;
-  background:repeating-linear-gradient(-55deg,var(--poster-2) 0 6px,transparent 6px 13px)}
+  background:var(--poster-2);-webkit-mask:var(--stripes) 0 0/auto 100% repeat-x;mask:var(--stripes) 0 0/auto 100% repeat-x}
 html.poster .bn-ring{display:block;position:absolute;z-index:-1;width:150px;height:150px;left:52%;top:-60px;border-radius:50%;
   border:2px solid rgba(255,255,255,.25);box-shadow:0 0 0 14px transparent,0 0 0 16px rgba(255,255,255,.12)}
 html.poster .bn-ring::after{content:"";position:absolute;inset:44%;border-radius:50%;background:var(--poster-2)}
@@ -533,18 +533,23 @@ html.poster .hints{font-family:var(--f-mono);text-transform:uppercase;font-size:
 html.poster .tile .frame.case{aspect-ratio:auto;padding:0;border-radius:12px;background:var(--case);container-type:inline-size;
   box-shadow:inset 0 0 0 1px var(--case-edge),0 8px 16px -10px rgba(0,0,0,.35)}
 html.poster .tile .frame.case::after{border-radius:17px}
-html.poster .cs-top{display:flex;align-items:center;gap:3cqw;height:14cqw;padding:0 4.5cqw;border-radius:12px 12px 0 0;background:var(--b);color:#fff;
-  font:800 6.4cqw/1 var(--f-tech);letter-spacing:.04em;overflow:hidden}
-html.poster .cs-top small{font:700 3.6cqw/1 var(--f-mono);letter-spacing:.1em;opacity:.85}
-html.poster .cs-top i{margin-left:auto;width:18cqw;height:5cqw;background:repeating-linear-gradient(-55deg,rgba(255,255,255,.9) 0 2.2cqw,transparent 2.2cqw 4.6cqw)}
+html.poster .cs-top{display:flex;align-items:center;gap:3cqw;height:14cqw;padding:0 4.5cqw;border-radius:12px 12px 0 0;background:var(--cc,var(--b));color:#fff;
+  font:800 6.6cqw/1 var(--f-tech);letter-spacing:.03em;text-transform:uppercase;overflow:hidden}
+html.poster .cs-t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* rayas como imagen SVG enmascarada: con gradientes inclinados salían dientes de sierra */
+:root{--stripes:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpolygon points='0,10 4.4,10 10,0 5.6,0'/%3E%3C/svg%3E")}
+html.poster .cs-top i{flex:none;width:17cqw;height:5.2cqw;background:currentColor;opacity:.9;-webkit-mask:var(--stripes) 0 0/auto 100% repeat-x;mask:var(--stripes) 0 0/auto 100% repeat-x}
+html.poster .frame.case.cs-light .cs-top{color:#1d1e22}
 html.poster .cs-art{display:block;aspect-ratio:1;padding:3.6cqw}
 html.poster .cs-foot{margin-top:-2cqw}
 html.poster .cs-art .art{border-radius:7px;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
 html.poster .cs-foot{display:flex;align-items:center;gap:2.5cqw;height:12cqw;padding:0 4.5cqw;color:var(--muted);font:700 3.8cqw/1 var(--f-mono);letter-spacing:.1em}
-html.poster .cs-foot .sq{width:3.6cqw;height:3.6cqw;background:var(--b)}
-html.poster .cs-foot i{margin-left:auto;width:20cqw;height:5cqw;
+html.poster .cs-foot .sq{flex:none;width:3.6cqw;height:3.6cqw;background:var(--cc,var(--b))}
+html.poster .cs-dev{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase}
+html.poster .cs-foot i{flex:none;margin-left:auto;width:20cqw;height:5cqw;
   background:repeating-linear-gradient(90deg,currentColor 0 .5cqw,transparent .5cqw 1cqw,currentColor 1cqw 2cqw,transparent 2cqw 2.4cqw,currentColor 2.4cqw 2.7cqw,transparent 2.7cqw 3.6cqw)}
 html.poster .tile .caption{font:700 15px/1.25 var(--f-tech);letter-spacing:.02em}
+html.poster .tile:has(.frame.case) .caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 html.poster .tile.vhs-tile .caption{font-family:var(--f-tech)}
 
 /* --- ficha del juego: mismos títulos técnicos --- */
@@ -562,7 +567,7 @@ html.poster .deco{display:block;position:fixed;inset:0;z-index:-1;pointer-events
 .dc-ring::before{content:"";position:absolute;inset:60px;border-radius:50%;border:2px dashed currentColor}
 .dc-ring::after{content:"";position:absolute;left:50%;top:-30px;bottom:-30px;width:2px;background:currentColor;box-shadow:0 0 0 0 transparent}
 .dc-cross{right:-200px;top:calc(38vh + 229px);width:520px;height:2px;background:currentColor;opacity:.5}
-.dc-str{left:-10px;bottom:9vh;width:200px;height:56px;background:repeating-linear-gradient(-55deg,currentColor 0 10px,transparent 10px 22px);opacity:.45}
+.dc-str{left:-10px;bottom:9vh;width:200px;height:56px;background:currentColor;-webkit-mask:var(--stripes) 0 0/auto 100% repeat-x;mask:var(--stripes) 0 0/auto 100% repeat-x;opacity:.45}
 .dc-chev{right:4vw;bottom:5vh;font:900 64px/1 var(--f-tech);letter-spacing:-.12em;opacity:.55}
 .dc-box{right:3vw;top:14vh;width:58px;height:58px;border:2px solid currentColor;opacity:.6;
   background:linear-gradient(45deg,transparent calc(50% - 1px),currentColor calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)),linear-gradient(-45deg,transparent calc(50% - 1px),currentColor calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px))}
@@ -664,6 +669,7 @@ function fromGame(g){
   const ln = list(g.enlaces).filter(x => x.url).map(x => [esc(x.texto || x.url), esc(x.url)]);
   return {
     id: uniqueId(g.titulo), kind:'game', title: esc(g.titulo), year: esc(g.anio), genre: esc(g.genero),
+    caseColor: /^#[0-9a-f]{6}$/i.test(g.colorCaja||'') ? g.colorCaja : '', dev: esc(g.desarrollador || g.estudio),
     engine: esc(g.motor), studio: esc(g.estudio), publisher: esc(g.publisher), platforms: esc(g.plataformas),
     a: esc(col.principal || '#9aa3ad'), b: esc(col.secundario || '#6b7480'),
     img: P(g.imagenDisco || c.fondo), discFull: g.disco ? P(g.disco) : null,
@@ -789,9 +795,10 @@ ITEMS.forEach((it,i)=>{
   if(!KINDS.includes(it.kind)) return;
   const b=document.createElement('button');b.type='button';b.className='tile';b.dataset.i=i;
   b.setAttribute('aria-label',`Abrir ${it.title}`);
-  const code=`DR-${String(i+1).padStart(2,'0')}`;
-  b.innerHTML=`<span class="frame case" style="${vars(it)}"><span class="cs-top">${code}<small>${it.kind==='game'?'GAME':'ART'}</small><i></i></span>`
-    +`<span class="cs-art">${artHTML(it)}</span><span class="cs-foot"><span class="sq"></span>RKNA<i></i></span></span><span class="caption">${it.title}</span>`;
+  // caja de juego: el título va en la franja de color (la del CD) y el estudio en el pie
+  const cc=it.caseColor||it.b, rgb=cc.match(/\w\w/g).map(h=>parseInt(h,16)), light=(.299*rgb[0]+.587*rgb[1]+.114*rgb[2])>170;
+  b.innerHTML=`<span class="frame case${light?' cs-light':''}" style="${vars(it)};--cc:${cc}"><span class="cs-top"><span class="cs-t">${it.title}</span><i></i></span>`
+    +`<span class="cs-art">${artHTML(it)}</span><span class="cs-foot"><span class="sq"></span><span class="cs-dev">${it.dev||''}</span><i></i></span></span><span class="caption">${it.title}</span>`;
   document.getElementById('grid-'+it.kind).appendChild(b); tiles[i]=b;
 });
 const order = Object.keys(tiles).map(Number);
