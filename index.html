@@ -552,6 +552,14 @@ html.poster .tile .caption{font:700 15px/1.25 var(--f-tech);letter-spacing:.02em
 html.poster .tile:has(.frame.case) .caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 html.poster .tile.vhs-tile .caption{font-family:var(--f-tech)}
 
+/* --- estuche 3D con el aspecto de la caja del menú --- */
+html.poster .lid-front.case{padding:0;background:var(--case);container-type:inline-size;display:flex;flex-direction:column;
+  box-shadow:inset 0 0 0 1px var(--case-edge)}
+html.poster .lid-front.case .cs-top{border-radius:0}
+html.poster .lid-front.case.cs-light .cs-top{color:#1d1e22}
+/* el manual mantiene su forma aunque la caja sea más alta que ancha */
+.manual{height:auto;aspect-ratio:.905}
+
 /* --- ficha del juego: mismos títulos técnicos --- */
 html.poster #scr-title{font-family:var(--f-tech);font-weight:800;text-transform:uppercase;letter-spacing:.01em}
 html.poster .lbl{font-family:var(--f-mono);letter-spacing:.14em}
@@ -797,8 +805,10 @@ ITEMS.forEach((it,i)=>{
   b.setAttribute('aria-label',`Abrir ${it.title}`);
   // caja de juego: el título va en la franja de color (la del CD) y el estudio en el pie
   const cc=it.caseColor||it.b, rgb=cc.match(/\w\w/g).map(h=>parseInt(h,16)), light=(.299*rgb[0]+.587*rgb[1]+.114*rgb[2])>170;
-  b.innerHTML=`<span class="frame case${light?' cs-light':''}" style="${vars(it)};--cc:${cc}"><span class="cs-top"><span class="cs-t">${it.title}</span><i></i></span>`
-    +`<span class="cs-art">${artHTML(it)}</span><span class="cs-foot"><span class="sq"></span><span class="cs-dev">${it.dev||''}</span><i></i></span></span><span class="caption">${it.title}</span>`;
+  it.cc=cc; it.ccLight=light;
+  it.caseInner=`<span class="cs-top"><span class="cs-t">${it.title}</span><i></i></span>`
+    +`<span class="cs-art">${artHTML(it)}</span><span class="cs-foot"><span class="sq"></span><span class="cs-dev">${it.dev||''}</span><i></i></span>`;
+  b.innerHTML=`<span class="frame case${light?' cs-light':''}" style="${vars(it)};--cc:${cc}">${it.caseInner}</span><span class="caption">${it.title}</span>`;
   document.getElementById('grid-'+it.kind).appendChild(b); tiles[i]=b;
 });
 const order = Object.keys(tiles).map(Number);
@@ -941,11 +951,14 @@ function iriMask(src){
 }
 const iriHTML = auto => `<div class="d-iri${auto ? ' auto' : ''}"><i></i><b></b></div>`;
 function dressBox(i){
-  const it=ITEMS[i], r=(tiles[i].querySelector('.art-wrap')||tiles[i].querySelector('.frame')).getBoundingClientRect();
+  const it=ITEMS[i], r=tiles[i].querySelector('.frame').getBoundingClientRect(), poster=document.documentElement.classList.contains('poster') && it.caseInner;
   const vw=innerWidth, vh=innerHeight, s=Math.min(vh*.5/r.height, vw*.42/r.width, 1.9);
   const W=r.width*s, H=r.height*s, D=Math.max(10,Math.round(W*.08));
-  fly.style.cssText=`--w:${W}px;--h:${H}px;--d:${D}px;${vars(it)}`;
-  document.getElementById('lid-front').innerHTML=artHTML(it);
+  fly.style.cssText=`--w:${W}px;--h:${H}px;--d:${D}px;${vars(it)};--cc:${it.cc||it.b}`;
+  // la tapa es la misma caja que se ve en el menú (franja de color, carátula y pie); en el estilo clásico, la carátula sola
+  const lf=document.getElementById('lid-front');
+  lf.className='lid-front'+(poster?' case'+(it.ccLight?' cs-light':''):'');
+  lf.innerHTML=poster ? it.caseInner : artHTML(it);
   document.getElementById('lid-back').innerHTML=manualHTML(it); paperTone(document.querySelector('#lid-back .manual'), it.manualImg);
   const discImg = it.img;
   const code=`DR-${String(i+1).padStart(4,'0')}`;
