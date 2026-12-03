@@ -595,15 +595,15 @@ html.poster .deco{display:block;position:fixed;inset:0;z-index:-1;pointer-events
   background:linear-gradient(45deg,transparent calc(50% - 1px),currentColor calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)),linear-gradient(-45deg,transparent calc(50% - 1px),currentColor calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px))}
 .dc-code{right:3vw;top:calc(14vh + 74px);font:700 10px/1.6 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;opacity:.75;text-align:right}
 .dc-dots{left:4vw;top:60vh;width:150px;height:110px;background:radial-gradient(currentColor 1.4px,transparent 1.8px) 0 0/12px 12px;opacity:.5}
-.dc-plus{left:16vw;top:9vh;font:400 30px/1 var(--f-mono);opacity:.6}
+.dc-plus{left:16vw;top:9vh;font:400 30px/1 var(--f-mono);opacity:.6;transform-origin:50% 52%}
 @media (max-width:1100px){.dc-jp,.dc-code,.dc-box{opacity:.25}.dc-ring,.dc-cross{opacity:.25}}
 @media (prefers-reduced-motion:no-preference){html.poster .dc-ring::before{animation:ring-spin 60s linear infinite}}
 @keyframes ring-spin{to{transform:rotate(360deg)}}
-/* rayas que se desplazan sin fin (la máscara avanza justo un módulo: 1 raya = tan ancho como alto) y la X que gira a saltos de 90° */
+/* rayas que se desplazan sin fin (la máscara avanza justo un módulo: 1 raya = tan ancho como alto) y la cruz (+) que gira a saltos de 90° */
 @media (prefers-reduced-motion:no-preference){
   html.poster .bn-str{animation:str-move 1.6s linear infinite;--sx:12px}
   html.poster .dc-str{animation:str-move 4s linear infinite;--sx:56px}
-  html.poster .dc-box::after{animation:x-tick 4s cubic-bezier(.6,0,.2,1.4) infinite}
+  html.poster .dc-plus{animation:x-tick 4s cubic-bezier(.6,0,.2,1.4) infinite}
 }
 @keyframes str-move{from{-webkit-mask-position:0 0;mask-position:0 0}to{-webkit-mask-position:var(--sx) 0;mask-position:var(--sx) 0}}
 @keyframes x-tick{0%,18%{transform:rotate(0)}25%,43%{transform:rotate(90deg)}50%,68%{transform:rotate(180deg)}75%,93%{transform:rotate(270deg)}100%{transform:rotate(360deg)}}
