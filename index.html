@@ -640,7 +640,7 @@ html.poster .deco{--gr:round(down,100vw - 16px,50px);--gb:round(down,100vh,50px)
 .dc-sph *{fill:none;stroke:currentColor;stroke-width:1.5}
 /* barra de rayas gruesas (5x2) pegada al borde izquierdo, que avanzan hacia la derecha */
 .dc-sq{left:0;top:max(calc(var(--gd) + 250px),calc(var(--gb) - 150px));width:250px;height:100px;opacity:.5}
-.dc-sq i{position:absolute;inset:0;background:currentColor;-webkit-mask:var(--stripes-thick) 0 0/50px 50px;mask:var(--stripes-thick) 0 0/50px 50px}
+.dc-sq i{position:absolute;inset:0;background:currentColor;-webkit-mask:var(--stripes-sq) 0 0/70px 70px;mask:var(--stripes-sq) 0 0/70px 70px}
 /* rectángulo de puntos (5x4) pegado al borde */
 .dc-dots{left:0;top:var(--gd);width:250px;height:200px;background:radial-gradient(currentColor 1.6px,transparent 2px) 0 0/10px 10px;opacity:.5}
 /* grupo de la derecha: rayas que se mueven, recuadro con X, recuadro de color con flecha y el texto con su borde */
@@ -670,7 +670,7 @@ html[data-mode="dark"] .dc-arr path{stroke:#1d1e22}
 @media (prefers-reduced-motion:no-preference){
   html.poster .bn-kicker::after{animation:str-move 1.4s linear infinite;--sx:9px}
   html.poster .dc-bar{animation:str-move 1.8s linear infinite;--sx:18px}
-  html.poster .dc-sq i{animation:str-move 2s linear infinite;--sx:50px}
+  html.poster .dc-sq i{animation:str-move 2.8s linear infinite;--sx:70px}
   html.poster .dc-plus{animation:x-tick 4s cubic-bezier(.6,0,.2,1.4) infinite}
 }
 @keyframes str-move{from{-webkit-mask-position:0 0;mask-position:0 0}to{-webkit-mask-position:var(--sx) 0;mask-position:var(--sx) 0}}
