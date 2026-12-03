@@ -483,7 +483,7 @@ html.booting .wrap{animation:boot-in .8s .85s cubic-bezier(.2,.8,.2,1) both}
    banner de color, tipografía técnica, cuadros como cajas de juego y
    gráficos sueltos en el fondo. Todo cuelga de html.poster.
    ====================================================================== */
-:root{--poster:#3d63f2;--poster-2:#ffc531;--poster-3:#ff6a3d;--poster-ink:#ffffff;
+:root{--poster:#3d63f2;--poster-2:#ea8044;--poster-3:#ff6a3d;--poster-ink:#ffffff;
   --f-tech:'Tektur','M PLUS Rounded 1c',system-ui,sans-serif;--f-mono:'Space Mono',ui-monospace,monospace;--f-jp:'Dela Gothic One','M PLUS Rounded 1c',sans-serif;
   --case:#fbfbfc;--case-edge:#dcdde2;--deco:rgba(61,99,242,.55)}
 :root[data-mode="dark"]{--poster:#3557d8;--case:#34363b;--case-edge:#4a4d53;--deco:rgba(120,148,255,.45)}
@@ -510,9 +510,15 @@ html.poster .avatar{width:clamp(58px,7vw,86px);height:clamp(58px,7vw,86px);borde
 html.poster .me h1{font:900 clamp(26px,4.6vw,58px)/.92 var(--f-tech);text-transform:uppercase;letter-spacing:.005em;color:#fff;text-wrap:balance}
 html.poster .me p{margin-top:8px;color:rgba(255,255,255,.9);font:700 clamp(12px,1.2vw,14px)/1.2 var(--f-mono);letter-spacing:.08em;text-transform:uppercase}
 html.poster .clock{color:#fff;font-family:var(--f-tech);font-weight:700}
+/* reloj y modo claro/oscuro en la esquina de arriba a la derecha del banner; los iconos bajan a la línea del nombre */
+@media (min-width:761px){
+  html.poster .mode-wrap{position:absolute;top:clamp(16px,2.2vw,24px);right:clamp(18px,3vw,34px);flex-direction:row;align-items:center;gap:14px;margin:0}
+  html.poster .top{padding-top:clamp(30px,3.4vw,40px)}
+  html.poster .icons{align-self:flex-end;margin-top:34px}
+}
 /* iconos de la cabecera: recuadros claros (también en modo oscuro) con el dibujo del azul del banner */
 html.poster .ico{border-radius:8px;background:#f4f5f7;box-shadow:0 6px 14px -8px rgba(0,0,0,.45)}
-html.poster .ico svg{width:36px;height:36px}
+html.poster .ico svg{width:30px;height:30px}
 html.poster .ico svg [fill]:not([fill="none"]):not([fill="#fff"]){fill:var(--poster)}
 html.poster .ico svg [stroke]:not([stroke="#fff"]){stroke:var(--poster)}
 html.poster .ico svg [stroke="#fff"]{stroke:#f4f5f7}
@@ -619,7 +625,7 @@ html.poster .deco{display:block;position:fixed;inset:0;z-index:-1;pointer-events
     <span class="bn-jp" aria-hidden="true">ディエゴ・レケナ</span><span class="bn-str" aria-hidden="true"></span><span class="bn-ring" aria-hidden="true"></span>
     <div class="me"><img class="avatar" src="img/avatar.png" alt="Avatar de Diego Requena"><div><span class="bn-kicker">Portfolio // Game Art</span><h1>Diego Requena</h1><p>Artista 2D / 3D · Barcelona</p></div></div>
     <nav class="icons" aria-label="Secciones">
-      <button type="button" class="ico" data-open="about" aria-label="Sobre mí"><svg viewBox="0 0 32 32"><path d="M12 3h8l3 3v7l-3 3h-8l-3-3V6z" fill="#3cb54a"/><path d="M3 29l2.5-8 4.5-3h12l4.5 3 2.5 8z" fill="#3cb54a"/></svg><span class="tip">Sobre mí</span></button>
+      <button type="button" class="ico" data-open="about" aria-label="Sobre mí"><svg viewBox="0 0 32 32"><path d="M2 6h28v20H2z" fill="#3cb54a"/><path d="M6 11h8v10H6z" fill="#fff"/><path d="M18 12h8M18 16h8M18 20h5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="square"/></svg><span class="tip">Sobre mí</span></button>
       <a class="ico" id="cv-link" href="docs/cv.pdf" download="CV_Diego_Requena.pdf" target="_blank" rel="noopener" aria-label="Descargar CV"><svg viewBox="0 0 32 32"><path d="M5 2h15l7 7v21H5z" fill="#2f8fe8"/><path d="M16 11v10M11 16.5l5 5 5-5M10 25.5h12" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="square"/></svg><span class="tip">Descargar CV</span></a>
       <button type="button" class="ico" data-open="contact" aria-label="Contacto"><svg viewBox="0 0 32 32"><path d="M2 6h28v20H2z" fill="#f0553a"/><path d="M3 8l13 9.5L29 8" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="square"/></svg><span class="tip">Contacto</span></button>
       <button type="button" class="ico" id="snd" aria-pressed="true" aria-label="Sonido"><svg viewBox="0 0 32 32"><path d="M2 11h7l9-7v24l-9-7H2z" fill="#8b8e93"/><path d="M22 12l3 4-3 4M26.5 8.5l4 7.5-4 7.5" stroke="#8b8e93" stroke-width="2.6" fill="none" stroke-linecap="square"/></svg><span class="tip">Sonido</span></button>
