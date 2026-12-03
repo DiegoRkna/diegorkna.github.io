@@ -102,7 +102,13 @@ a.ico{text-decoration:none;color:inherit}
 .vhs-label{position:absolute;left:15cqw;top:21%;width:70cqw;aspect-ratio:16/9;border-radius:1cqw;background:#111 center/cover no-repeat;
   box-shadow:0 0 0 .35cqw #0d0e0f,0 .2cqw 0 .35cqw rgba(255,255,255,.07)}
 .tile.vhs-tile .caption{white-space:normal}
-.tile.vhs-tile .caption .vt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tile.vhs-tile .caption .vt{display:block;overflow:hidden;white-space:nowrap}
+/* títulos largos de las cintas: una sola línea que se desplaza hasta el final y vuelve a empezar, como la pantalla de la radio del coche */
+.vt-in{display:inline-block}
+.vt.scroll{-webkit-mask:linear-gradient(90deg,transparent,#000 6px,#000 calc(100% - 14px),transparent);mask:linear-gradient(90deg,transparent,#000 6px,#000 calc(100% - 14px),transparent)}
+.vt.scroll .vt-in{animation:vt-roll var(--vt-t,8s) linear infinite;padding-left:4px}
+@keyframes vt-roll{0%,18%{transform:translateX(0)}82%,100%{transform:translateX(var(--vt-d))}}
+@media (prefers-reduced-motion:reduce){.vt.scroll .vt-in{animation:none}.tile.vhs-tile .caption .vt{text-overflow:ellipsis}}
 
 /* reproductor tipo televisor */
 .tv{position:fixed;inset:0;z-index:70;background:rgba(18,19,22,.9);display:flex;align-items:center;justify-content:center;
@@ -1283,7 +1289,7 @@ if (VIDS.length) {
   const grid = document.getElementById('grid-vid');
   VIDS.forEach(v => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'tile vhs-tile'; b.setAttribute('aria-label', 'Ver ' + v.title);
-    b.innerHTML = `<span class="frame">${vhsHTML(v)}</span><span class="caption"><span class="vt">${v.title}</span><small>${[v.date, v.dur].filter(Boolean).join(' · ')}</small></span>`;
+    b.innerHTML = `<span class="frame">${vhsHTML(v)}</span><span class="caption"><span class="vt"><span class="vt-in">${v.title}</span></span><small>${[v.date, v.dur].filter(Boolean).join(' · ')}</small></span>`;
     const pick = snd => { if (b.classList.contains('is-sel')) return; markSel(b);
       selTitle.textContent = v.title; selMeta.textContent = ['YouTube', v.date, v.dur].filter(Boolean).join(' · ');
       if (snd) tone([1320], .05, .02); };
@@ -1292,6 +1298,14 @@ if (VIDS.length) {
     b.addEventListener('click', () => playTape(b, v));
     grid.appendChild(b);
   });
+  /* mide qué títulos no caben y les pone el desplazamiento justo (unos 25 px por segundo, mínimo 6 s con las pausas) */
+  const fitVT = () => grid.querySelectorAll('.vt').forEach(el => {
+    const inner = el.firstElementChild, d = inner.scrollWidth - el.clientWidth + 18;
+    el.classList.toggle('scroll', d > 18);
+    if (d > 18) { el.style.setProperty('--vt-d', -d + 'px'); el.style.setProperty('--vt-t', Math.max(6, d / 25 / .64).toFixed(2) + 's'); }
+  });
+  document.fonts.ready.then(fitVT);
+  new ResizeObserver(fitVT).observe(grid);
 }
 const tv = document.getElementById('tv'); let tvFrom = null, tapeBusy = false;
 async function playTape(tile, v){
