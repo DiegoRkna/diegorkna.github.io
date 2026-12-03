@@ -510,7 +510,11 @@ html.poster .avatar{width:clamp(58px,7vw,86px);height:clamp(58px,7vw,86px);borde
 html.poster .me h1{font:900 clamp(26px,4.6vw,58px)/.92 var(--f-tech);text-transform:uppercase;letter-spacing:.005em;color:#fff;text-wrap:balance}
 html.poster .me p{margin-top:8px;color:rgba(255,255,255,.9);font:700 clamp(12px,1.2vw,14px)/1.2 var(--f-mono);letter-spacing:.08em;text-transform:uppercase}
 html.poster .clock{color:#fff;font-family:var(--f-tech);font-weight:700}
-html.poster .ico{box-shadow:0 6px 14px -8px rgba(0,0,0,.45)}
+/* iconos de la cabecera: recuadros claros (también en modo oscuro) con el dibujo del azul del banner */
+html.poster .ico{border-radius:8px;background:#f4f5f7;box-shadow:0 6px 14px -8px rgba(0,0,0,.45)}
+html.poster .ico svg [fill]:not([fill="none"]):not([fill="#fff"]){fill:var(--poster)}
+html.poster .ico svg [stroke]:not([stroke="#fff"]){stroke:var(--poster)}
+html.poster .ico svg [stroke="#fff"]{stroke:#f4f5f7}
 html.poster .ico .tip{color:#fff;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
 html.poster .ico:hover,html.poster .ico:focus-visible{box-shadow:0 0 0 3px var(--poster),0 0 0 6px var(--poster-2)}
 html.poster .mode{background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);color:rgba(255,255,255,.7)}
