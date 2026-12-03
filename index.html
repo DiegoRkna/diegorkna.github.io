@@ -638,12 +638,9 @@ html.poster .deco{--gr:round(down,100vw - 16px,50px);--gb:round(down,100vh,50px)
 .dc-ring::before{content:"";position:absolute;inset:46px;border-radius:50%;border:2px dashed currentColor}
 .dc-sph{width:216px;height:216px;overflow:visible}
 .dc-sph *{fill:none;stroke:currentColor;stroke-width:1.5}
-/* barra de rayas (5x2) pegada al borde: bordes quietos a los lados y rayas anchas que avanzan hacia la derecha */
+/* barra de rayas gruesas (5x2) pegada al borde izquierdo, que avanzan hacia la derecha */
 .dc-sq{left:0;top:max(calc(var(--gd) + 250px),calc(var(--gb) - 150px));width:250px;height:100px;opacity:.5}
-.dc-sq::before,.dc-sq::after{content:"";position:absolute;top:0;bottom:0;width:14px;background:currentColor}
-.dc-sq::before{left:0}
-.dc-sq::after{right:0}
-.dc-sq i{position:absolute;left:14px;right:14px;top:0;bottom:0;background:currentColor;-webkit-mask:var(--stripes-sq) 0 0/50px 50px;mask:var(--stripes-sq) 0 0/50px 50px}
+.dc-sq i{position:absolute;inset:0;background:currentColor;-webkit-mask:var(--stripes-thick) 0 0/50px 50px;mask:var(--stripes-thick) 0 0/50px 50px}
 /* rectángulo de puntos (5x4) pegado al borde */
 .dc-dots{left:0;top:var(--gd);width:250px;height:200px;background:radial-gradient(currentColor 1.6px,transparent 2px) 0 0/10px 10px;opacity:.5}
 /* grupo de la derecha: rayas que se mueven, recuadro con X, recuadro de color con flecha y el texto con su borde */
@@ -663,6 +660,7 @@ html[data-mode="dark"] .dc-arr path{stroke:#1d1e22}
 .dc-chev{left:calc(var(--gr) - 150px);top:calc(var(--gb) - 100px);width:150px;height:50px;background:currentColor;opacity:.55;
   -webkit-mask:var(--chev) 0 0/50px 50px repeat-x;mask:var(--chev) 0 0/50px 50px repeat-x}
 :root{--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50' viewBox='0 0 50 50'%3E%3Cpolygon points='9,8 25,8 41,25 25,42 9,42 25,25'/%3E%3C/svg%3E");
+  --stripes-thick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpolygon points='0,0 14,0 0,14'/%3E%3Cpolygon points='20,0 20,14 14,20 0,20'/%3E%3C/svg%3E");
   --stripes-sq:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpolygon points='0,0 10,0 0,10'/%3E%3Cpolygon points='20,0 20,10 10,20 0,20'/%3E%3C/svg%3E")}
 .dc-plus{left:16vw;top:9vh;font:400 30px/1 var(--f-mono);opacity:.6;transform-origin:50% 52%}
 @media (max-width:1100px){.dc-jp,.dc-rg,.dc-ring,.dc-chev{opacity:.25}}
