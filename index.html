@@ -928,8 +928,8 @@ modeBtn.addEventListener('click',()=>{
     vt.ready.then(()=>{
       const ease='cubic-bezier(.7,0,.25,1)';
       if(root.classList.contains('poster'))
-        root.animate({clipPath:[`circle(${hasDot?9:4}px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:340,easing:ease,fill:'both',pseudoElement:'::view-transition-new(banner)'});
-      root.animate({maskPosition:[`0 ${-(H+BAND)}px`,'0 0'],webkitMaskPosition:[`0 ${-(H+BAND)}px`,'0 0']},{duration:750,delay:150,easing:'cubic-bezier(.5,0,.3,1)',fill:'both',pseudoElement:'::view-transition-new(root)'});
+        root.animate({clipPath:[`circle(${hasDot?9:4}px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:480,easing:ease,fill:'both',pseudoElement:'::view-transition-new(banner)'});
+      root.animate({maskPosition:[`0 ${-(H+BAND)}px`,'0 0'],webkitMaskPosition:[`0 ${-(H+BAND)}px`,'0 0']},{duration:1000,delay:200,easing:'cubic-bezier(.5,0,.3,1)',fill:'both',pseudoElement:'::view-transition-new(root)'});
     }).catch(()=>{});
     vt.finished.finally(()=>{ modeBtn.classList.remove('knob-dark','knob-light'); modeBusy=false; });
   },140);
