@@ -534,7 +534,7 @@ html.poster .bn-foot{display:flex;flex-basis:100%;align-items:center;gap:14px;ma
   text-transform:uppercase;color:rgba(255,255,255,.85);white-space:nowrap;overflow:hidden}
 html.poster .bn-foot i{flex:1;height:2px;min-width:20px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0 8px,transparent 8px 14px)}
 html.poster .bn-foot b{color:var(--poster-2)}
-@media (max-width:760px){html.poster .bn-str,html.poster .bn-ring{display:none} html.poster .bn-foot .opt{display:none}
+@media (max-width:760px){html.poster .bn-str{display:none} html.poster .bn-ring{width:96px;height:96px;top:-40px;left:auto;right:18%} html.poster .bn-foot .opt{display:none}
   html.poster .ico .tip{font:700 10px/1.1 var(--f-tech);letter-spacing:.04em;white-space:normal;width:66px;text-align:center}}
 
 /* modo oscuro: el banner se invierte (fondo amarillo, acentos azules) y los textos pasan a tinta oscura */
@@ -555,7 +555,8 @@ html.poster[data-mode="dark"] .ico svg [fill="#fff"]{fill:#1d1e22}
 html.poster .top{view-transition-name:banner}
 ::view-transition-old(*),::view-transition-new(*),::view-transition-group(*){animation:none;mix-blend-mode:normal}
 .mode.knob-dark::after{transform:translateX(28px)}
-::view-transition-new(root){-webkit-mask:var(--vt-mask) 0 0/24px auto repeat-x;mask:var(--vt-mask) 0 0/24px auto repeat-x}
+::view-transition-new(root){-webkit-mask:var(--vt-mask) 0 0/10px auto repeat-x;mask:var(--vt-mask) 0 0/10px auto repeat-x}
+.mode.knob-dark::after,.mode.knob-light::after{transition-duration:.14s}
 .mode.knob-light::after{transform:none}
 html.poster[data-mode="dark"]{--sel:#ffc531;--sel-soft:#a37a12}
 html.poster[data-mode="dark"] .btn.primary{color:#1d1e22}
@@ -918,20 +919,20 @@ modeBtn.addEventListener('click',()=>{
     const x=src.left+src.width/2-tr.left, y=src.top+src.height/2-tr.top;
     const R=Math.hypot(Math.max(x,tr.width-x),Math.max(y,tr.height-y))+4;
     /* máscara halftone: arriba opaco, una banda de puntos que van encogiendo y abajo transparente; al deslizarla barre la página */
-    const H=innerHeight, BAND=260; let dots='';
-    for(let k=0,yy=H;yy<H+BAND+12;k++,yy+=12){ const r=Math.max(0,17*(1-(yy-H)/BAND)).toFixed(2);
-      dots+= k%2 ? `<circle cx="12" cy="${yy}" r="${r}"/>` : `<circle cx="0" cy="${yy}" r="${r}"/><circle cx="24" cy="${yy}" r="${r}"/>`; }
-    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="24" height="${2*H+BAND}"><rect width="24" height="${H}"/>${dots}</svg>`;
+    const H=innerHeight, BAND=150; let dots='';
+    for(let k=0,yy=H;yy<H+BAND+5;k++,yy+=5){ const r=Math.max(0,7.5*(1-(yy-H)/BAND)).toFixed(2);
+      dots+= k%2 ? `<circle cx="5" cy="${yy}" r="${r}"/>` : `<circle cx="0" cy="${yy}" r="${r}"/><circle cx="10" cy="${yy}" r="${r}"/>`; }
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="10" height="${2*H+BAND}"><rect width="10" height="${H}"/>${dots}</svg>`;
     root.style.setProperty('--vt-mask',`url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
     const vt=document.startViewTransition(go);
     vt.ready.then(()=>{
-      const ease='cubic-bezier(.55,0,.2,1)';
+      const ease='cubic-bezier(.7,0,.25,1)';
       if(root.classList.contains('poster'))
-        root.animate({clipPath:[`circle(${hasDot?9:4}px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:700,easing:ease,pseudoElement:'::view-transition-new(banner)'});
-      root.animate({maskPosition:[`0 ${-(H+BAND)}px`,'0 0'],webkitMaskPosition:[`0 ${-(H+BAND)}px`,'0 0']},{duration:900,easing:'cubic-bezier(.45,0,.35,1)',pseudoElement:'::view-transition-new(root)'});
+        root.animate({clipPath:[`circle(${hasDot?9:4}px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:340,easing:ease,fill:'both',pseudoElement:'::view-transition-new(banner)'});
+      root.animate({maskPosition:[`0 ${-(H+BAND)}px`,'0 0'],webkitMaskPosition:[`0 ${-(H+BAND)}px`,'0 0']},{duration:420,delay:150,easing:ease,fill:'both',pseudoElement:'::view-transition-new(root)'});
     }).catch(()=>{});
     vt.finished.finally(()=>{ modeBtn.classList.remove('knob-dark','knob-light'); modeBusy=false; });
-  },260);
+  },140);
 });
 
 /* ---------- reloj ---------- */
