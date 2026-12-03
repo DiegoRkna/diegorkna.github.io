@@ -5,7 +5,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Nunito:wght@400;600;700&family=Archivo:wdth,wght@125,800;125,900&family=Tektur:wght@500;700;800;900&family=Dela+Gothic+One&family=Silkscreen&family=DotGothic16&family=Space+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Nunito:wght@400;600;700&family=Archivo:wdth,wght@125,800;125,900&family=Tektur:wght@500;700;800;900&family=Dela+Gothic+One&family=Silkscreen&family=Space+Mono:wght@400;700&display=swap">
 <style>
 /* Layout: menú de inicio de consola; barra de iconos redondos y reloj arriba, cuadrícula de juegos cuadrados, ficha blanca al abrir. */
 :root{
@@ -539,9 +539,10 @@ html.poster .bn-foot{display:flex;flex:0 0 calc(100% + 2 * clamp(18px,3vw,34px))
   padding:10px clamp(18px,3vw,34px) 12px;border-top:2px solid #fff;font:700 11px/1 var(--f-mono);letter-spacing:.12em;
   text-transform:uppercase;color:rgba(255,255,255,.85);white-space:nowrap;overflow:hidden}
 html.poster .bn-foot i{flex:1;height:2px;min-width:20px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0 8px,transparent 8px 14px)}
-html.poster .bn-foot b{color:var(--poster-2);font:400 16px/1 var(--f-px);letter-spacing:.04em;display:flex;align-items:center;gap:8px}
+html.poster .bn-foot b{color:var(--poster-2);display:flex;align-items:center;gap:8px}
 html.poster .bn-foot b::before{content:"";width:8px;height:8px;background:currentColor}
-html.poster .bn-foot .jp{font:400 16px/1 var(--f-pxjp);letter-spacing:.06em}
+/* japonés del pie dibujado a mano en pixel art de 8 px, la misma altura que el cuadrado amarillo */
+html.poster .bn-foot .jp-px{flex:none;display:block;image-rendering:pixelated}
 html.poster .top::before,html.poster[data-mode="dark"] .top::before{background-position:0 var(--dy,0px)}
 @media (max-width:760px){html.poster .bn-ring{--rs:76px;--ry:0px} html.poster .bn-foot .opt{display:none} html.poster .bn-foot{margin-top:6px;gap:8px} html.poster .bn-foot i{min-width:10px}
   html.poster .bn-kicker{white-space:nowrap;letter-spacing:.08em} html.poster .bn-kicker::after{width:26px}
@@ -713,7 +714,7 @@ html[data-mode="dark"] .dc-arr path{stroke:#1d1e22}
         <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
       </button>
     </div>
-    <div class="bn-foot" aria-hidden="true"><b>RK-1611</b><i></i><span class="opt">Modelado · Texturizado · Environment · Concept</span><i class="opt"></i><span class="jp">ディエゴ・レケナ</span></div>
+    <div class="bn-foot" aria-hidden="true"><b>RK-1611</b><i></i><span class="opt">Modelado · Texturizado · Environment · Concept</span><i class="opt"></i><svg class="jp-px" viewBox="0 0 67 8" width="67" height="8" shape-rendering="crispEdges" aria-label="ディエゴ・レケナ" role="img"><path fill="currentColor" d="M2 0h2v1h-2zM5 0h1v1h-1zM7 0h1v1h-1zM5 1h1v1h-1zM7 1h1v1h-1zM0 2h7v1h-7zM3 3h1v1h-1zM3 4h1v1h-1zM2 5h1v1h-1zM1 6h1v1h-1zM13 3h1v1h-1zM12 4h1v1h-1zM11 5h2v1h-2zM10 6h1v1h-1zM12 6h1v1h-1zM12 7h1v1h-1zM19 1h5v1h-5zM21 2h1v1h-1zM21 3h1v1h-1zM21 4h1v1h-1zM21 5h1v1h-1zM18 6h7v1h-7zM32 0h1v1h-1zM34 0h1v1h-1zM32 1h1v1h-1zM34 1h1v1h-1zM27 2h6v1h-6zM32 3h1v1h-1zM32 4h1v1h-1zM32 5h1v1h-1zM27 6h6v1h-6zM37 3h2v1h-2zM37 4h2v1h-2zM42 1h1v1h-1zM42 2h1v1h-1zM42 3h1v1h-1zM42 4h1v1h-1zM47 4h1v1h-1zM42 5h1v1h-1zM46 5h1v1h-1zM42 6h4v1h-4zM52 0h1v1h-1zM51 1h6v1h-6zM50 2h1v1h-1zM54 2h1v1h-1zM54 3h1v1h-1zM53 4h1v1h-1zM52 5h1v1h-1zM51 6h1v1h-1zM62 0h1v1h-1zM62 1h1v1h-1zM59 2h7v1h-7zM62 3h1v1h-1zM62 4h1v1h-1zM61 5h1v1h-1zM60 6h1v1h-1z"/></svg></div>
   </header>
 
   <div class="now" aria-live="polite"><h2 id="sel-title">Elige un juego</h2><p id="sel-meta">Ábrelo para ver qué hice en él</p></div>
