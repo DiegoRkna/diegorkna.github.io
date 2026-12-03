@@ -1332,9 +1332,9 @@ function render(i){
         ${meta.length?`<dl class="g-meta">${meta.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`:''}
       </header>
       ${it.video?`<div class="g-block">${trailer(it)}</div>`:''}
+      ${it.blurb?`<p class="g-lead">${it.blurb}</p>`:''}
       ${buy.length?`<div class="g-block g-buy">${linksHTML(buy)}</div>`:''}
       <section class="g-block">${H('Mi rol en el proyecto')}
-        ${it.blurb?`<p class="g-lead">${it.blurb}</p>`:''}
         ${it.role?`<strong class="g-role${it.ccLight?' light':''}">${it.role}</strong>`:`<span class="tag todo">Por completar</span>`}
         ${it.did?`<ul class="did">${it.did.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}
         ${it.tools?`<div class="sec"><span class="lbl">Herramientas</span>${chips(it.tools)}</div>`:''}
