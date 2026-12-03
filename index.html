@@ -581,7 +581,9 @@ html.poster .cs-t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-ove
 :root{--stripes:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpolygon points='0,10 4.4,10 10,0 5.6,0'/%3E%3C/svg%3E")}
 html.poster .cs-top i{flex:none;width:17cqw;height:5.2cqw;background:currentColor;opacity:.9;-webkit-mask:var(--stripes) 0 0/auto 100% repeat-x;mask:var(--stripes) 0 0/auto 100% repeat-x}
 html.poster .frame.case.cs-light .cs-top{color:#1d1e22}
-html.poster .cs-art{display:block;aspect-ratio:1;padding:3.6cqw}
+html.poster .cs-art{display:block;position:relative;aspect-ratio:1;padding:3.6cqw}
+/* Safari (iPhone) no resuelve height:100% dentro de una caja con aspect-ratio: la carátula va posicionada */
+html.poster .cs-art > .art-wrap{position:absolute;inset:3.6cqw;width:auto;height:auto}
 html.poster .cs-foot{margin-top:-2cqw}
 html.poster .cs-art .art{border-radius:7px;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
 html.poster .cs-foot{display:flex;align-items:center;gap:2.5cqw;height:12cqw;padding:0 4.5cqw;color:var(--muted);font:700 3.8cqw/1 var(--f-mono);letter-spacing:.1em}
