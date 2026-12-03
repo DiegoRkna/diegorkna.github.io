@@ -24,8 +24,8 @@
     ],
     "premios": [
       { "resultado": "Ganador", "evento": "PANAX Indie Game Awards 2026", "categoria": "Best Sound and Music", "icono": "img/aw-panax.png" },
-      { "resultado": "Ganador", "evento": "Premios Areajugones 2026", "categoria": "Mejor juego español", "icono": "" },
-      { "resultado": "Ganador", "evento": "Premios 3DJuegos 2026", "categoria": "Mejor juego español", "icono": "" },
+      { "resultado": "Ganador", "evento": "Premios Areajugones 2026", "categoria": "Mejor juego español", "icono": "img/aw-areajugones.svg" },
+      { "resultado": "Ganador", "evento": "Premios 3DJuegos 2026", "categoria": "Mejor juego español", "icono": "img/aw-3djuegos.svg" },
       { "resultado": "Nominado", "evento": "The Game Awards 2026", "categoria": "Best Independent Game", "icono": "img/aw-tga.png" },
       { "resultado": "Nominado", "evento": "Golden Joystick Awards 2026", "categoria": "Best Indie Game", "icono": "img/aw-gj.png" },
       { "resultado": "4 nominaciones", "evento": "gamescom award 2026", "categoria": "Best Audio · Best Gameplay · Most Entertaining · Best Nintendo Switch 2 Game", "icono": "img/aw-gamescom.png" },
