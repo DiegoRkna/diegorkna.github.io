@@ -551,7 +551,7 @@ html.poster[data-mode="dark"] .mode{background:rgba(0,0,0,.16);box-shadow:inset 
 html.poster[data-mode="dark"] .ico{background:#1d1e22}
 html.poster[data-mode="dark"] .ico svg [stroke="#fff"]{stroke:#1d1e22}
 html.poster[data-mode="dark"] .ico svg [fill="#fff"]{fill:#1d1e22}
-.bn-wipe{position:absolute;inset:0;z-index:-1;pointer-events:none}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 html.poster[data-mode="dark"]{--sel:#ffc531;--sel-soft:#a37a12}
 html.poster[data-mode="dark"] .btn.primary{color:#1d1e22}
 
@@ -901,18 +901,17 @@ modeBtn.addEventListener('click',()=>{
   const root=document.documentElement, next = root.getAttribute('data-mode')==='dark' ? 'light' : 'dark';
   const go=()=>{ root.setAttribute('data-mode', next); syncMode(); try{ localStorage.setItem('modo', next); }catch(e){} };
   tone(next==='dark'?[880,660]:[660,880],.06);
-  const top=document.querySelector('.top'), ring=document.querySelector('.bn-ring');
-  if(!root.classList.contains('poster') || !top || matchMedia('(prefers-reduced-motion: reduce)').matches) return go();
-  /* el circulito del color contrario se expande y pinta el banner; al terminar cambia el modo */
-  const tr=top.getBoundingClientRect(), rr=ring.getBoundingClientRect(), src=rr.width ? rr : modeBtn.getBoundingClientRect();
-  const x=src.left+src.width/2-tr.left, y=src.top+src.height/2-tr.top;
-  const R=Math.hypot(Math.max(x,tr.width-x),Math.max(y,tr.height-y))+4;
-  const w=document.createElement('span'); w.className='bn-wipe';
-  w.style.background=getComputedStyle(root).getPropertyValue('--poster-2').trim();
-  top.prepend(w); modeBusy=true;
-  w.animate([{clipPath:`circle(${rr.width?9:4}px at ${x}px ${y}px)`},{clipPath:`circle(${R}px at ${x}px ${y}px)`}],
-    {duration:650,easing:'cubic-bezier(.55,0,.2,1)',fill:'forwards'}).finished
-    .then(()=>{ go(); setTimeout(()=>{ w.remove(); modeBusy=false; },60); });
+  if(!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return go();
+  /* el circulito del banner se expande y va pintando toda la página con el modo nuevo */
+  const ring=document.querySelector('.bn-ring'), rr=ring && ring.getBoundingClientRect(), hasDot=root.classList.contains('poster') && rr && rr.width;
+  const src=hasDot ? rr : modeBtn.getBoundingClientRect();
+  const x=src.left+src.width/2, y=src.top+src.height/2;
+  const R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+4;
+  modeBusy=true;
+  const vt=document.startViewTransition(go);
+  vt.ready.then(()=>root.animate({clipPath:[`circle(${hasDot?9:4}px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},
+    {duration:850,easing:'cubic-bezier(.55,0,.2,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{});
+  vt.finished.finally(()=>{ modeBusy=false; });
 });
 
 /* ---------- reloj ---------- */
