@@ -5,7 +5,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Nunito:wght@400;600;700&family=Archivo:wdth,wght@125,800;125,900&family=Tektur:wght@500;700;800;900&family=Dela+Gothic+One&family=Space+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Nunito:wght@400;600;700&family=Archivo:wdth,wght@125,800;125,900&family=Tektur:wght@500;700;800;900&family=Dela+Gothic+One&family=Silkscreen&family=DotGothic16&family=Space+Mono:wght@400;700&display=swap">
 <style>
 /* Layout: menú de inicio de consola; barra de iconos redondos y reloj arriba, cuadrícula de juegos cuadrados, ficha blanca al abrir. */
 :root{
@@ -494,7 +494,7 @@ html.booting .wrap{animation:boot-in .8s .85s cubic-bezier(.2,.8,.2,1) both}
    gráficos sueltos en el fondo. Todo cuelga de html.poster.
    ====================================================================== */
 :root{--poster:#3d63f2;--poster-2:#ffc531;--poster-3:#ff6a3d;--poster-ink:#ffffff;
-  --f-tech:'Tektur','M PLUS Rounded 1c',system-ui,sans-serif;--f-title:'Archivo','Arial Black',system-ui,sans-serif;--f-mono:'Space Mono',ui-monospace,monospace;--f-jp:'Dela Gothic One','M PLUS Rounded 1c',sans-serif;
+  --f-tech:'Tektur','M PLUS Rounded 1c',system-ui,sans-serif;--f-title:'Archivo','Arial Black',system-ui,sans-serif;--f-mono:'Space Mono',ui-monospace,monospace;--f-jp:'Dela Gothic One','M PLUS Rounded 1c',sans-serif;--f-px:'Silkscreen','DotGothic16',monospace;--f-pxjp:'DotGothic16','Silkscreen',monospace;
   --case:#fbfbfc;--case-edge:#dcdde2;--deco:rgba(61,99,242,.55)}
 :root[data-mode="dark"]{--poster:#ffc531;--poster-2:#3d63f2;--poster-ink:#1d1e22;--case:#34363b;--case-edge:#4a4d53;--deco:rgba(255,197,49,.38)}
 
@@ -507,19 +507,19 @@ html.poster .top::before{content:"";position:absolute;inset:0;z-index:-1;pointer
 .bn-jp,.bn-str,.bn-arrow,.bn-ring,.bn-foot,.bn-kicker{display:none}
 html.poster .bn-jp{display:block;position:absolute;z-index:-1;right:-.04em;bottom:-.2em;font:400 clamp(70px,13vw,170px)/1 var(--f-jp);
   color:rgba(255,255,255,.12);white-space:nowrap;pointer-events:none;letter-spacing:-.02em}
-html.poster .bn-str{display:block;position:absolute;z-index:-1;right:clamp(150px,22vw,330px);top:clamp(22px,3vw,34px);width:120px;height:12px;
-  background:var(--poster-2);-webkit-mask:var(--stripes) 0 0/auto 100% repeat-x;mask:var(--stripes) 0 0/auto 100% repeat-x}
-html.poster .bn-ring{display:block;position:absolute;z-index:-1;width:150px;height:150px;left:52%;top:-60px;border-radius:50%;
-  border:2px solid rgba(255,255,255,.25);box-shadow:0 0 0 14px transparent,0 0 0 16px rgba(255,255,255,.12)}
-html.poster .bn-ring::after{content:"";position:absolute;inset:44%;border-radius:50%;background:var(--poster-2)}
+/* punto del color contrario arriba en el centro, con su aro alrededor (de aquí sale el círculo del cambio de modo) */
+html.poster .bn-ring{--rs:104px;--ry:24px;display:block;position:absolute;z-index:-1;width:var(--rs);height:var(--rs);left:calc(50% - var(--rs) / 2);top:calc(var(--ry) - var(--rs) / 2);border-radius:50%;
+  border:2px solid rgba(255,255,255,.25);box-shadow:0 0 0 12px transparent,0 0 0 14px rgba(255,255,255,.12)}
+html.poster .bn-ring::after{content:"";position:absolute;inset:calc(50% - 8px);border-radius:50%;background:var(--poster-2)}
 html.poster .bn-kicker{display:flex;align-items:center;gap:8px;font:700 11px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;
   color:rgba(255,255,255,.85);margin-bottom:8px}
 html.poster .bn-kicker::before{content:"";width:9px;height:9px;background:var(--poster-2)}
+html.poster .bn-kicker::after{content:"";width:54px;height:9px;margin-left:4px;background:var(--poster-2);-webkit-mask:var(--stripes) 0 0/auto 100% repeat-x;mask:var(--stripes) 0 0/auto 100% repeat-x}
 html.poster .me{gap:clamp(12px,2vw,20px);align-items:center;flex:1 1 360px}
 html.poster .avatar{width:clamp(58px,7vw,86px);height:clamp(58px,7vw,86px);border-radius:16px;box-shadow:0 0 0 4px #fff,0 10px 20px -10px rgba(0,0,0,.45)}
 html.poster .me h1{font:900 clamp(24px,4vw,50px)/.95 var(--f-title);font-stretch:125%;text-transform:uppercase;letter-spacing:-.01em;color:#fff;text-wrap:balance}
 html.poster .me p{margin-top:8px;color:rgba(255,255,255,.9);font:700 clamp(12px,1.2vw,14px)/1.2 var(--f-mono);letter-spacing:.08em;text-transform:uppercase}
-html.poster .clock{color:#fff;font-family:var(--f-tech);font-weight:700}
+html.poster .clock{color:#fff;font:400 32px/1 var(--f-px);letter-spacing:0;min-width:0}
 /* reloj y modo claro/oscuro en la esquina de arriba a la derecha del banner; los iconos bajan a la línea del nombre */
 @media (min-width:761px){
   html.poster .mode-wrap{position:absolute;top:clamp(16px,2.2vw,24px);right:clamp(18px,3vw,34px);flex-direction:row;align-items:center;gap:14px;margin:0}
@@ -535,12 +535,16 @@ html.poster .ico svg [stroke="#fff"]{stroke:#f4f5f7}
 html.poster .ico .tip{color:#fff;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
 html.poster .ico:hover,html.poster .ico:focus-visible{box-shadow:0 0 0 3px var(--poster),0 0 0 6px var(--poster-2)}
 html.poster .mode{background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);color:rgba(255,255,255,.7)}
-html.poster .bn-foot{display:flex;flex-basis:100%;align-items:center;gap:14px;margin:4px calc(-1 * clamp(18px,3vw,34px)) 0;
-  padding:10px clamp(18px,3vw,34px);border-top:2px solid rgba(255,255,255,.25);font:700 11px/1 var(--f-mono);letter-spacing:.12em;
+html.poster .bn-foot{display:flex;flex:0 0 calc(100% + 2 * clamp(18px,3vw,34px));align-items:center;gap:14px;margin:18px calc(-1 * clamp(18px,3vw,34px)) 0;
+  padding:10px clamp(18px,3vw,34px) 12px;border-top:2px solid #fff;font:700 11px/1 var(--f-mono);letter-spacing:.12em;
   text-transform:uppercase;color:rgba(255,255,255,.85);white-space:nowrap;overflow:hidden}
 html.poster .bn-foot i{flex:1;height:2px;min-width:20px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0 8px,transparent 8px 14px)}
-html.poster .bn-foot b{color:var(--poster-2)}
-@media (max-width:760px){html.poster .bn-str{display:none} html.poster .bn-ring{width:96px;height:96px;top:-40px;left:auto;right:18%} html.poster .bn-foot .opt{display:none}
+html.poster .bn-foot b{color:var(--poster-2);font:400 16px/1 var(--f-px);letter-spacing:.04em;display:flex;align-items:center;gap:8px}
+html.poster .bn-foot b::before{content:"";width:8px;height:8px;background:currentColor}
+html.poster .bn-foot .jp{font:400 16px/1 var(--f-pxjp);letter-spacing:.06em}
+html.poster .top::before,html.poster[data-mode="dark"] .top::before{background-position:0 var(--dy,0px)}
+@media (max-width:760px){html.poster .bn-ring{--rs:76px;--ry:0px} html.poster .bn-foot .opt{display:none} html.poster .bn-foot{margin-top:6px;gap:8px} html.poster .bn-foot i{min-width:10px}
+  html.poster .bn-kicker{white-space:nowrap;letter-spacing:.08em} html.poster .bn-kicker::after{width:26px}
   html.poster .ico .tip{font:700 10px/1.1 var(--f-tech);letter-spacing:.04em;white-space:normal;width:66px;text-align:center}}
 
 /* modo oscuro: el banner se invierte (fondo amarillo, acentos azules) y los textos pasan a tinta oscura */
@@ -551,7 +555,7 @@ html.poster[data-mode="dark"] .bn-ring{border-color:rgba(0,0,0,.2);box-shadow:0 
 html.poster[data-mode="dark"] .me h1,html.poster[data-mode="dark"] .clock,html.poster[data-mode="dark"] .ico .tip{color:#1d1e22}
 html.poster[data-mode="dark"] .me p,html.poster[data-mode="dark"] .bn-kicker,html.poster[data-mode="dark"] .bn-foot{color:rgba(20,22,26,.82)}
 html.poster[data-mode="dark"] .avatar{box-shadow:0 0 0 4px #1d1e22,0 10px 20px -10px rgba(0,0,0,.45)}
-html.poster[data-mode="dark"] .bn-foot{border-top-color:rgba(0,0,0,.22)}
+html.poster[data-mode="dark"] .bn-foot{border-top-color:#1d1e22}
 html.poster[data-mode="dark"] .bn-foot i{background:repeating-linear-gradient(90deg,rgba(0,0,0,.4) 0 8px,transparent 8px 14px)}
 html.poster[data-mode="dark"] .mode{background:rgba(0,0,0,.16);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25);color:rgba(0,0,0,.55)}
 html.poster[data-mode="dark"] .mode .sun{color:rgba(0,0,0,.55)}
@@ -625,25 +629,45 @@ html.poster .deco{display:block;position:fixed;inset:0;z-index:-1;pointer-events
 .deco > *{position:absolute}
 .dc-jp{left:clamp(6px,1.4vw,26px);top:16vh;writing-mode:vertical-rl;font:400 clamp(54px,6vw,96px)/1 var(--f-jp);color:transparent;
   -webkit-text-stroke:1.5px currentColor;opacity:.55;letter-spacing:.05em}
-.dc-ring{right:-170px;top:38vh;width:460px;height:460px;border-radius:50%;border:2px solid currentColor;opacity:.5}
-.dc-ring::before{content:"";position:absolute;inset:60px;border-radius:50%;border:2px dashed currentColor}
-.dc-ring::after{content:"";position:absolute;left:50%;top:-30px;bottom:-30px;width:2px;background:currentColor;box-shadow:0 0 0 0 transparent}
-.dc-cross{right:-200px;top:calc(38vh + 229px);width:520px;height:2px;background:currentColor;opacity:.5}
-.dc-str{left:-10px;bottom:9vh;width:200px;height:56px;background:currentColor;-webkit-mask:var(--stripes) 0 0/auto 100% repeat-x;mask:var(--stripes) 0 0/auto 100% repeat-x;opacity:.45}
-.dc-chev{right:4vw;bottom:5vh;font:900 64px/1 var(--f-tech);letter-spacing:-.12em;opacity:.55}
-.dc-box{right:3vw;top:14vh;width:58px;height:58px;border:2px solid currentColor;opacity:.6}
+/* todo encajado en la cuadrícula de 50px del fondo: --gr es la última línea vertical completa y --gb la última horizontal */
+html.poster .deco{--gr:round(down,100vw - 16px,50px);--gb:round(down,100vh,50px);--gd:round(down,40vh,50px)}
+/* círculos: centro en un cruce de la cuadrícula, aro exterior más grueso, aro discontinuo y una esfera de alambre dentro */
+.dc-ring{left:calc(var(--gr) - 250px);top:calc(round(down,52vh,50px) - 200px);width:400px;height:400px;border-radius:50%;border:4px solid currentColor;opacity:.5;
+  display:grid;place-items:center}
+.dc-ring::before{content:"";position:absolute;inset:46px;border-radius:50%;border:2px dashed currentColor}
+.dc-sph{width:216px;height:216px;overflow:visible}
+.dc-sph *{fill:none;stroke:currentColor;stroke-width:1.5}
+/* cuadrado de rayas quietas (3x3) */
+.dc-sq{left:50px;top:max(calc(var(--gd) + 250px),calc(var(--gb) - 200px));width:150px;height:150px;opacity:.45;background:currentColor;
+  -webkit-mask:var(--stripes-sq) 0 0/15px 15px;mask:var(--stripes-sq) 0 0/15px 15px}
+/* rectángulo de puntos (5x4) pegado al borde */
+.dc-dots{left:0;top:var(--gd);width:250px;height:200px;background:radial-gradient(currentColor 1.6px,transparent 2px) 0 0/10px 10px;opacity:.5}
+/* grupo de la derecha: rayas que se mueven, recuadro con X, recuadro de color con flecha y el texto con su borde */
+.dc-rg{left:calc(var(--gr) - 100px);top:100px;width:100px;height:50px}
+.dc-rg > *{position:absolute}
+.dc-bar{left:0;top:-30px;width:100px;height:18px;background:currentColor;opacity:.6;-webkit-mask:var(--stripes) 0 0/auto 100% repeat-x;mask:var(--stripes) 0 0/auto 100% repeat-x}
+.dc-box{left:0;top:0;width:50px;height:50px;border:2px solid currentColor;opacity:.6}
 .dc-box::after{content:"";position:absolute;inset:7px;
   background:linear-gradient(45deg,transparent calc(50% - 1px),currentColor calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)),linear-gradient(-45deg,transparent calc(50% - 1px),currentColor calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px))}
-.dc-code{right:3vw;top:calc(14vh + 74px);font:700 10px/1.6 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;opacity:.75;text-align:right}
-.dc-dots{left:4vw;top:60vh;width:150px;height:110px;background:radial-gradient(currentColor 1.4px,transparent 1.8px) 0 0/12px 12px;opacity:.5}
+.dc-arr{left:50px;top:0;width:50px;height:50px;background:var(--poster);display:grid;place-items:center;opacity:.9}
+.dc-arr svg{width:30px;height:30px}
+.dc-arr path{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:square}
+html[data-mode="dark"] .dc-arr path{stroke:#1d1e22}
+.dc-code{right:16px;top:68px;font:700 10px/1.6 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;opacity:.75;text-align:right;white-space:nowrap}
+.dc-code::after{content:"";position:absolute;right:-12px;top:2px;bottom:2px;width:5px;background:var(--poster)}
+/* flechas al estilo zerotype, una por casilla, abajo a la derecha */
+.dc-chev{left:calc(var(--gr) - 150px);top:calc(var(--gb) - 100px);width:150px;height:50px;background:currentColor;opacity:.55;
+  -webkit-mask:var(--chev) 0 0/50px 50px repeat-x;mask:var(--chev) 0 0/50px 50px repeat-x}
+:root{--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50' viewBox='0 0 50 50'%3E%3Cpolygon points='9,8 25,8 41,25 25,42 9,42 25,25'/%3E%3C/svg%3E");
+  --stripes-sq:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpolygon points='0,0 10,0 0,10'/%3E%3Cpolygon points='20,0 20,10 10,20 0,20'/%3E%3C/svg%3E")}
 .dc-plus{left:16vw;top:9vh;font:400 30px/1 var(--f-mono);opacity:.6;transform-origin:50% 52%}
-@media (max-width:1100px){.dc-jp,.dc-code,.dc-box{opacity:.25}.dc-ring,.dc-cross{opacity:.25}}
+@media (max-width:1100px){.dc-jp,.dc-rg,.dc-ring,.dc-chev{opacity:.25}}
 @media (prefers-reduced-motion:no-preference){html.poster .dc-ring::before{animation:ring-spin 60s linear infinite}}
 @keyframes ring-spin{to{transform:rotate(360deg)}}
 /* rayas que se desplazan sin fin (la máscara avanza justo un módulo: 1 raya = tan ancho como alto) y la cruz (+) que gira a saltos de 90° */
 @media (prefers-reduced-motion:no-preference){
-  html.poster .bn-str{animation:str-move 1.6s linear infinite;--sx:12px}
-  html.poster .dc-str{animation:str-move 4s linear infinite;--sx:56px}
+  html.poster .bn-kicker::after{animation:str-move 1.4s linear infinite;--sx:9px}
+  html.poster .dc-bar{animation:str-move 1.8s linear infinite;--sx:18px}
   html.poster .dc-plus{animation:x-tick 4s cubic-bezier(.6,0,.2,1.4) infinite}
 }
 @keyframes str-move{from{-webkit-mask-position:0 0;mask-position:0 0}to{-webkit-mask-position:var(--sx) 0;mask-position:var(--sx) 0}}
@@ -666,13 +690,15 @@ html.poster .deco{display:block;position:fixed;inset:0;z-index:-1;pointer-events
   setTimeout(function(){ el.remove(); document.documentElement.classList.remove('booting'); }, 1750); })();
 </script>
 <div class="deco" aria-hidden="true">
-  <span class="dc-jp">ポートフォリオ</span><span class="dc-ring"></span><span class="dc-cross"></span><span class="dc-str"></span>
-  <span class="dc-chev">&gt;&gt;&gt;</span><span class="dc-box"></span><span class="dc-code">RKNA // SYS-01<br>GAME ART UNIT<br>BCN · ES</span>
+  <span class="dc-jp">ポートフォリオ</span>
+  <span class="dc-ring"><svg class="dc-sph" viewBox="-110 -110 220 220"><circle r="108"/><ellipse rx="83" ry="108"/><ellipse rx="54" ry="108"/><ellipse rx="22" ry="108"/><g id="sph-lat"></g></svg></span>
+  <span class="dc-sq"></span><span class="dc-chev"></span>
+  <span class="dc-rg"><i class="dc-bar"></i><i class="dc-box"></i><i class="dc-arr"><svg viewBox="0 0 30 30"><path d="M8 22L22 8M11 8h11v11"/></svg></i><span class="dc-code">RKNA // SYS-01<br>GAME ART UNIT<br>BCN · ES</span></span>
   <span class="dc-dots"></span><span class="dc-plus">+</span>
 </div>
 <div class="wrap">
   <header class="top">
-    <span class="bn-jp" aria-hidden="true">ディエゴ・レケナ</span><span class="bn-str" aria-hidden="true"></span><span class="bn-ring" aria-hidden="true"></span>
+    <span class="bn-jp" aria-hidden="true">ディエゴ・レケナ</span><span class="bn-ring" aria-hidden="true"></span>
     <div class="me"><img class="avatar" src="img/avatar.png" alt="Avatar de Diego Requena"><div><span class="bn-kicker">Portfolio // Game Art</span><h1>Diego Requena</h1><p>Artista 2D / 3D · Barcelona</p></div></div>
     <nav class="icons" aria-label="Secciones">
       <button type="button" class="ico" data-open="about" aria-label="Sobre mí"><svg viewBox="0 0 32 32"><path d="M2 6h28v20H2z" fill="#3cb54a"/><path d="M6 11h8v10H6z" fill="#fff"/><path d="M18 12h8M18 16h8M18 20h5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="square"/></svg><span class="tip">Sobre mí</span></button>
@@ -687,7 +713,7 @@ html.poster .deco{display:block;position:fixed;inset:0;z-index:-1;pointer-events
         <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
       </button>
     </div>
-    <div class="bn-foot" aria-hidden="true"><b>■ DR-2026</b><i></i><span class="opt">Modelado · Texturizado · Environment · Concept</span><i class="opt"></i><span>41.38°N 2.17°E</span></div>
+    <div class="bn-foot" aria-hidden="true"><b>RK-1611</b><i></i><span class="opt">Modelado · Texturizado · Environment · Concept</span><i class="opt"></i><span class="jp">ディエゴ・レケナ</span></div>
   </header>
 
   <div class="now" aria-live="polite"><h2 id="sel-title">Elige un juego</h2><p id="sel-meta">Ábrelo para ver qué hice en él</p></div>
@@ -941,6 +967,23 @@ modeBtn.addEventListener('click',()=>{
     vt.finished.finally(()=>{ modeBtn.classList.remove('knob-dark','knob-light'); modeBusy=false; });
   },140);
 });
+
+/* ---------- esfera de alambre del fondo: los paralelos bajan sin parar ---------- */
+(() => {
+  const g = document.getElementById('sph-lat'); if (!g) return;
+  const N = 9, R = 108, NS = 'http://www.w3.org/2000/svg';
+  const L = Array.from({length:N}, () => g.appendChild(document.createElementNS(NS, 'line')));
+  const draw = t => L.forEach((l, i) => { const a = ((i / N + t) % 1) * Math.PI, y = -R * Math.cos(a), x = R * Math.sin(a);
+    l.setAttribute('x1', -x); l.setAttribute('x2', x); l.setAttribute('y1', y); l.setAttribute('y2', y); });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return draw(.05);
+  const loop = ms => { draw(ms / 9000); requestAnimationFrame(loop); }; requestAnimationFrame(loop);
+})();
+/* la línea blanca del pie del banner cae justo sobre una fila de puntitos */
+(() => {
+  const top = document.querySelector('.top'), foot = top && top.querySelector('.bn-foot'); if (!foot) return;
+  const fit = () => { const y = foot.offsetTop + 1; top.style.setProperty('--dy', (((y - 7) % 14) + 14) % 14 + 'px'); };
+  new ResizeObserver(fit).observe(top); document.fonts.ready.then(fit);
+})();
 
 /* ---------- reloj ---------- */
 const clock=document.getElementById('clock');
