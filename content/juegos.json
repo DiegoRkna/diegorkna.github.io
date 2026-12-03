@@ -15,7 +15,7 @@
     "disco": "img/disco-denshattack.webp",
     "manual": "img/manual-denshattack.webp",
     "trailer": { "url": "https://www.youtube.com/watch?v=1MUuSW4g0Bc", "titulo": "Release Date Trailer", "miniatura": "img/yt-1MUuSW4g0Bc.jpg" },
-    "descripcion": "Plataformas 3D a toda velocidad en el que conduces un tren que salta, derrapa y hace trucos. Desarrollado por Undercoders y publicado por Fireshine Games.",
+    "descripcion": "Haz trucos, flips y grinds con tu tren, derrota bandas rivales y enfréntate a una turbia megacorporación, mediante habilidad, velocidad y estilo. Reclama las vías en un trepidante viaje fuera de control por una colorida distopía japonesa.",
     "papel": "Artista 3D y Environment Artist",
     "queHice": ["Blockout de escenarios", "Dressing de entornos", "Modelado 3D de elementos de escenario"],
     "galeria": [
@@ -61,7 +61,7 @@
     "disco": "img/disco-catography.webp",
     "manual": "img/manual-catography.webp",
     "trailer": { "url": "https://www.youtube.com/watch?v=eafZiLuyh6w", "titulo": "Tráiler de itch.io", "miniatura": "img/yt-eafZiLuyh6w.jpg" },
-    "descripcion": "Eres Tofu, un gato explorador que ha encallado en una isla y decide cartografiarla. Plataformas de recolección con estética tierna y acogedora.",
+    "descripcion": "Catography es un plataformas 3D collectathon de estética tierna y acogedora, ¡lleno de gatitos! Tu objetivo principal es explorar y cartografiar la isla que acabas de descubrir. Recoge ovillos morados y dorados y ayuda a los habitantes de la isla Arcadia.",
     "papel": "Artista generalista: concept, modelado 3D, texturizado, rigging y animación",
     "queHice": ["Concept art de Tofu, el protagonista", "Modelado, texturizado, rig y animación de Tofu", "Animaciones de los gatos NPC de la isla"],
     "galeria": [
@@ -98,7 +98,7 @@
     "disco": "img/disco-chronofish.webp",
     "manual": "img/manual-chronofish.webp",
     "trailer": { "url": "https://www.youtube.com/watch?v=g6t-Ix3g1V0", "titulo": "Release Trailer", "miniatura": "img/yt-g6t-Ix3g1V0.jpg" },
-    "descripcion": "Un pez viajero en el tiempo que no puede atacar: solo esquivar y hacer parry. La demo transcurre en un templo azteca y termina con el jefe Kukulkán, la serpiente emplumada.",
+    "descripcion": "Chrono Fish es un juego de acción top-down en pixel art. En esta demo llevarás a cabo tu primera misión viajando al pasado, a un templo azteca lleno de trampas y enemigos peligrosos. Tu objetivo principal es derrotar al jefe final del templo: «Kukulkán, la serpiente emplumada».",
     "papel": "Pixel artist y artista general del juego",
     "queHice": ["Pixel art de personajes, enemigos y escenarios", "Animación de sprites", "Arte general del juego"],
     "galeria": [
@@ -134,7 +134,7 @@
     "disco": "img/disco-untitled.webp",
     "manual": "img/manual-untitled2.webp",
     "trailer": { "url": "https://www.youtube.com/watch?v=8kLaOsb12aU", "titulo": "Teaser Trailer", "miniatura": "img/yt-8kLaOsb12aU.jpg" },
-    "descripcion": "Estás atrapado dentro de un videojuego abandonado y corrupto. Para escapar usas \"exploits\" que activan o desactivan la física, las colisiones, la visibilidad y la animación de los objetos.",
+    "descripcion": "Untitled Project es un juego de puzles en primera persona en el que te encuentras dentro de un videojuego sin terminar. Su creador abandonó el desarrollo por la presión de los constantes errores y bugs que aparecían a causa de una corrupción. A lo largo de los niveles irás desbloqueando exploits para resolver puzles y escapar del juego:\n/Physics/ — activa o desactiva las físicas de los objetos.\n/Collisions/ — activa o desactiva las colisiones de los objetos para atravesarlos.\n/Visibility/ — activa o desactiva la visibilidad de los objetos para ver a través de ellos.\n/Animation/ — activa o desactiva la animación de los objetos para pararlos o ponerlos en marcha.",
     "papel": "Artista 3D, VFX, Tech Art y diseño de niveles",
     "queHice": ["Arte 3D y efectos visuales de la corrupción", "Tech Art y diseño de niveles", "Bocetos de concept art del proyecto"],
     "galeria": [
@@ -171,7 +171,7 @@
     "disco": "img/disco-lightontime.webp",
     "manual": "img/manual-lightontime.webp",
     "trailer": { "url": "https://www.youtube.com/watch?v=GyDNhcqSBAo", "titulo": "Gameplay de la comunidad", "miniatura": "img/yt-GyDNhcqSBAo.jpg" },
-    "descripcion": "Eres un faro que llega tarde a su primer día de trabajo. Hecho en 48 horas para una game jam con el tema \"Isla\": todo está a oscuras hasta que el faro llega a su sitio.",
+    "descripcion": "Proyecto hecho para una game jam de 48 horas. El tema era «Isla» y creamos un juego sobre un personaje faro que tiene que llegar puntual al trabajo, porque todo está a oscuras hasta que llega a su sitio e ilumina las islas.",
     "papel": "Rigger y animador 3D",
     "queHice": ["Rig del personaje faro", "Animaciones del protagonista"],
     "galeria": [],
@@ -198,7 +198,7 @@
     "disco": "img/disco-platform.webp",
     "manual": "img/manual-platform.webp",
     "trailer": { "url": "", "titulo": "", "miniatura": "" },
-    "descripcion": "Escapa de un laboratorio con una pistola que cambia las plataformas: azul las convierte en trampolín, amarillo las extruye y fucsia genera un cubo.",
+    "descripcion": "Platform es un juego de puzles corto hecho en una semana para un proyecto de la universidad. El jugador tiene un mando que cambia las propiedades de las plataformas, inspiradas en la saga «Q.U.B.E» de Toxic Games Studios.",
     "papel": "Proyecto individual",
     "queHice": ["Juego completo hecho en una semana"],
     "galeria": [],
