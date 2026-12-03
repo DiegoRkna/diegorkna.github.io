@@ -508,9 +508,9 @@ html.poster .top::before{content:"";position:absolute;inset:0;z-index:-1;pointer
 html.poster .bn-jp{display:block;position:absolute;z-index:-1;right:-.04em;bottom:-.2em;font:400 clamp(70px,13vw,170px)/1 var(--f-jp);
   color:rgba(255,255,255,.12);white-space:nowrap;pointer-events:none;letter-spacing:-.02em}
 /* punto del color contrario arriba en el centro, con su aro alrededor (de aquí sale el círculo del cambio de modo) */
-html.poster .bn-ring{--rs:104px;--ry:24px;display:block;position:absolute;z-index:-1;width:var(--rs);height:var(--rs);left:calc(50% - var(--rs) / 2);top:calc(var(--ry) - var(--rs) / 2);border-radius:50%;
+html.poster .bn-ring{--rs:128px;--ry:24px;display:block;position:absolute;z-index:-1;width:var(--rs);height:var(--rs);left:calc(50% - var(--rs) / 2);top:calc(var(--ry) - var(--rs) / 2);border-radius:50%;
   border:2px solid rgba(255,255,255,.25);box-shadow:0 0 0 12px transparent,0 0 0 14px rgba(255,255,255,.12)}
-html.poster .bn-ring::after{content:"";position:absolute;inset:calc(50% - 8px);border-radius:50%;background:var(--poster-2)}
+html.poster .bn-ring::after{content:"";position:absolute;inset:calc(50% - 11px);border-radius:50%;background:var(--poster-2)}
 html.poster .bn-kicker{display:flex;align-items:center;gap:8px;font:700 11px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;
   color:rgba(255,255,255,.85);margin-bottom:8px}
 html.poster .bn-kicker::before{content:"";width:9px;height:9px;background:var(--poster-2)}
@@ -546,7 +546,7 @@ html.poster .bn-foot b::before{content:"";width:8px;height:8px;background:curren
 /* japonés del pie dibujado a mano en pixel art de 8 px, la misma altura que el cuadrado amarillo */
 html.poster .bn-foot .jp-px{flex:none;display:block;image-rendering:pixelated}
 html.poster .top::before,html.poster[data-mode="dark"] .top::before{background-position:0 var(--dy,0px)}
-@media (max-width:760px){html.poster .bn-ring{--rs:76px;--ry:0px} html.poster .bn-foot .opt{display:none} html.poster .bn-foot{margin-top:6px;gap:8px} html.poster .bn-foot i{min-width:10px}
+@media (max-width:760px){html.poster .bn-ring{--rs:92px;--ry:0px} html.poster .bn-foot .opt{display:none} html.poster .bn-foot{margin-top:6px;gap:8px} html.poster .bn-foot i{min-width:10px}
   html.poster .bn-kicker{white-space:nowrap;letter-spacing:.08em} html.poster .bn-kicker::after{width:26px}
   html.poster .ico .tip{font:700 10px/1.1 var(--f-tech);letter-spacing:.04em;white-space:normal;width:66px;text-align:center}}
 
