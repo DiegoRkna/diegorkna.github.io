@@ -551,7 +551,12 @@ html.poster[data-mode="dark"] .mode{background:rgba(0,0,0,.16);box-shadow:inset 
 html.poster[data-mode="dark"] .ico{background:#1d1e22}
 html.poster[data-mode="dark"] .ico svg [stroke="#fff"]{stroke:#1d1e22}
 html.poster[data-mode="dark"] .ico svg [fill="#fff"]{fill:#1d1e22}
-::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+/* cambio de modo: el banner va en su propia capa (lo pinta el círculo) y el resto de la página se barre de arriba abajo */
+html.poster .top{view-transition-name:banner}
+::view-transition-old(*),::view-transition-new(*),::view-transition-group(*){animation:none;mix-blend-mode:normal}
+.mode.knob-dark::after{transform:translateX(28px)}
+::view-transition-new(root){-webkit-mask:var(--vt-mask) 0 0/24px auto repeat-x;mask:var(--vt-mask) 0 0/24px auto repeat-x}
+.mode.knob-light::after{transform:none}
 html.poster[data-mode="dark"]{--sel:#ffc531;--sel-soft:#a37a12}
 html.poster[data-mode="dark"] .btn.primary{color:#1d1e22}
 
@@ -902,16 +907,31 @@ modeBtn.addEventListener('click',()=>{
   const go=()=>{ root.setAttribute('data-mode', next); syncMode(); try{ localStorage.setItem('modo', next); }catch(e){} };
   tone(next==='dark'?[880,660]:[660,880],.06);
   if(!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return go();
-  /* el circulito del banner se expande y va pintando toda la página con el modo nuevo */
-  const ring=document.querySelector('.bn-ring'), rr=ring && ring.getBoundingClientRect(), hasDot=root.classList.contains('poster') && rr && rr.width;
-  const src=hasDot ? rr : modeBtn.getBoundingClientRect();
-  const x=src.left+src.width/2, y=src.top+src.height/2;
-  const R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+4;
   modeBusy=true;
-  const vt=document.startViewTransition(go);
-  vt.ready.then(()=>root.animate({clipPath:[`circle(${hasDot?9:4}px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},
-    {duration:850,easing:'cubic-bezier(.55,0,.2,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{});
-  vt.finished.finally(()=>{ modeBusy=false; });
+  /* 1) primero se mueve el interruptor */
+  modeBtn.classList.add('knob-'+next);
+  setTimeout(()=>{
+    /* 2) el circulito pinta el banner y, a la vez, la página se barre de arriba abajo */
+    const top=document.querySelector('.top'), ring=document.querySelector('.bn-ring');
+    const tr=top.getBoundingClientRect(), rr=ring && ring.getBoundingClientRect(), hasDot=root.classList.contains('poster') && rr && rr.width;
+    const src=hasDot ? rr : modeBtn.getBoundingClientRect();
+    const x=src.left+src.width/2-tr.left, y=src.top+src.height/2-tr.top;
+    const R=Math.hypot(Math.max(x,tr.width-x),Math.max(y,tr.height-y))+4;
+    /* máscara halftone: arriba opaco, una banda de puntos que van encogiendo y abajo transparente; al deslizarla barre la página */
+    const H=innerHeight, BAND=260; let dots='';
+    for(let k=0,yy=H;yy<H+BAND+12;k++,yy+=12){ const r=Math.max(0,17*(1-(yy-H)/BAND)).toFixed(2);
+      dots+= k%2 ? `<circle cx="12" cy="${yy}" r="${r}"/>` : `<circle cx="0" cy="${yy}" r="${r}"/><circle cx="24" cy="${yy}" r="${r}"/>`; }
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="24" height="${2*H+BAND}"><rect width="24" height="${H}"/>${dots}</svg>`;
+    root.style.setProperty('--vt-mask',`url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
+    const vt=document.startViewTransition(go);
+    vt.ready.then(()=>{
+      const ease='cubic-bezier(.55,0,.2,1)';
+      if(root.classList.contains('poster'))
+        root.animate({clipPath:[`circle(${hasDot?9:4}px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:700,easing:ease,pseudoElement:'::view-transition-new(banner)'});
+      root.animate({maskPosition:[`0 ${-(H+BAND)}px`,'0 0'],webkitMaskPosition:[`0 ${-(H+BAND)}px`,'0 0']},{duration:900,easing:'cubic-bezier(.45,0,.35,1)',pseudoElement:'::view-transition-new(root)'});
+    }).catch(()=>{});
+    vt.finished.finally(()=>{ modeBtn.classList.remove('knob-dark','knob-light'); modeBusy=false; });
+  },260);
 });
 
 /* ---------- reloj ---------- */
