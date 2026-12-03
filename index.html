@@ -443,6 +443,10 @@ html,body{transition:background-color .3s ease}
 :root[data-mode="dark"] .f-inside{background:#34363b;box-shadow:inset 0 0 0 1px var(--line),inset 0 0 0 8px #3a3c41}
 :root[data-mode="dark"] .lid-back{background:#383a3f;box-shadow:inset 0 0 0 1px var(--line),inset 0 0 0 7px #3e4045}
 :root[data-mode="dark"] .lid-back::before,:root[data-mode="dark"] .lid-back::after{background:#55585e;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+/* estilo póster: interior del estuche en azul para que resalten el manual y el disco */
+html.poster .f-inside,html.poster:root[data-mode="dark"] .f-inside{background:radial-gradient(circle at 50% 45%,#4a70ff,var(--poster) 70%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18),inset 0 0 0 8px rgba(255,255,255,.14)}
+html.poster .lid-back,html.poster:root[data-mode="dark"] .lid-back{background:radial-gradient(circle at 45% 50%,#4a70ff,var(--poster) 70%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18),inset 0 0 0 7px rgba(255,255,255,.14)}
+html.poster .lid-back::before,html.poster .lid-back::after{background:#2a48c4;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
 :root[data-mode="dark"] .mode::after{transform:translateX(28px)}
 .mode .sun{color:#f2a922}
 :root[data-mode="dark"] .mode .sun{color:var(--muted)}
