@@ -18,10 +18,7 @@
     "descripcion": "Haz trucos, flips y grinds con tu tren, derrota bandas rivales y enfréntate a una turbia megacorporación, mediante habilidad, velocidad y estilo. Reclama las vías en un trepidante viaje fuera de control por una colorida distopía japonesa.",
     "papel": "Artista 3D y Environment Artist",
     "queHice": ["Blockout de escenarios", "Dressing de entornos", "Modelado 3D de elementos de escenario"],
-    "galeria": [
-      { "archivo": "img/dn-dressing.jpg", "titulo": "Dressing de un nivel", "enlace": "" },
-      { "archivo": "img/dn-molino.mp4", "titulo": "Molino: modelado 3D", "enlace": "" }
-    ],
+    "galeria": [],
     "premios": [
       { "resultado": "Ganador", "evento": "PANAX Indie Game Awards 2026", "categoria": "Best Sound and Music", "icono": "img/aw-panax.png" },
       { "resultado": "Ganador", "evento": "Premios Areajugones 2026", "categoria": "Mejor juego español", "icono": "img/aw-areajugones.png" },
