@@ -18,7 +18,14 @@
     "descripcion": "Haz trucos, flips y grinds con tu tren, derrota bandas rivales y enfréntate a una turbia megacorporación, mediante habilidad, velocidad y estilo. Reclama las vías en un trepidante viaje fuera de control por una colorida distopía japonesa.",
     "papel": "Artista 3D y Environment Artist",
     "queHice": ["Blockout de escenarios", "Dressing de entornos", "Modelado 3D de elementos de escenario"],
-    "galeria": [],
+    "galeria": [
+      { "archivo": "img/dn-ss-1.jpg", "titulo": "Captura del juego (Steam)", "enlace": "" },
+      { "archivo": "img/dn-ss-2.jpg", "titulo": "Captura del juego (Steam)", "enlace": "" },
+      { "archivo": "img/dn-ss-3.jpg", "titulo": "Captura del juego (Steam)", "enlace": "" },
+      { "archivo": "img/dn-ss-4.jpg", "titulo": "Captura del juego (Steam)", "enlace": "" },
+      { "archivo": "img/dn-ss-5.jpg", "titulo": "Captura del juego (Steam)", "enlace": "" },
+      { "archivo": "img/dn-ss-6.jpg", "titulo": "Captura del juego (Steam)", "enlace": "" }
+    ],
     "premios": [
       { "resultado": "Ganador", "evento": "PANAX Indie Game Awards 2026", "categoria": "Best Sound and Music", "icono": "img/aw-panax.png" },
       { "resultado": "Ganador", "evento": "Premios Areajugones 2026", "categoria": "Mejor juego español", "icono": "img/aw-areajugones.png" },
