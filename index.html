@@ -279,6 +279,9 @@ a.ico{text-decoration:none;color:inherit}
 .btn.playstation{background:#0070d1}
 .btn.xbox{background:#107c10}
 .btn.itch{background:#fa5c5c}
+.btn.undercoders{background:#20b5e9}
+.btn.fireshine{background:#f87c21}
+.btn .bl{height:15px;width:auto;flex:none}
 .btn.artstation{background:#13aff0}
 .btn.xcom{background:#0f1419}
 :root[data-mode="dark"] .btn.xcom{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28)}
@@ -1323,10 +1326,12 @@ const swSec = (label, v, moving, bare) => {
   return `<div class="sec">${L}<div class="sw-strip" style="--n:${names.length * reps}">
     <div class="sw-track"><div class="sw-set">${half}</div><div class="sw-set" aria-hidden="true">${half}</div></div></div></div>`;
 };
-const BRAND = [[/artstation\.com/,'artstation'],[/(^|\/\/)(www\.)?(x|twitter)\.com/,'xcom'],[/steampowered/,'steam'],[/nintendo\./,'nintendo'],[/playstation\./,'playstation'],[/xbox\./,'xbox'],[/itch\.io/,'itch']];   // botones con el color de cada tienda
+const BRAND = [[/artstation\.com/,'artstation'],[/(^|\/\/)(www\.)?(x|twitter)\.com/,'xcom'],[/steampowered/,'steam'],[/nintendo\./,'nintendo'],[/playstation\./,'playstation'],[/xbox\./,'xbox'],[/itch\.io/,'itch'],[/undercoders\./,'undercoders'],[/fireshinegames\./,'fireshine']];   // botones con el color de cada tienda
+const BRAND_LOGO = ['steam','nintendo','playstation','xbox','undercoders','fireshine'];   // icono blanco delante del texto (img/brand)
 const linksHTML = (l,first=true) => !l || !l.length ? '' : `<div class="actions">${l.map(([t,u],k)=>{
   const b=(BRAND.find(([r])=>r.test(u))||[])[1];
-  return `<a class="btn${b?' store '+b:k===0&&first?' primary':''}" href="${u}" target="_blank" rel="noopener">${t} ↗</a>`; }).join('')}</div>`;
+  const ic=BRAND_LOGO.includes(b)?`<img class="bl" src="img/brand/${b}.png" alt="" aria-hidden="true">`:'';
+  return `<a class="btn${b?' store '+b:k===0&&first?' primary':''}" href="${u}" target="_blank" rel="noopener">${ic}${t} ↗</a>`; }).join('')}</div>`;
 const isVid = f => /\.mp4$/.test(f);
 const isPx = f => /(cf-[abc]|an-run|an-jump)\.gif$/.test(f);
 const media = (im,t,cls='') => isVid(im) ? `<video src="${im}" muted loop autoplay playsinline preload="metadata"${cls?` class="${cls}"`:''}></video>` : `<img src="${im}" alt="${t.replace(/"/g,'')}" loading="lazy"${cls?` class="${cls}"`:''}>`;
