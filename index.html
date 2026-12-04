@@ -551,7 +551,7 @@ html.poster .bn-foot i{flex:1;height:2px;min-width:20px;background:repeating-lin
 html.poster .bn-foot b{color:var(--poster-2);display:flex;align-items:center;gap:8px}
 html.poster .bn-foot b::before{content:"";width:10px;height:10px;background:currentColor}
 /* japonés del pie en pixel gordo (rejilla de 5x5, pixel de 2px) dibujado a mano */
-html.poster .bn-foot .jp-px{flex:none;display:block;position:relative;top:2px}
+html.poster .bn-foot .jp-px{flex:none;display:block;position:relative;top:-2px}   /* el cuerpo de las letras (sin los dakuten de arriba) centrado con el resto de la línea */
 html.poster .top::before,html.poster[data-mode="dark"] .top::before{background-position:0 var(--dy,0px)}
 @media (max-width:760px){html.poster .bn-ring{--rs:92px;--ry:0px} html.poster .bn-foot .opt{display:none} html.poster .bn-foot{margin-top:6px;gap:8px} html.poster .bn-foot i{min-width:10px}
   html.poster .bn-kicker{white-space:nowrap;letter-spacing:.08em} html.poster .bn-kicker::after{width:26px}
