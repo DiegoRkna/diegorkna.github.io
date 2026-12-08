@@ -183,6 +183,40 @@ content:
           - name: textoEnlace
             label: Texto del botón del enlace
             type: string
+      - name: sprites
+        label: Sprites y animaciones (micro secciones)
+        type: object
+        description: Grupos de sprites o GIFs (protagonista, enemigos…). Si hay alguno, la sección sale antes del arte y el proceso después.
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{grupo}"
+        fields:
+          - name: grupo
+            label: Nombre del grupo
+            type: string
+          - name: texto
+            label: Texto
+            type: text
+          - name: ancho
+            label: Casillas grandes
+            type: boolean
+            description: Actívalo para sprites grandes, como un jefe.
+          - name: piezas
+            label: Sprites
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{titulo}"
+            fields:
+              - name: archivo
+                label: GIF o PNG
+                type: image
+                options: { media: imagenes }
+              - name: titulo
+                label: Título
+                type: string
       - name: investigacion
         label: Investigación (TFG u otro documento)
         type: object

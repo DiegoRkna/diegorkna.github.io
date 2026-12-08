@@ -675,6 +675,20 @@ html.poster .lid-front.case.cs-light .cs-top{color:#1d1e22}
 @media (max-width:560px){.ab-top{flex-direction:column;align-items:flex-start;gap:14px}.ab-ban #scr-title{font-size:clamp(22px,7.6vw,40px)}}
 .ab-sheet .chip{display:inline-flex;align-items:center;gap:8px}
 .ab-sheet .chip::before{content:"";width:8px;height:8px;background:var(--cc);flex:none}
+.g-spr{display:flex;flex-direction:column;gap:22px}
+.g-spr-grp{display:flex;flex-direction:column;gap:10px}
+.g-spr-hd{display:flex;flex-direction:column;gap:4px;padding-left:12px;border-left:4px solid var(--cc)}
+.g-spr-hd h5{margin:0;font:900 clamp(16px,1.8vw,19px)/1.15 var(--f-title);font-stretch:125%;text-transform:uppercase;color:var(--ink)}
+.g-spr-hd p{margin:0;line-height:1.5;color:var(--muted);font-size:14.5px}
+.g-spr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.g-spr-grid.wide{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}
+.g-spr-it{display:flex;flex-direction:column;gap:6px;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:zoom-in;text-align:left}
+.g-spr-im{display:grid;place-items:center;aspect-ratio:1;border-radius:12px;overflow:hidden;
+  background:#2a2b33 repeating-conic-gradient(#2a2b33 0 25%,#30313a 0 50%) 0 0/16px 16px;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--cc) 35%,transparent);transition:transform .2s}
+.g-spr-it:hover .g-spr-im{transform:translateY(-2px);box-shadow:inset 0 0 0 2px var(--cc)}
+.g-spr-im img{width:82%;height:82%;object-fit:contain;image-rendering:pixelated}
+@media (max-width:560px){.g-spr-grid,.g-spr-grid.wide{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.g-spr-it small{font-size:11.5px}}
+.g-spr-it small{font-size:12.5px;font-weight:700;color:var(--muted);line-height:1.25}
 .g-proc{display:flex;flex-direction:column;gap:18px}
 .g-step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(16px,2.6vw,28px);align-items:center;padding:16px;border-radius:18px;background:var(--surface-2);box-shadow:inset 4px 0 0 var(--cc)}
 .g-step:nth-child(even){grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
@@ -863,6 +877,8 @@ function fromGame(g){
   const pr = list(g.proceso).filter(x => x.titulo || x.texto).map(x => ({t:esc(x.titulo), txt:esc(x.texto), im:x.imagen ? P(x.imagen) : '', cap:esc(x.pie), url:esc(x.enlace), lbl:esc(x.textoEnlace || 'Ver más')}));
   const iv = g.investigacion && (g.investigacion.titulo || g.investigacion.pdf) ? {t:esc(g.investigacion.titulo), sub:esc(g.investigacion.subtitulo), txt:esc(g.investigacion.texto),
     pts:strs(g.investigacion.puntos) || [], pdf:g.investigacion.pdf ? P(g.investigacion.pdf) : '', im:g.investigacion.imagen ? P(g.investigacion.imagen) : '', pages:esc(g.investigacion.paginas)} : null;
+  const sp = list(g.sprites).filter(x => x.grupo && list(x.piezas).length).map(x => ({t:esc(x.grupo), txt:esc(x.texto), wide:!!x.ancho,
+    items:list(x.piezas).filter(y => y.archivo).map(y => ({im:P(y.archivo), t:esc(y.titulo)}))}));
   return {
     id: uniqueId(g.titulo), kind:'game', title: esc(g.titulo), year: esc(g.anio), genre: esc(g.genero),
     caseColor: /^#[0-9a-f]{6}$/i.test(g.colorCaja||'') ? g.colorCaja : '', dev: esc(g.desarrollador || g.estudio),
@@ -873,7 +889,7 @@ function fromGame(g){
     logoW: Number(c.tamanoLogo) || 80, shade: (Number(c.oscurecer) || 0) / 100, logoCss: LOGO_POS[c.posicionLogo] || '',
     video: vid ? {id: vid, label: esc(tr.titulo || 'Tráiler'), thumb: tr.miniatura ? P(tr.miniatura) : `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`} : null,
     blurb: esc(g.descripcion), role: esc(g.papel), did: strs(g.queHice), tools: strs(g.herramientas),
-    process: pr.length ? pr : null, research: iv,
+    process: pr.length ? pr : null, research: iv, sprites: sp.length ? sp : null,
     gallery: gal.length ? gal : null, awards: aw.length ? aw : null, scores: sc.length ? sc : null, links: ln
   };
 }
@@ -1361,7 +1377,7 @@ const linksHTML = (l,first=true) => !l || !l.length ? '' : `<div class="actions"
   const ic=BRAND_LOGO.includes(b)?`<img class="bl" src="img/brand/${b}.png" alt="" aria-hidden="true">`:'';
   return `<a class="btn${b?' store '+b:k===0&&first?' primary':''}" href="${u}" target="_blank" rel="noopener">${ic}${t} ↗</a>`; }).join('')}</div>`;
 const isVid = f => /\.mp4$/.test(f);
-const isPx = f => /(cf-[abc]|an-run|an-jump)\.gif$/.test(f);
+const isPx = f => /(cf-[abc]|an-run|an-jump)\.gif$|cf-s-/.test(f);
 const media = (im,t,cls='') => isVid(im) ? `<video src="${im}" muted loop autoplay playsinline preload="metadata"${cls?` class="${cls}"`:''}></video>` : `<img src="${im}" alt="${t.replace(/"/g,'')}" loading="lazy"${cls?` class="${cls}"`:''}>`;
 const gallery = g => `<div class="pieces">${g.map(([im,t,u,s])=>{
   const px=isPx(im)?'px':'';
@@ -1415,17 +1431,18 @@ function render(i){
         ${it.did?`<ul class="did">${it.did.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}
         ${it.tools?`<div class="sec"><span class="lbl">Herramientas</span>${chips(it.tools)}</div>`:''}
       </section>
-      ${it.process?`<section class="g-block">${H('El proceso')}<div class="g-proc">${it.process.map((x,k)=>`<div class="g-step">
+      ${(()=>{const Pr=()=>it.process?`<section class="g-block">${H('El proceso')}<div class="g-proc">${it.process.map((x,k)=>`<div class="g-step">
         ${x.im?`<button type="button" class="g-step-im" data-act="view" data-src="${x.im}" data-t="${(x.cap||x.t).replace(/"/g,'')}"><img src="${x.im}" alt="${x.cap||x.t}" loading="lazy" decoding="async"></button>`:''}
         <div class="g-step-tx"><span class="g-step-n">${n2(k+1)}</span><h5>${x.t}</h5><p>${x.txt}</p>${x.cap?`<small>${x.cap}</small>`:''}
-        ${x.url?`<a class="btn g-step-a" href="${x.url}" target="_blank" rel="noopener">${x.lbl} ↗</a>`:''}</div></div>`).join('')}</div></section>`:''}
-      ${it.research?`<section class="g-block">${H('Investigación')}<div class="g-tfg">
+        ${x.url?`<a class="btn g-step-a" href="${x.url}" target="_blank" rel="noopener">${x.lbl} ↗</a>`:''}</div></div>`).join('')}</div></section>`:'', R=()=>it.research?`<section class="g-block">${H('Investigación')}<div class="g-tfg">
         ${it.research.im?`<div class="g-tfg-im"><img src="${it.research.im}" alt="" loading="lazy" decoding="async"></div>`:''}
         <div class="g-tfg-tx"><span class="g-kick">PDF${it.research.pages?' · '+it.research.pages:''}</span><h5>${it.research.t}</h5>${it.research.sub?`<small>${it.research.sub}</small>`:''}
         ${it.research.txt?`<p>${it.research.txt}</p>`:''}
         ${it.research.pts.length?`<ul class="g-tfg-pts">${it.research.pts.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}
-        ${it.research.pdf?`<div class="actions"><a class="btn g-tfg-btn" href="${it.research.pdf}" target="_blank" rel="noopener">Leer el TFG (PDF) ↗</a></div>`:''}</div></div></section>`:''}
-      ${it.gallery?`<section class="g-block">${H('Arte del proyecto')}${gallery(it.gallery)}</section>`:''}
+        ${it.research.pdf?`<div class="actions"><a class="btn g-tfg-btn" href="${it.research.pdf}" target="_blank" rel="noopener">Leer el TFG (PDF) ↗</a></div>`:''}</div></div></section>`:'', G=()=>it.gallery?`<section class="g-block">${H('Arte del proyecto')}${gallery(it.gallery)}</section>`:'', S=()=>(it.sprites?`<section class="g-block">${H('Sprites y animaciones')}<div class="g-spr">${it.sprites.map(g=>`<div class="g-spr-grp">
+        <div class="g-spr-hd"><h5>${g.t}</h5>${g.txt?`<p>${g.txt}</p>`:''}</div>
+        <div class="g-spr-grid${g.wide?' wide':''}">${g.items.map(x=>`<button type="button" class="g-spr-it" data-act="view" data-src="${x.im}" data-t="${(g.t+' · '+x.t).replace(/"/g,'')}"><span class="g-spr-im"><img src="${x.im}" alt="${x.t}" loading="lazy" decoding="async"></span><small>${x.t}</small></button>`).join('')}</div></div>`).join('')}</div></section>`:'');
+        return it.sprites ? S()+G()+Pr()+R() : Pr()+R()+G(); })()}
       ${it.awards||it.scores?`<section class="g-block">${H('Premios y críticas')}${reception(it)}</section>`:''}
       ${rest.length?`<section class="g-block">${H('Enlaces')}${linksHTML(rest,false)}</section>`:''}
     </article>`;

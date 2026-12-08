@@ -174,7 +174,7 @@
     "anio": "2023",
     "genero": "Plataformas collectathon 3D",
     "motor": "Unity",
-    "estudio": "KoalaInABox y equipo",
+    "estudio": "Koala in a Box",
     "publisher": "",
     "plataformas": "",
     "colores": {
@@ -326,7 +326,7 @@
       },
       {
         "titulo": "Entornos modulares",
-        "texto": "Pasé del terreno de Unity a un sistema modular de piezas de 1, 2, 5 y 10 m con bordes biselados y redondeados, porque las aristas rectas chocaban con unos personajes tan redondos. Hice 6 pruebas de textura del terreno y repartí la isla en 5 zonas, cada una con su paleta y su decoración: árboles, fuente, casas…",
+        "texto": "Junto a los diseñadores de gameplay, pasamos del terreno de Unity a un sistema modular de piezas de 1, 2, 5 y 10 m con bordes biselados y redondeados, porque las aristas rectas chocaban con unos personajes tan redondos. Hice 6 pruebas de textura del terreno y repartimos la isla en 5 zonas, cada una con su paleta y su decoración: árboles, fuente, casas…",
         "imagen": "img/cat-p-zonas.jpg",
         "pie": "Mapa de zonas de la isla"
       }
@@ -351,7 +351,7 @@
     "anio": "2024",
     "genero": "Acción top-down en pixel art",
     "motor": "Unity",
-    "estudio": "Olympia Studios (4 estudiantes)",
+    "estudio": "Olympia Studio",
     "publisher": "",
     "plataformas": "",
     "colores": {
@@ -377,51 +377,66 @@
       "miniatura": "img/yt-g6t-Ix3g1V0.jpg"
     },
     "descripcion": "Chrono Fish es un juego de acción top-down en pixel art. En esta demo llevarás a cabo tu primera misión viajando al pasado, a un templo azteca lleno de trampas y enemigos peligrosos. Tu objetivo principal es derrotar al jefe final del templo: «Kukulkán, la serpiente emplumada».",
-    "papel": "Pixel artist y artista general del juego",
+    "papel": "Artista generalista: Pixel artist, Concept art",
     "queHice": [
-      "Pixel art de personajes, enemigos y escenarios",
-      "Animación de sprites",
-      "Arte general del juego"
+      "Arte general del juego",
+      "Pixel art de personajes, enemigos y escenario",
+      "Animación de sprites"
     ],
     "galeria": [
       {
-        "archivo": "img/cf-a.gif",
-        "titulo": "Protagonista",
-        "enlace": "https://franky-style.itch.io/chrono-fish"
-      },
-      {
-        "archivo": "img/cf-b.gif",
-        "titulo": "Enemigo tótem",
-        "enlace": "https://franky-style.itch.io/chrono-fish"
-      },
-      {
-        "archivo": "img/cf-c.gif",
-        "titulo": "Enemigo",
-        "enlace": "https://franky-style.itch.io/chrono-fish"
-      },
-      {
-        "archivo": "img/cf-4.png",
-        "titulo": "Jefe: Kukulkán",
-        "enlace": "https://franky-style.itch.io/chrono-fish"
-      },
-      {
-        "archivo": "img/cf-2.png",
-        "titulo": "Sala del templo",
-        "enlace": "https://franky-style.itch.io/chrono-fish"
-      },
-      {
-        "archivo": "img/cf-1.png",
+        "archivo": "img/cf-g-menu.jpg",
         "titulo": "Menú principal",
-        "enlace": "https://franky-style.itch.io/chrono-fish"
-      },
-      {
-        "archivo": "img/cf-flyer.jpg",
-        "titulo": "Flyer (frontal)",
         "enlace": ""
       },
       {
-        "archivo": "img/cf-flyer2.jpg",
-        "titulo": "Flyer (trasero)",
+        "archivo": "img/cf-g-sala.jpg",
+        "titulo": "Gameplay · sala de enemigos",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/cf-g-checkpoint.jpg",
+        "titulo": "Gameplay · checkpoint",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/cf-g-jefe.jpg",
+        "titulo": "Gameplay · Kukulkán",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/cf-g-keyart.jpg",
+        "titulo": "Key art de itch.io",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/cf-g-kuku.jpg",
+        "titulo": "Ilustración de Kukulkán",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/cf-g-flyer-frontal.jpg",
+        "titulo": "Flyer · cara frontal",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/cf-g-flyer-trasero.jpg",
+        "titulo": "Flyer · cara trasera",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/cf-g-trailer1.jpg",
+        "titulo": "Cinemática del tráiler · plano 1",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/cf-g-trailer2.jpg",
+        "titulo": "Cinemática del tráiler · plano 2",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/cf-g-trailer3.jpg",
+        "titulo": "Cinemática del tráiler · plano 3",
         "enlace": ""
       }
     ],
@@ -436,12 +451,225 @@
       }
     ],
     "herramientas": [
-      "Aseprite"
+      "Unity",
+      "Aseprite",
+      "Photoshop"
     ],
     "enlaces": [
       {
         "texto": "Jugar en itch.io",
         "url": "https://franky-style.itch.io/chrono-fish"
+      }
+    ],
+    "sprites": [
+      {
+        "grupo": "Chrono Fish, el protagonista",
+        "texto": "Un pez viajero en el tiempo. Sprites de 36×36 px con animaciones de reposo, carrera, dash y parry para devolver las balas.",
+        "piezas": [
+          {
+            "archivo": "img/cf-s-fish-idle.gif",
+            "titulo": "Reposo"
+          },
+          {
+            "archivo": "img/cf-s-fish-talk.gif",
+            "titulo": "Hablando"
+          },
+          {
+            "archivo": "img/cf-s-fish-run.gif",
+            "titulo": "Correr"
+          },
+          {
+            "archivo": "img/cf-s-fish-dash.gif",
+            "titulo": "Dash"
+          },
+          {
+            "archivo": "img/cf-s-fish-parry.gif",
+            "titulo": "Parry"
+          },
+          {
+            "archivo": "img/cf-s-fish-parryrun.gif",
+            "titulo": "Parry corriendo"
+          },
+          {
+            "archivo": "img/cf-s-fish-hurt.gif",
+            "titulo": "Daño"
+          },
+          {
+            "archivo": "img/cf-s-fish-death.gif",
+            "titulo": "Efecto de muerte"
+          }
+        ]
+      },
+      {
+        "grupo": "Enemigos del templo",
+        "texto": "Máscaras y tótems inspirados en el arte azteca, cada uno con su propio patrón de ataque.",
+        "piezas": [
+          {
+            "archivo": "img/cf-s-e1-idle.gif",
+            "titulo": "Guerrero tiki · reposo"
+          },
+          {
+            "archivo": "img/cf-s-e1-run.gif",
+            "titulo": "Guerrero tiki · correr"
+          },
+          {
+            "archivo": "img/cf-s-e1-attack.gif",
+            "titulo": "Guerrero tiki · ataque"
+          },
+          {
+            "archivo": "img/cf-s-fire-run.gif",
+            "titulo": "Tiki de fuego · correr"
+          },
+          {
+            "archivo": "img/cf-s-fire-attack.gif",
+            "titulo": "Tiki de fuego · ataque"
+          },
+          {
+            "archivo": "img/cf-s-e2-idle.gif",
+            "titulo": "Máscara tótem · reposo"
+          },
+          {
+            "archivo": "img/cf-s-e2-attack.gif",
+            "titulo": "Máscara tótem · ataque"
+          },
+          {
+            "archivo": "img/cf-s-spider-idle.gif",
+            "titulo": "Araña · reposo"
+          },
+          {
+            "archivo": "img/cf-s-spider-walk.gif",
+            "titulo": "Araña · andar"
+          },
+          {
+            "archivo": "img/cf-s-spider-attack.gif",
+            "titulo": "Araña · ataque"
+          },
+          {
+            "archivo": "img/cf-s-trap-idle.gif",
+            "titulo": "Trampero · reposo"
+          },
+          {
+            "archivo": "img/cf-s-trap-attack.gif",
+            "titulo": "Trampero · ataque"
+          },
+          {
+            "archivo": "img/cf-s-triple-walk.gif",
+            "titulo": "Tótem andante"
+          },
+          {
+            "archivo": "img/cf-s-turret.gif",
+            "titulo": "Torreta de piedra"
+          },
+          {
+            "archivo": "img/cf-s-zz-walk.gif",
+            "titulo": "Serpiente · andar"
+          },
+          {
+            "archivo": "img/cf-s-zz-shoot.gif",
+            "titulo": "Serpiente · disparo"
+          }
+        ]
+      },
+      {
+        "grupo": "Kukulkán, el jefe final",
+        "texto": "La serpiente emplumada: sprites de 144×168 px para la cabeza, con fases de disparo, embestida, aturdimiento y derrota.",
+        "ancho": true,
+        "piezas": [
+          {
+            "archivo": "img/cf-s-boss-idle.gif",
+            "titulo": "Reposo"
+          },
+          {
+            "archivo": "img/cf-s-boss-shoot.gif",
+            "titulo": "Disparo"
+          },
+          {
+            "archivo": "img/cf-s-boss-tackle.gif",
+            "titulo": "Embestida"
+          },
+          {
+            "archivo": "img/cf-s-boss-weaken.gif",
+            "titulo": "Aturdido"
+          },
+          {
+            "archivo": "img/cf-s-boss-death.gif",
+            "titulo": "Derrota"
+          }
+        ]
+      },
+      {
+        "grupo": "Escenario y objetos",
+        "texto": "Tileset del templo y objetos interactivos: puertas, barriles explosivos, rocas, antorchas y checkpoints.",
+        "piezas": [
+          {
+            "archivo": "img/cf-s-tileset.png",
+            "titulo": "Tileset del templo"
+          },
+          {
+            "archivo": "img/cf-s-door.gif",
+            "titulo": "Puerta"
+          },
+          {
+            "archivo": "img/cf-s-door-side.gif",
+            "titulo": "Puerta lateral"
+          },
+          {
+            "archivo": "img/cf-s-barrel-idle.gif",
+            "titulo": "Barril TNT"
+          },
+          {
+            "archivo": "img/cf-s-barrel-roll.gif",
+            "titulo": "Barril rodando"
+          },
+          {
+            "archivo": "img/cf-s-barrel-boom.gif",
+            "titulo": "Explosión"
+          },
+          {
+            "archivo": "img/cf-s-rock.gif",
+            "titulo": "Roca rompible"
+          },
+          {
+            "archivo": "img/cf-s-fire.gif",
+            "titulo": "Fuego"
+          },
+          {
+            "archivo": "img/cf-s-checkpoint.gif",
+            "titulo": "Checkpoint"
+          }
+        ]
+      }
+    ],
+    "proceso": [
+      {
+        "titulo": "Del boceto a la ilustración",
+        "texto": "Antes de pasar al pixel art, bocetaba a los personajes a línea para fijar formas y proporciones. El boceto de Kukulkán acabó convertido en la ilustración del flyer.",
+        "imagen": "img/cf-p-boceto.jpg",
+        "pie": "Boceto e ilustración final de Kukulkán"
+      },
+      {
+        "titulo": "De spritesheet a animación",
+        "texto": "Cada animación la dibujaba frame a frame en Aseprite sobre una rejilla de 36×36 px y la exportaba como spritesheet horizontal para cortarla en Unity. Así el protagonista tiene 12 frames solo para respirar en reposo.",
+        "imagen": "img/cf-p-sheet.jpg",
+        "pie": "Spritesheet de reposo del protagonista"
+      },
+      {
+        "titulo": "Tileset y salas",
+        "texto": "El templo se construye con un único tileset de suelos, muros y bordes. Con él montamos las salas en Unity, con el contraste justo para que los enemigos y las balas se lean bien.",
+        "imagen": "img/cf-p-tileset.jpg",
+        "pie": "Tileset y sala final"
+      },
+      {
+        "titulo": "Flyer promocional",
+        "texto": "Diseñé el flyer a doble cara con la estética de las carátulas de cartucho de los 90: ilustración grande en la portada, y capturas y textos en la trasera.",
+        "imagen": "img/cf-p-flyer.jpg",
+        "pie": "Flyer frontal y trasero"
+      },
+      {
+        "titulo": "Cinemática del tráiler",
+        "texto": "Para la intro del tráiler ilustré los planos separados por capas (fondo, rocas, arena, personaje y burbujas) para poder animarlas con parallax y darle profundidad a la escena.",
+        "imagen": "img/cf-p-capas.jpg",
+        "pie": "Capas del primer plano de la cinemática"
       }
     ]
   },
