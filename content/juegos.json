@@ -1052,42 +1052,22 @@
     "galeria": [
       {
         "archivo": "img/pl-g-1.jpg",
-        "titulo": "Gameplay",
+        "titulo": "Modo cubo · Plataforma rosa",
         "enlace": ""
       },
       {
         "archivo": "img/pl-g-2.jpg",
-        "titulo": "Gameplay",
+        "titulo": "Modo extensión · Plataforma amarilla",
         "enlace": ""
       },
       {
         "archivo": "img/pl-g-3.jpg",
-        "titulo": "Gameplay",
+        "titulo": "Modo elevación · Plataforma cian",
         "enlace": ""
       },
       {
         "archivo": "img/pl-g-4.jpg",
-        "titulo": "Gameplay",
-        "enlace": ""
-      },
-      {
-        "archivo": "img/pl-g-5.jpg",
-        "titulo": "Gameplay",
-        "enlace": ""
-      },
-      {
-        "archivo": "img/pl-g-6.jpg",
-        "titulo": "Gameplay",
-        "enlace": ""
-      },
-      {
-        "archivo": "img/pl-g-7.jpg",
-        "titulo": "Gameplay",
-        "enlace": ""
-      },
-      {
-        "archivo": "img/pl-g-8.jpg",
-        "titulo": "Gameplay",
+        "titulo": "Sala del portal",
         "enlace": ""
       }
     ],
