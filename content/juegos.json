@@ -318,6 +318,18 @@
       },
       {
         "resultado": "Nominado",
+        "evento": "ENTI-UB Demoday '23",
+        "categoria": "Mejor juego de TFG",
+        "icono": "img/aw-enti.png"
+      },
+      {
+        "resultado": "Nominado",
+        "evento": "ENTI-UB Demoday '23",
+        "categoria": "GOTY",
+        "icono": "img/aw-enti.png"
+      },
+      {
+        "resultado": "Nominado",
         "evento": "Titanium Awards 2023 · Bilbao",
         "categoria": "Best Student Game",
         "icono": "img/aw-big.png"
