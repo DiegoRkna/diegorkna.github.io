@@ -112,7 +112,26 @@ a.ico{text-decoration:none;color:inherit}
 @keyframes vt-roll{0%,18%{transform:translateX(0)}82%,100%{transform:translateX(var(--vt-d))}}
 @media (prefers-reduced-motion:reduce){.vt.scroll .vt-in{animation:none}.tile.vhs-tile .caption .vt,.now h2.vt{text-overflow:ellipsis}}
 
-/* ---------- proyectos: cuadros como los de los juegos, pero más pequeños y solo con la imagen ---------- */
+/* ---------- proyectos: cartuchos de DS ---------- */
+.tile.proj-tile .frame{aspect-ratio:auto;padding:0;background:none;box-shadow:none;border-radius:7px 7px 3px 3px;filter:drop-shadow(0 7px 8px rgba(0,0,0,.3))}
+.tile.proj-tile .frame::after{border-radius:12px 12px 8px 8px}
+.tile.proj-tile .caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.dsc{display:block;position:relative;width:100%;aspect-ratio:1/1.04;container-type:inline-size;
+  background:linear-gradient(180deg,#8d9095,#74777c 55%,#66696e);
+  box-shadow:inset 0 .8cqw 0 rgba(255,255,255,.22),inset 0 -.8cqw 0 rgba(0,0,0,.25),inset .6cqw 0 0 rgba(255,255,255,.08),inset -.6cqw 0 0 rgba(0,0,0,.15);
+  /* escalón en la esquina de abajo a la izquierda y chaflán en la de la derecha, como el cartucho real */
+  clip-path:polygon(0 0,100% 0,100% 93%,95% 100%,9% 100%,9% 96.5%,0 96.5%)}
+.dsc{border-radius:7cqw 7cqw 2.5cqw 2.5cqw}
+/* ranura de agarre arriba */
+.dsc::before{content:"";position:absolute;left:6%;right:6%;top:3.2%;height:1.1cqw;border-radius:1cqw;background:rgba(0,0,0,.22);box-shadow:0 .5cqw 0 rgba(255,255,255,.12)}
+.ds-label{position:absolute;left:7.5%;right:7.5%;top:9%;bottom:12%;display:flex;flex-direction:column;border-radius:2.4cqw;overflow:hidden;background:#fbfbf9;
+  box-shadow:0 0 0 .5cqw rgba(0,0,0,.18)}
+.ds-top{flex:none;display:flex;align-items:baseline;justify-content:center;gap:1.4cqw;padding:2.6cqw 0 2.2cqw;color:#1d1e22;
+  font:700 6.4cqw/1 var(--f-tech,var(--f-display));letter-spacing:.14em;text-transform:uppercase}
+.ds-top b{font:900 9cqw/1 var(--f-title);font-stretch:125%;font-style:italic;letter-spacing:-.02em}
+.ds-art{flex:1;min-height:0;margin:0 2.4cqw 2.4cqw;border-radius:1.4cqw;background:#e8e8e4 center/cover no-repeat}
+/* flecha de inserción abajo */
+.ds-arrow{position:absolute;left:50%;bottom:4%;width:7cqw;height:4cqw;margin-left:-3.5cqw;background:rgba(0,0,0,.35);clip-path:polygon(0 0,100% 0,50% 100%)}
 .grid.proj-grid{grid-template-columns:repeat(auto-fill,minmax(112px,136px));justify-content:start}
 
 /* reproductor tipo televisor */
@@ -1024,9 +1043,9 @@ ITEMS.forEach((it,i)=>{
   const cc=it.caseColor||it.b, rgb=cc.match(/\w\w/g).map(h=>parseInt(h,16)), light=(.299*rgb[0]+.587*rgb[1]+.114*rgb[2])>170;
   it.cc=cc; it.ccLight=light;
   if(it.kind==='project'){
-    // mismo cuadro que los juegos, sin la franja del título ni el pie: solo la imagen
+    // cartucho de DS: plástico gris, pegatina blanca con la franja «Project RK» y la imagen del proyecto
     b.className='tile proj-tile';
-    b.innerHTML=`<span class="frame case${light?' cs-light':''}" style="${vars(it)};--cc:${cc}"><span class="cs-art">${artHTML(it)}</span></span><span class="caption">${it.title}</span>`;
+    b.innerHTML=`<span class="frame"><span class="dsc"><span class="ds-label"><span class="ds-top">Project<b>RK</b></span><span class="ds-art" style="background-image:url(${it.img})"></span></span><span class="ds-arrow"></span></span></span><span class="caption">${it.title}</span>`;
     document.getElementById('grid-project').appendChild(b); tiles[i]=b; return;
   }
   it.caseInner=`<span class="cs-top"><span class="cs-t">${it.title}</span><i></i></span>`
