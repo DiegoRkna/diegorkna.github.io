@@ -119,7 +119,7 @@ a.ico{text-decoration:none;color:inherit}
 .dsc{display:block;width:100%;height:auto}
 .dsc .ds-t{font:700 30px var(--f-tech,var(--f-display));letter-spacing:.08em}
 .dsc .ds-t tspan{font:900 italic 40px var(--f-title);font-stretch:125%;letter-spacing:-.02em}
-.grid.proj-grid{grid-template-columns:repeat(auto-fill,minmax(80px,96px));justify-content:start}
+.grid.proj-grid{grid-template-columns:repeat(auto-fill,minmax(104px,128px));justify-content:start}
 
 /* reproductor tipo televisor */
 .tv{position:fixed;inset:0;z-index:70;background:rgba(18,19,22,.9);display:flex;align-items:center;justify-content:center;
@@ -435,7 +435,7 @@ button,a{-webkit-tap-highlight-color:transparent}
   .scr-grid{grid-template-columns:minmax(0,1fr)}
   .media{max-width:280px;width:100%;margin:0 auto}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .grid.proj-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .grid.proj-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .clock{display:none}
   .mode-wrap{margin-left:auto}
 }
@@ -1034,14 +1034,14 @@ ITEMS.forEach((it,i)=>{
     b.className='tile proj-tile';
     const cid='dsclip'+i;
     b.innerHTML=`<span class="frame"><svg class="dsc" viewBox="0 0 381 420" aria-hidden="true">
-      <path d="M30 4H351Q377 4 377 30V390Q377 416 351 416H84Q4 416 4 336V30Q4 4 30 4Z" fill="#6d6e71" stroke="#4b4c4e" stroke-width="8"/>
-      <rect x="40" y="28" width="296" height="318" rx="12" fill="#fff" stroke="#4b4c4e" stroke-width="4"/>
-      <clipPath id="${cid}"><path d="M42 90H140L150 81H228L238 90H334V300H42Z"/></clipPath>
-      <path d="M42 90H140L150 81H228L238 90H334V300H42Z" fill="#bcbdc0"/>
-      <image href="${it.img}" x="42" y="81" width="292" height="219" preserveAspectRatio="xMidYMid slice" clip-path="url(#${cid})"/>
-      <path d="M42 90H140L150 81H228L238 90H334V300H42Z" fill="none" stroke="#4b4c4e" stroke-width="3"/>
+      <path d="M30 4H351Q377 4 377 30V390Q377 416 351 416H74Q64 416 57 409L11 363Q4 356 4 346V30Q4 4 30 4Z" fill="#6d6e71" stroke="#4b4c4e" stroke-width="8"/>
+      <rect x="40" y="28" width="296" height="292" rx="12" fill="#fff" stroke="#4b4c4e" stroke-width="4"/>
+      <clipPath id="${cid}"><path d="M42 90H140L150 81H228L238 90H334V284H42Z"/></clipPath>
+      <path d="M42 90H140L150 81H228L238 90H334V284H42Z" fill="#bcbdc0"/>
+      <image href="${it.img}" x="46" y="86" width="284" height="194" preserveAspectRatio="xMidYMid meet" clip-path="url(#${cid})"/>
+      <path d="M42 90H140L150 81H228L238 90H334V284H42Z" fill="none" stroke="#4b4c4e" stroke-width="3"/>
       <text class="ds-t" x="188" y="66" text-anchor="middle" fill="#1d1e22">PROJECT <tspan>RK</tspan></text>
-      <path d="M155 357H222L188.5 380Z" fill="#3d3e40"/></svg></span><span class="caption">${it.title}</span>`;
+      <path d="M158 345H219L188.5 366Z" fill="#3d3e40"/></svg></span><span class="caption">${it.title}</span>`;
     document.getElementById('grid-project').appendChild(b); tiles[i]=b; return;
   }
   it.caseInner=`<span class="cs-top"><span class="cs-t">${it.title}</span><i></i></span>`
