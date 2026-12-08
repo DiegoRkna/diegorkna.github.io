@@ -1625,6 +1625,9 @@ async function insertTape(tile, sel = '.vhs'){
   const layer = document.createElement('div'); layer.className = 'insert-layer';
   const d = document.createElement('div'); d.className = 'insert-disc'; d.style.cssText = `width:${r.width}px;height:${r.height}px`;
   const c = src.cloneNode(true); c.classList.add('playing'); d.appendChild(c);
+  // el original se oculta: los clipPath del clon necesitan ids propios o la imagen se recorta entera
+  c.querySelectorAll('clipPath[id]').forEach(cp => { const o = cp.id, n = o + '-ins';
+    cp.id = n; c.querySelectorAll(`[clip-path="url(#${o})"]`).forEach(el => el.setAttribute('clip-path', `url(#${n})`)); });
   const slotY = vh / 2 + Hs * .62, slot = document.createElement('div'); slot.className = 'slot-line';
   slot.style.cssText = `left:${vw/2 - W*.58}px;width:${W*1.16}px;top:${slotY - 5}px`;
   layer.append(d, slot); document.body.appendChild(layer); src.style.visibility = 'hidden';
