@@ -330,6 +330,12 @@
       },
       {
         "resultado": "Nominado",
+        "evento": "Indie Dev Day Awards 2023",
+        "categoria": "Juego más cozy",
+        "icono": "img/aw-idd.png"
+      },
+      {
+        "resultado": "Nominado",
         "evento": "Titanium Awards 2023 · Bilbao",
         "categoria": "Best Student Game",
         "icono": "img/aw-big.png"
