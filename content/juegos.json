@@ -261,6 +261,46 @@
         "archivo": "img/cat-g-zona5.jpg",
         "titulo": "Zona 5",
         "enlace": ""
+      },
+      {
+        "archivo": "img/cat-g-cover.jpg",
+        "titulo": "Portada (mockup)",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/cat-g-poster.jpg",
+        "titulo": "Póster",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/cat-g-stand.jpg",
+        "titulo": "Stand para eventos",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/cat-g-stickers.jpg",
+        "titulo": "Pegatinas",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/cat-g-recortable.jpg",
+        "titulo": "Recortable de Tofu",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/cat-g-thanks.jpg",
+        "titulo": "Ilustración para redes",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/cat-g-navidad.jpg",
+        "titulo": "Felicitación de Navidad",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/cat-g-itch.jpg",
+        "titulo": "En Fresh Games de itch.io",
+        "enlace": ""
       }
     ],
     "premios": [
@@ -325,10 +365,34 @@
         "textoEnlace": "NPCs en ArtStation"
       },
       {
+        "titulo": "Un ambiente por zona",
+        "texto": "Antes de construir la isla bocetamos cada zona con su ambiente y su paleta: Waffle Beach (colorida, arena y colores plásticos), Tamale Mountains (imponente, verde oscuro), Nugget Dreamland (tranquila, rosa y gris claro), Cheddar Pawtuary (mística y otoñal, naranja), Panini Gardens (elegante, flores y verde claro) y el Yarn Lobby, lleno de colores.",
+        "imagen": "img/cat-p-ambientes.jpg",
+        "pie": "Thumbnails de ambiente y paleta de cada zona"
+      },
+      {
         "titulo": "Entornos modulares",
         "texto": "Junto a los diseñadores de gameplay, pasamos del terreno de Unity a un sistema modular de piezas de 1, 2, 5 y 10 m con bordes biselados y redondeados, porque las aristas rectas chocaban con unos personajes tan redondos. Probamos 6 texturas de terreno y repartimos la isla en 5 zonas, cada una con su paleta y su decoración: árboles, fuente, casas…",
         "imagen": "img/cat-p-zonas.jpg",
         "pie": "Mapa de zonas de la isla"
+      },
+      {
+        "titulo": "Props descartados",
+        "texto": "No todo llegó a la versión final. Para vestir la isla modelamos un set de props (arcos, verjas, pedestales, un banco de trabajo, un letrero, losas y una fuente con cabeza de gato) y parte de él se quedó por el camino al ajustar el alcance del vertical slice.",
+        "imagen": "img/cat-p-props.jpg",
+        "pie": "Set de props de dressing en Blender"
+      },
+      {
+        "titulo": "Promoción en eventos",
+        "texto": "Para llevar Catography a eventos como el Indie Dev Day preparamos póster, stand, pegatinas y un recortable de Tofu, además de ilustraciones para redes. El juego llegó a aparecer en la sección Fresh Games de la portada de itch.io.",
+        "imagen": "img/cat-p-merch.jpg",
+        "pie": "Material promocional"
+      },
+      {
+        "titulo": "Después de ENTI",
+        "texto": "Tras el grado seguimos trabajando en el proyecto: rehicimos el blockout de los niveles con nuevas estructuras y casas con forma de gato, y preparamos una portada nueva para el juego.",
+        "imagen": "img/cat-p-postenti.jpg",
+        "pie": "Blockout de los nuevos niveles"
       }
     ],
     "investigacion": {
