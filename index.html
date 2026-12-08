@@ -675,6 +675,7 @@ html.poster .lid-front.case.cs-light .cs-top{color:#1d1e22}
 @media (max-width:560px){.ab-top{flex-direction:column;align-items:flex-start;gap:14px}.ab-ban #scr-title{font-size:clamp(22px,7.6vw,40px)}}
 .ab-sheet .chip{display:inline-flex;align-items:center;gap:8px}
 .ab-sheet .chip::before{content:"";width:8px;height:8px;background:var(--cc);flex:none}
+.xp{display:inline-block;padding:0 7px;border-radius:6px;background:var(--xp);color:#16171b;font:700 .92em/1.5 var(--f-mono);letter-spacing:.02em}
 .g-spr{display:flex;flex-direction:column;gap:22px}
 .g-spr-grp{display:flex;flex-direction:column;gap:10px}
 .g-spr-hd{display:flex;flex-direction:column;gap:4px;padding-left:12px;border-left:4px solid var(--cc)}
@@ -1377,6 +1378,8 @@ const linksHTML = (l,first=true) => !l || !l.length ? '' : `<div class="actions"
   const ic=BRAND_LOGO.includes(b)?`<img class="bl" src="img/brand/${b}.png" alt="" aria-hidden="true">`:'';
   return `<a class="btn${b?' store '+b:k===0&&first?' primary':''}" href="${u}" target="_blank" rel="noopener">${ic}${t} ↗</a>`; }).join('')}</div>`;
 const isVid = f => /\.mp4$/.test(f);
+const XP = {physics:'#7cd4ff', collisions:'#ff9a3c', visibility:'#5fdc84', animation:'#b98cff'};
+const xpHL = t => t.replace(/\/(Physics|Collisions|Visibility|Animation)\//g, (m,w) => `<span class="xp" style="--xp:${XP[w.toLowerCase()]}">${m}</span>`);
 const isPx = f => /(cf-[abc]|an-run|an-jump)\.gif$|cf-s-/.test(f);
 const media = (im,t,cls='') => isVid(im) ? `<video src="${im}" muted loop autoplay playsinline preload="metadata"${cls?` class="${cls}"`:''}></video>` : `<img src="${im}" alt="${t.replace(/"/g,'')}" loading="lazy"${cls?` class="${cls}"`:''}>`;
 const gallery = g => `<div class="pieces">${g.map(([im,t,u,s])=>{
@@ -1424,7 +1427,7 @@ function render(i){
         ${meta.length?`<dl class="g-meta">${meta.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`:''}
       </header>
       ${it.video?`<div class="g-block">${trailer(it)}</div>`:''}
-      ${it.blurb?`<p class="g-lead">${it.blurb}</p>`:''}
+      ${it.blurb?`<p class="g-lead">${xpHL(it.blurb)}</p>`:''}
       ${buy.length?`<div class="g-block g-buy">${linksHTML(buy)}</div>`:''}
       <section class="g-block">${H('Mi rol en el proyecto')}
         ${it.role?`<strong class="g-role${it.ccLight?' light':''}">${it.role}</strong>`:`<span class="tag todo">Por completar</span>`}
