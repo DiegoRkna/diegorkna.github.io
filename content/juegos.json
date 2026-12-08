@@ -1040,9 +1040,9 @@
     "disco": "img/disco-platform.webp",
     "manual": "img/manual-platform.webp",
     "trailer": {
-      "url": "",
-      "titulo": "",
-      "miniatura": ""
+      "url": "https://www.youtube.com/watch?v=9TattgFDxZM",
+      "titulo": "Gameplay",
+      "miniatura": "img/pl-thumb.jpg"
     },
     "descripcion": "Platform es un juego de puzles corto hecho en una semana para un proyecto de la universidad. El jugador tiene un mando que cambia las propiedades de las plataformas, inspiradas en la saga «Q.U.B.E» de Toxic Games Studios.",
     "papel": "Proyecto individual",
