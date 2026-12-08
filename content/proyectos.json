@@ -1,0 +1,133 @@
+[
+  {
+    "titulo": "Stanley Parable meets Portal",
+    "anio": "2023",
+    "motor": "Portal 2 · BEEMod",
+    "genero": "Level design · Puzles",
+    "estudio": "Proyecto de universidad",
+    "colorCaja": "#3f86ad",
+    "colores": {
+      "principal": "#f2c230",
+      "secundario": "#3f86ad"
+    },
+    "imagenDisco": "img/ld-cover.jpg",
+    "descripcion": "Un nivel para el editor de Portal 2 que lleva la filosofía de The Stanley Parable a los puzles de portales: salas que parecen la misma, una línea de luces que guía al jugador (o no) y un camino trampa que lo devuelve al principio. El objetivo era seguir un pipeline de level design como el de la industria: investigación, sketch, construcción en el editor, testeo con jugadores e iteración.",
+    "papel": "Level designer",
+    "queHice": [
+      "Análisis de The Stanley Parable y de las herramientas del editor de Portal 2",
+      "Bubble diagram y level sketch top-down dividido por alturas",
+      "Construcción del nivel con BEEMod: estilo Aperture 1970, voz de Wheatley y música",
+      "Métricas del nivel: tamaño de cada sala, saltos y campo de visión",
+      "Testeo con jugadores e iteraciones para cerrar caminos no previstos",
+      "Documentación de todo el proceso"
+    ],
+    "herramientas": [
+      "Portal 2",
+      "BEEMod"
+    ],
+    "proceso": [
+      {
+        "titulo": "Qué se puede llevar de Stanley Parable",
+        "texto": "En Portal 2 no hay narrador, así que había que traducir el juego a lo que permite el editor. Se eligieron tres ideas: salas idénticas que dan la sensación de estar en un bucle, la «Adventure Line» amarilla convertida en una línea de luces que marca el camino, y el factor sorpresa con trampillas y caídas que llevan al jugador a donde no esperaba.",
+        "imagen": "img/ld-cover.jpg",
+        "pie": "Portada del documento del proyecto"
+      },
+      {
+        "titulo": "Un nivel de portales, no solo de puzles",
+        "texto": "Stanley Parable es un walking simulator y Portal 2 un juego de puzles, pero los dos van de escapar de un sitio en el que alguien quiere retenerte. En vez de montar el reto con los Major Elements (láseres, geles, puentes de luz), el nivel se apoya casi solo en Minor Elements: interruptores, puertas, cubos y paredes plegables. El reto principal es encontrar el camino correcto.",
+        "imagen": "img/ld-ingame.jpg",
+        "pie": "La primera sala del nivel: botón, cubo y puerta"
+      },
+      {
+        "titulo": "Bubble diagram y level sketch",
+        "texto": "El bubble diagram marca dos caminos desde la primera sala: uno lleva directo a la salida cerrada y el otro pasa por varias salas con micro puzles. Las salas iguales se intercalan con zonas distintas para que la repetición no aburra, y la última esconde un «troll path» que devuelve al inicio. Después se dibujó el nivel en planta, por alturas, con leyenda y cortes laterales donde hay verticalidad.",
+        "imagen": "img/ld-sketch.jpg",
+        "pie": "Sketch del nivel con la leyenda y el bubble diagram"
+      },
+      {
+        "titulo": "Del papel al editor",
+        "texto": "El nivel se construyó con el editor de Portal 2 y BEEMod, un mod de la comunidad que añade triggers invisibles para abrir trampillas y otros elementos. BEEMod también permitió cambiar el estilo visual a «Aperture 1970», más cercano a Stanley Parable, poner la voz de Wheatley al principio y al final, y elegir una música de fondo que acompaña sin distraer.",
+        "imagen": "img/ld-layout.jpg",
+        "pie": "Vistas superior, frontal y laterales del nivel"
+      },
+      {
+        "titulo": "Un macro challenge y tres micro challenges",
+        "texto": "En la primera sala el jugador ve la salida cerrada con un receptor láser al lado: ese es el objetivo. Para conseguir el láser hay que superar tres micro challenges: una sala idéntica a la del inicio donde la puerta no se abre, una sala alta con un cubo detrás de una rejilla que obliga a usar portales en el techo, y la sala del láser con el cubo reflector. Si el jugador toma la trampilla equivocada, el troll path lo devuelve al inicio, como cuando el narrador te manda de vuelta.",
+        "imagen": "img/ld-map.jpg",
+        "pie": "Mapa del nivel con cada challenge marcado"
+      },
+      {
+        "titulo": "Métricas",
+        "texto": "Tomando un cubo del editor como unidad (1u): el salto vertical es de 0,5u y el horizontal de 1u. Las salas que se repiten miden todas 3u × 5u × 4u para que parezcan la misma. La sala de la salida es pequeña para que la atención vaya a la puerta y al receptor, y la del micro challenge 2 es más alta para que mirar al techo cueste menos movimiento de ratón."
+      },
+      {
+        "titulo": "Testeo e iteración",
+        "texto": "El primer tester resolvió casi todo de formas que no estaban previstas: fue directo al camino alternativo y usó portales en las paredes del hueco del primer micro challenge. A partir de ahí esas paredes dejaron de ser portalizables, se añadió un botón con dispensador de cubos en el micro challenge 2 para no quedarse atrapado, y el último interruptor se cambió por un trigger para evitar otro bloqueo."
+      }
+    ],
+    "galeria": [],
+    "enlaces": [
+      {
+        "texto": "Jugar en Steam Workshop",
+        "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2951464118"
+      }
+    ]
+  },
+  {
+    "titulo": "Game Boy",
+    "anio": "2023",
+    "motor": "Blender",
+    "genero": "Prueba de estilo 3D",
+    "estudio": "Proyecto personal",
+    "colorCaja": "#8a9440",
+    "colores": {
+      "principal": "#c9cf8f",
+      "secundario": "#8a9440"
+    },
+    "imagenDisco": "img/gb-1.jpg",
+    "descripcion": "Una Game Boy clásica modelada en Blender para probar el estilo de Teenage Mutant Ninja Turtles: Mutant Mayhem: texturas pintadas a mano con las pinceladas a la vista, contornos de tinta y sombras con rayado, para que el modelo 3D parezca un dibujo que se mueve.",
+    "papel": "Modelado 3D, texturizado y render",
+    "queHice": [
+      "Modelado de la consola en Blender",
+      "Texturas pintadas a mano con trazo visible",
+      "Contornos y rayado en las sombras para imitar una ilustración",
+      "Render en turntable"
+    ],
+    "herramientas": [
+      "Blender"
+    ],
+    "galeria": [
+      {
+        "archivo": "img/gb-turntable.mp4",
+        "titulo": "Turntable",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/gb-1.jpg",
+        "titulo": "Vista frontal",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/gb-2.jpg",
+        "titulo": "Con la luz de lado",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/gb-3.jpg",
+        "titulo": "Parte trasera",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/gb-4.jpg",
+        "titulo": "Tres cuartos",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/as-gameboy.jpg",
+        "titulo": "Render final",
+        "enlace": "https://www.artstation.com/artwork/rJ5Xkm"
+      }
+    ],
+    "enlaces": []
+  }
+]

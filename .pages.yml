@@ -336,6 +336,307 @@ content:
             type: string
 
   # ---------------------------------------------------------------- ARTE
+  - name: proyectos
+    label: Proyectos (disquetes)
+    type: file
+    path: content/proyectos.json
+    format: json
+    list: true
+    fields:
+      - name: titulo
+        label: Título
+        type: string
+        required: true
+        description: El orden de la lista es el orden en que salen los juegos en la web.
+      - name: anio
+        label: Año
+        type: string
+      - name: genero
+        label: Género
+        type: string
+      - name: motor
+        label: Motor
+        type: string
+        description: Unity, Unreal Engine… (opcional)
+      - name: estudio
+        label: Estudio o equipo
+        type: string
+      - name: desarrollador
+        label: Desarrollador (pie de la caja)
+        type: string
+        description: Nombre corto del estudio que sale abajo en la caja del menú.
+      - name: colorCaja
+        label: Color de la caja
+        type: string
+        description: "Color de la franja de arriba de la caja, como #5b9df8 (el del CD)."
+        pattern:
+          regex: "^#[0-9a-fA-F]{6}$"
+          message: "Escribe un color como #5b9df8"
+      - name: publisher
+        label: Publisher
+        type: string
+      - name: plataformas
+        label: Plataformas
+        type: string
+      - name: colores
+        component: colores
+      - name: cuadro
+        label: Cuadro del menú
+        type: object
+        description: El cuadrado que se ve en la cuadrícula. Fondo sin logo + logo PNG transparente encima, o un cuadro completo hecho con la plantilla.
+        fields:
+          - name: completo
+            label: Cuadro completo (plantilla)
+            type: image
+            description: PNG cuadrado de 1200x1200 hecho con la plantilla de cuadros. Si lo subes, sustituye al fondo y al logo.
+            options: { media: imagenes }
+          - name: fondo
+            label: Imagen de fondo
+            type: image
+            options: { media: imagenes }
+          - name: logo
+            label: Logo (PNG transparente)
+            type: image
+            options: { media: imagenes }
+          - name: tamanoLogo
+            label: Tamaño del logo (% del ancho)
+            type: number
+            options: { min: 20, max: 100 }
+          - name: posicionLogo
+            label: Posición del logo
+            type: select
+            options:
+              values:
+                - { name: centro, label: Centro }
+                - { name: arriba, label: Arriba }
+                - { name: abajo, label: Abajo }
+          - name: oscurecer
+            label: Oscurecer el fondo (0-100)
+            type: number
+            description: Sube este número si el logo no se lee bien sobre el fondo.
+            options: { min: 0, max: 90 }
+      - name: imagenDisco
+        label: Imagen del disco
+        type: image
+        description: La ilustración que se ve impresa en el CD al abrir el estuche.
+        options: { media: imagenes }
+      - name: disco
+        label: Disco completo (plantilla)
+        type: image
+        description: PNG cuadrado del disco entero hecho con la plantilla de Photoshop (sin la capa del centro ni las guías). Si lo subes, sustituye al disco automático.
+        options: { media: imagenes }
+      - name: manual
+        label: Manual completo (plantilla)
+        type: image
+        description: PNG de 1140x1260 hecho con la plantilla de manuales. Si lo subes, sustituye al manual automático del estuche.
+        options: { media: imagenes }
+      - name: trailer
+        label: Tráiler
+        type: object
+        fields:
+          - name: url
+            label: Enlace de YouTube
+            type: string
+            description: Pega el enlace del vídeo (por ejemplo https://www.youtube.com/watch?v=...). Déjalo vacío si no hay tráiler.
+          - name: titulo
+            label: Título del vídeo
+            type: string
+          - name: miniatura
+            label: Miniatura (opcional)
+            type: image
+            description: Si no pones ninguna, se usa la de YouTube.
+            options: { media: imagenes }
+      - name: descripcion
+        label: Descripción del juego
+        type: text
+      - name: papel
+        label: Mi papel
+        type: string
+      - name: queHice
+        label: Qué hice
+        type: string
+        list: true
+      - name: proceso
+        label: El proceso (bloques con imagen)
+        type: object
+        description: Bloques que explican tu trabajo paso a paso. Opcional.
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{titulo}"
+        fields:
+          - name: titulo
+            label: Título
+            type: string
+          - name: texto
+            label: Texto
+            type: text
+          - name: imagen
+            label: Imagen
+            type: image
+            options: { media: imagenes }
+          - name: pie
+            label: Pie de imagen
+            type: string
+          - name: enlace
+            label: Enlace (opcional)
+            type: string
+          - name: textoEnlace
+            label: Texto del botón del enlace
+            type: string
+      - name: sprites
+        label: Sprites y animaciones (micro secciones)
+        type: object
+        description: Grupos de sprites o GIFs (protagonista, enemigos…). Si hay alguno, la sección sale antes del arte y el proceso después.
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{grupo}"
+        fields:
+          - name: grupo
+            label: Nombre del grupo
+            type: string
+          - name: texto
+            label: Texto
+            type: text
+          - name: ancho
+            label: Casillas grandes
+            type: boolean
+            description: Actívalo para sprites grandes, como un jefe.
+          - name: piezas
+            label: Sprites
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{titulo}"
+            fields:
+              - name: archivo
+                label: GIF o PNG
+                type: image
+                options: { media: imagenes }
+              - name: titulo
+                label: Título
+                type: string
+      - name: investigacion
+        label: Investigación (TFG u otro documento)
+        type: object
+        description: Sección con un PDF. Déjala vacía si el juego no tiene.
+        fields:
+          - name: titulo
+            label: Título
+            type: string
+          - name: subtitulo
+            label: Subtítulo
+            type: string
+          - name: paginas
+            label: Etiqueta (junto a PDF)
+            type: string
+          - name: texto
+            label: Resumen
+            type: text
+          - name: puntos
+            label: Datos destacados
+            type: string
+            list: true
+          - name: imagen
+            label: Imagen
+            type: image
+            options: { media: imagenes }
+          - name: pdf
+            label: Archivo PDF
+            type: file
+            options: { media: documentos, categories: [document] }
+      - name: galeria
+        label: Arte del proyecto (galería)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{titulo}"
+        fields:
+          - name: archivo
+            label: Imagen, GIF o vídeo MP4
+            type: file
+            options: { media: imagenes, categories: [image, video] }
+          - name: titulo
+            label: Título
+            type: string
+          - name: enlace
+            label: Enlace (opcional)
+            type: string
+            description: Si lo dejas vacío, la imagen se amplía al pulsarla.
+      - name: premios
+        label: Premios y nominaciones
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{evento} · {resultado}"
+        fields:
+          - name: resultado
+            label: Resultado
+            type: string
+            description: Escribe "Ganador" para que salga en dorado. También vale "Nominado", "4 nominaciones"…
+          - name: evento
+            label: Premio o evento
+            type: string
+          - name: categoria
+            label: Categoría
+            type: string
+          - name: icono
+            label: Icono del premio
+            type: image
+            options: { media: imagenes }
+      - name: notas
+        label: Crítica y jugadores
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fuente} · {valor}"
+        fields:
+          - name: fuente
+            label: Web
+            type: string
+          - name: tipo
+            label: Estilo del sello
+            type: select
+            options:
+              values:
+                - { name: metacritic, label: Metacritic (crítica) }
+                - { name: metacritic-usuarios, label: Metacritic (usuarios) }
+                - { name: opencritic, label: OpenCritic }
+                - { name: steam, label: Steam }
+                - { name: itch, label: itch.io }
+                - { name: otra, label: Otra }
+          - name: valor
+            label: Nota
+            type: string
+          - name: detalle
+            label: Detalle
+            type: string
+            description: Por ejemplo "48 críticas" o "14 valoraciones".
+          - name: enlace
+            label: Enlace
+            type: string
+      - name: herramientas
+        label: Herramientas
+        type: string
+        list: true
+      - name: enlaces
+        label: Botones de enlace
+        type: object
+        list: true
+        fields:
+          - name: texto
+            label: Texto del botón
+            type: string
+          - name: url
+            label: Enlace
+            type: string
+
+  # ---------------------------------------------------------------- ARTE
   - name: arte
     label: Arte
     type: file
