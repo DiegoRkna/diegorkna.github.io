@@ -1044,11 +1044,11 @@ ITEMS.forEach((it,i)=>{
     const cid='dsclip'+i;
     b.innerHTML=`<span class="frame"><svg class="dsc" viewBox="0 0 381 384" aria-hidden="true">
       <path d="M30 4H351Q377 4 377 30V354Q377 380 351 380H74Q64 380 57 373L11 327Q4 320 4 310V30Q4 4 30 4Z" fill="#6d6e71" stroke="#4b4c4e" stroke-width="8"/>
-      <rect x="24" y="22" width="333" height="318" rx="14" fill="#fff" stroke="#4b4c4e" stroke-width="4"/>
-      <clipPath id="${cid}"><path d="M26 84H132L142 75H239L249 84H355V326Q355 338 343 338H38Q26 338 26 326Z"/></clipPath>
-      <path class="ds-bg" d="M26 84H132L142 75H239L249 84H355V326Q355 338 343 338H38Q26 338 26 326Z" fill="#bcbdc0"/>
+      <path d="M38 22H343Q357 22 357 36V326Q357 340 343 340H86Q77 340 71 334L30 293Q24 287 24 278V36Q24 22 38 22Z" fill="#fff" stroke="#4b4c4e" stroke-width="4"/>
+      <clipPath id="${cid}"><path d="M26 84H132L142 75H239L249 84H355V326Q355 338 343 338H86Q78 338 72.5 332.5L31.5 291.5Q26 286 26 278Z"/></clipPath>
+      <path class="ds-bg" d="M26 84H132L142 75H239L249 84H355V326Q355 338 343 338H86Q78 338 72.5 332.5L31.5 291.5Q26 286 26 278Z" fill="#bcbdc0"/>
       <image href="${it.img}" x="26" y="75" width="329" height="263" preserveAspectRatio="xMidYMid meet" clip-path="url(#${cid})"/>
-      <path d="M26 84H132L142 75H239L249 84H355V326Q355 338 343 338H38Q26 338 26 326Z" fill="none" stroke="#4b4c4e" stroke-width="3"/>
+      <path d="M26 84H132L142 75H239L249 84H355V326Q355 338 343 338H86Q78 338 72.5 332.5L31.5 291.5Q26 286 26 278Z" fill="none" stroke="#4b4c4e" stroke-width="3"/>
       <text class="ds-t" x="190.5" y="60" text-anchor="middle" fill="#1d1e22">PROJECT <tspan>RK</tspan></text>
       <path d="M159 348H222L190.5 367Z" fill="#3d3e40"/></svg></span><span class="caption">${it.title}</span>`;
     edgeColor(it.img).then(c=>{ if(c) b.querySelector('.ds-bg').setAttribute('fill',c); });
