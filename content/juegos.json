@@ -296,13 +296,13 @@
     "proceso": [
       {
         "titulo": "Un estilo cozy",
-        "texto": "Catography es el vertical slice de un collectathon en el que llevé todo el arte. Busqué un estilo acogedor: paleta pastel, un outline algo más oscuro que cada modelo, shader stylized lit en Unity y un postproceso con sombras azuladas y luces cálidas. Al pivotar de juego lento a plataformas 3D subí la saturación para que todo se leyera mejor.",
+        "texto": "Catography es el vertical slice de un collectathon con una estética acogedora: paleta pastel, un outline algo más oscuro que cada modelo, shader stylized lit en Unity y un postproceso con sombras azuladas y luces cálidas. Cuando pivotamos de juego lento a plataformas 3D, subimos la saturación para que todo se leyera mejor.",
         "imagen": "img/cat-p-estilo.jpg",
         "pie": "Captura final in-game"
       },
       {
         "titulo": "De Maw a Tofu",
-        "texto": "La primera versión del protagonista, Maw, era un siamés de tonos tierra con ojos enormes que generaba rechazo en las pruebas. La rediseñé como Tofu: silueta de almohada, orejas redondas, simetría y patitas circulares. Su paleta calicó (blanco, marrón y naranja) salió de votaciones del equipo y externas.",
+        "texto": "La primera versión del protagonista, Maw, era un siamés de tonos tierra con ojos enormes que generaba rechazo en las pruebas. Lo rediseñamos como Tofu: silueta de almohada, orejas redondas, simetría y patitas circulares. Su paleta calicó (blanco, marrón y naranja) salió de votaciones del equipo y externas.",
         "imagen": "img/cat-p-concept.jpg",
         "pie": "Concept anotado de la segunda iteración",
         "enlace": "https://www.artstation.com/artwork/g093KZ",
@@ -310,7 +310,7 @@
       },
       {
         "titulo": "Modelado, rig y animación",
-        "texto": "Modelé a Tofu en Blender por piezas, con la cara hecha a base de planos para cambiar las 6 expresiones dibujadas en Photoshop, y color plano en Substance Painter. El rig lo hice en Maya con smooth skin, y las animaciones (correr, saltar, doble salto, escalar, bucear y planear) pose a pose con squash & stretch. La de escalar pasó por 3 iteraciones.",
+        "texto": "Tofu se modeló en Blender por piezas, con la cara hecha a base de planos para cambiar entre 6 expresiones dibujadas en Photoshop, y color plano en Substance Painter. El rig se hizo en Maya con smooth skin, y las animaciones (correr, saltar, doble salto, escalar, bucear y planear) pose a pose con squash & stretch. La de escalar pasó por 3 iteraciones.",
         "imagen": "img/cat-p-rig.jpg",
         "pie": "Rig de Tofu en Maya",
         "enlace": "https://www.youtube.com/watch?v=BkzC6UosIaY",
@@ -326,7 +326,7 @@
       },
       {
         "titulo": "Entornos modulares",
-        "texto": "Junto a los diseñadores de gameplay, pasamos del terreno de Unity a un sistema modular de piezas de 1, 2, 5 y 10 m con bordes biselados y redondeados, porque las aristas rectas chocaban con unos personajes tan redondos. Hice 6 pruebas de textura del terreno y repartimos la isla en 5 zonas, cada una con su paleta y su decoración: árboles, fuente, casas…",
+        "texto": "Junto a los diseñadores de gameplay, pasamos del terreno de Unity a un sistema modular de piezas de 1, 2, 5 y 10 m con bordes biselados y redondeados, porque las aristas rectas chocaban con unos personajes tan redondos. Probamos 6 texturas de terreno y repartimos la isla en 5 zonas, cada una con su paleta y su decoración: árboles, fuente, casas…",
         "imagen": "img/cat-p-zonas.jpg",
         "pie": "Mapa de zonas de la isla"
       }
@@ -643,13 +643,13 @@
     "proceso": [
       {
         "titulo": "Del boceto a la ilustración",
-        "texto": "Antes de pasar al pixel art, bocetaba a los personajes a línea para fijar formas y proporciones. El boceto de Kukulkán acabó convertido en la ilustración del flyer.",
+        "texto": "Antes de pasar al pixel art, los personajes se bocetaban a línea para fijar formas y proporciones. El boceto de Kukulkán acabó convertido en la ilustración del flyer.",
         "imagen": "img/cf-p-boceto.jpg",
         "pie": "Boceto e ilustración final de Kukulkán"
       },
       {
         "titulo": "De spritesheet a animación",
-        "texto": "Cada animación la dibujaba frame a frame en Aseprite sobre una rejilla de 36×36 px y la exportaba como spritesheet horizontal para cortarla en Unity. Así el protagonista tiene 12 frames solo para respirar en reposo.",
+        "texto": "Cada animación se dibujaba frame a frame en Aseprite sobre una rejilla de 36×36 px y se exportaba como spritesheet horizontal para cortarla en Unity. Así el protagonista tiene 12 frames solo para respirar en reposo.",
         "imagen": "img/cf-p-sheet.jpg",
         "pie": "Spritesheet de reposo del protagonista"
       },
@@ -661,13 +661,13 @@
       },
       {
         "titulo": "Flyer promocional",
-        "texto": "Diseñé el flyer a doble cara con la estética de las carátulas de cartucho de los 90: ilustración grande en la portada, y capturas y textos en la trasera.",
+        "texto": "El flyer es a doble cara, con la estética de las carátulas de cartucho de los 90: ilustración grande en la portada, y capturas y textos en la trasera.",
         "imagen": "img/cf-p-flyer.jpg",
         "pie": "Flyer frontal y trasero"
       },
       {
         "titulo": "Cinemática del tráiler",
-        "texto": "Para la intro del tráiler ilustré los planos separados por capas (fondo, rocas, arena, personaje y burbujas) para poder animarlas con parallax y darle profundidad a la escena.",
+        "texto": "Para la intro del tráiler, los planos se ilustraron separados por capas (fondo, rocas, arena, personaje y burbujas) para poder animarlas con parallax y darle profundidad a la escena.",
         "imagen": "img/cf-p-capas.jpg",
         "pie": "Capas del primer plano de la cinemática"
       }
@@ -816,13 +816,13 @@
       },
       {
         "titulo": "Personajes abandonados",
-        "texto": "La ciudad iba a estar habitada por personajes olvidados en un juego vacío, con bromas meta sobre el desarrollo. En mis concepts aparecen un tipo que quería un sombrero, pero el desarrollador era tan vago que le dejó un cubo y un cono en la cabeza; otro con el rig roto que se ha quedado en T-pose caminando por la ciudad; un chatarrero skater al que le fallan las texturas, y un aventurero al que se le rompió la escala del rig de los brazos y ahora le pesan demasiado.",
+        "texto": "La ciudad iba a estar habitada por personajes olvidados en un juego vacío, con bromas meta sobre el desarrollo. En los concepts aparecen un tipo que quería un sombrero, pero el desarrollador era tan vago que le dejó un cubo y un cono en la cabeza; otro con el rig roto que se ha quedado en T-pose caminando por la ciudad; un chatarrero skater al que le fallan las texturas, y un aventurero al que se le rompió la escala del rig de los brazos y ahora le pesan demasiado.",
         "imagen": "img/up-doodle2.jpg",
         "pie": "Concepts de personajes abandonados"
       },
       {
         "titulo": "Los guardianes del juego",
-        "texto": "También diseñé a un señor barbudo que vigila las zonas core del juego para que no puedas cambiarlas, y a un robot que era un jefe final: se cansó de esperar a que llegara algún jugador, abandonó su puesto y ahora cuida de una niña que le pintó una sonrisa. Completaba el reparto un chatarrero urbano.",
+        "texto": "También ideamos a un señor barbudo que vigila las zonas core del juego para que no puedas cambiarlas, y a un robot que era un jefe final: se cansó de esperar a que llegara algún jugador, abandonó su puesto y ahora cuida de una niña que le pintó una sonrisa. Completaba el reparto un chatarrero urbano.",
         "imagen": "img/up-doodle.jpg",
         "pie": "Concepts del vigilante, el robot con la niña y el chatarrero",
         "enlace": "https://www.artstation.com/artwork/OGBX28",
@@ -842,7 +842,7 @@
       },
       {
         "titulo": "Dos armas",
-        "texto": "Modelé las dos versiones del arma. La primera era una especie de pantalla; para la versión final hice una pistola inspirada en la Portal Gun y en el arma de Control. En esta etapa también me metí de lleno a diseñar puzles, salas y la nueva estructura general del juego, además de los VFX del arma y del entorno, los materiales y el postprocesado.",
+        "texto": "El arma tuvo dos versiones. La primera era una especie de pantalla; para la versión final hicimos una pistola inspirada en la Portal Gun y en el arma de Control. En esta etapa el diseño de puzles, salas y la nueva estructura general del juego pasó a primer plano, junto con los VFX del arma y del entorno, los materiales y el postprocesado.",
         "imagen": "img/up-p-armas.jpg",
         "pie": "Primera arma y arma final"
       },
