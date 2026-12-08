@@ -264,11 +264,6 @@
         "enlace": ""
       },
       {
-        "archivo": "img/cat-g-cover.jpg",
-        "titulo": "Portada (mockup)",
-        "enlace": ""
-      },
-      {
         "archivo": "img/cat-g-poster.jpg",
         "titulo": "Póster",
         "enlace": ""
@@ -428,7 +423,7 @@
       },
       {
         "titulo": "Después de ENTI",
-        "texto": "Al acabar el grado quisimos seguir con Catography para lanzar el juego completo y le dedicamos cerca de un año más: rehicimos el blockout de los niveles con nuevas estructuras y casas con forma de gato, y preparamos una portada nueva.",
+        "texto": "Al acabar el grado quisimos seguir con Catography para lanzar el juego completo y le dedicamos cerca de un año más: rehicimos el blockout de los niveles con nuevas estructuras y casas con forma de gato.",
         "imagen": "img/cat-p-postenti.jpg",
         "pie": "Blockout de los nuevos niveles"
       },
