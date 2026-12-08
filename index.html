@@ -112,27 +112,8 @@ a.ico{text-decoration:none;color:inherit}
 @keyframes vt-roll{0%,18%{transform:translateX(0)}82%,100%{transform:translateX(var(--vt-d))}}
 @media (prefers-reduced-motion:reduce){.vt.scroll .vt-in{animation:none}.tile.vhs-tile .caption .vt,.now h2.vt{text-overflow:ellipsis}}
 
-/* ---------- proyectos como disquetes de 3,5" ---------- */
-.grid.disk-grid{grid-template-columns:repeat(auto-fill,minmax(112px,136px));justify-content:start}
-.tile.disk-tile .frame{aspect-ratio:auto;padding:0;background:none;box-shadow:none;border-radius:4px;filter:drop-shadow(0 8px 8px rgba(0,0,0,.28))}
-.tile.disk-tile .frame::after{border-radius:8px}
-/* silueta recta de disquete: esquinas apenas redondeadas y la diagonal de arriba a la derecha más suave */
-.disk{position:relative;display:block;width:100%;aspect-ratio:1;container-type:inline-size;
-  background:linear-gradient(155deg,color-mix(in srgb,var(--cc) 82%,#fff) 0%,var(--cc) 40%,color-mix(in srgb,var(--cc) 84%,#000) 100%);
-  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M1.6 0H86Q89.5 0 92 2.5L97.5 8Q100 10.5 100 14V98.4Q100 100 98.4 100H1.6Q0 100 0 98.4V1.6Q0 0 1.6 0Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;
-          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M1.6 0H86Q89.5 0 92 2.5L97.5 8Q100 10.5 100 14V98.4Q100 100 98.4 100H1.6Q0 100 0 98.4V1.6Q0 0 1.6 0Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
-.disk::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.16),transparent 30%)}
-/* chapa metálica pequeña, arriba y centrada */
-.dk-shutter{position:absolute;left:30%;width:40%;top:0;height:21%;border-radius:0 0 .8cqw .8cqw;
-  background:linear-gradient(90deg,#c3c8ce,#eef1f4 45%,#b4bac1);box-shadow:0 .4cqw .8cqw rgba(0,0,0,.22)}
-.dk-shutter i{position:absolute;left:58%;width:20%;top:16%;height:60%;border-radius:.5cqw;background:#2c2e32;box-shadow:inset 0 .4cqw .6cqw rgba(0,0,0,.6)}
-/* etiqueta: la imagen entera, sin recortar */
-.dk-label{position:absolute;left:7%;right:7%;top:28%;bottom:0;padding:2.4cqw;border-radius:1cqw 1cqw 0 0;background:#f4f1e8;box-shadow:0 -.4cqw 0 rgba(0,0,0,.12)}
-.dk-art{display:block;width:100%;height:100%;background:center/contain no-repeat}
-/* agujeros de protección contra escritura en las esquinas de abajo */
-.dk-wp{position:absolute;left:1.8%;right:1.8%;bottom:4%;height:5%}
-.dk-wp::before,.dk-wp::after{content:"";position:absolute;top:0;width:3.6cqw;height:100%;border-radius:.4cqw;background:rgba(0,0,0,.45)}
-.dk-wp::before{left:0}.dk-wp::after{right:0}
+/* ---------- proyectos: cuadros como los de los juegos, pero más pequeños y solo con la imagen ---------- */
+.grid.proj-grid{grid-template-columns:repeat(auto-fill,minmax(112px,136px));justify-content:start}
 
 /* reproductor tipo televisor */
 .tv{position:fixed;inset:0;z-index:70;background:rgba(18,19,22,.9);display:flex;align-items:center;justify-content:center;
@@ -448,7 +429,7 @@ button,a{-webkit-tap-highlight-color:transparent}
   .scr-grid{grid-template-columns:minmax(0,1fr)}
   .media{max-width:280px;width:100%;margin:0 auto}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .grid.disk-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .grid.proj-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .clock{display:none}
   .mode-wrap{margin-left:auto}
 }
@@ -857,7 +838,7 @@ html.poster .deco{--gr:round(down,100vw - 16px,50px);--gb:round(down,100vh,50px)
   <div class="now" aria-live="polite"><h2 id="sel-title" class="vt"><span class="vt-in">Elige un juego</span></h2><p id="sel-meta">Ábrelo para ver qué hice en él</p></div>
 
   <section class="group" aria-labelledby="g-games"><p class="group-label" id="g-games" data-code="// 01">Juegos</p><div class="grid" id="grid-game"></div></section>
-  <section class="group" id="sec-proj" aria-labelledby="g-proj" hidden><p class="group-label" id="g-proj" data-code="// 02">Proyectos</p><div class="grid disk-grid" id="grid-project"></div></section>
+  <section class="group" id="sec-proj" aria-labelledby="g-proj" hidden><p class="group-label" id="g-proj" data-code="// 02">Proyectos</p><div class="grid proj-grid" id="grid-project"></div></section>
   <section class="group" id="sec-art" aria-labelledby="g-art"><p class="group-label" id="g-art" data-code="// 04">Arte</p><div class="grid" id="grid-art"></div></section>
   <section class="group" id="sec-vid" aria-labelledby="g-vid" hidden><p class="group-label" id="g-vid" data-code="// 03">YouTube</p><div class="grid vhs-grid" id="grid-vid"></div></section>
 
@@ -1043,11 +1024,9 @@ ITEMS.forEach((it,i)=>{
   const cc=it.caseColor||it.b, rgb=cc.match(/\w\w/g).map(h=>parseInt(h,16)), light=(.299*rgb[0]+.587*rgb[1]+.114*rgb[2])>170;
   it.cc=cc; it.ccLight=light;
   if(it.kind==='project'){
-    // disquete de 3,5": plástico del color del proyecto, chapa metálica arriba y etiqueta con la imagen
-    b.className='tile disk-tile';
-    b.innerHTML=`<span class="frame"><span class="disk" style="--cc:${cc}"><span class="dk-shutter"><i></i></span>`
-      +`<span class="dk-label"><span class="dk-art" style="background-image:url(${it.img})"></span></span><span class="dk-wp"></span></span></span>`
-      +`<span class="caption">${it.title}<small>${[it.year,it.genre].filter(Boolean).join(' · ')}</small></span>`;
+    // mismo cuadro que los juegos, sin la franja del título ni el pie: solo la imagen
+    b.className='tile proj-tile';
+    b.innerHTML=`<span class="frame case${light?' cs-light':''}" style="${vars(it)};--cc:${cc}"><span class="cs-art">${artHTML(it)}</span></span><span class="caption">${it.title}</span>`;
     document.getElementById('grid-project').appendChild(b); tiles[i]=b; return;
   }
   it.caseInner=`<span class="cs-top"><span class="cs-t">${it.title}</span><i></i></span>`
@@ -1289,7 +1268,7 @@ async function openItem(i, fromTile){
   if(busy||i<0) return; busy=true; current=i;
   tone([784,988,1319],.08);
   if(fromTile && tiles[i] && !reduce && ITEMS[i].kind==='project'){
-    await insertTape(tiles[i], '.disk'); markOut(i); render(i); await screenOn();   // el disquete entra en la disquetera
+    await insertTape(tiles[i], '.frame'); markOut(i); render(i); await screenOn();   // el cuadro entra en la ranura, como las cintas
   } else if(fromTile && tiles[i] && !reduce){
     markOut(-1); const g=dressBox(i); markOut(i);
     clearAnims(); sidesHide(); stage.hidden=false;

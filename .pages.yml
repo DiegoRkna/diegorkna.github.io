@@ -337,7 +337,7 @@ content:
 
   # ---------------------------------------------------------------- ARTE
   - name: proyectos
-    label: Proyectos (disquetes)
+    label: Proyectos
     type: file
     path: content/proyectos.json
     format: json
