@@ -961,6 +961,15 @@ document.querySelector('.me p').textContent = [PERFIL.profesion, PERFIL.ciudad].
 if (PERFIL.avatar) { const av = document.querySelector('.avatar'); av.src = String(PERFIL.avatar).replace(/^\/+/, ''); av.alt = 'Avatar de ' + (PERFIL.nombre || ''); }
 const cvA = document.getElementById('cv-link'); cvA.href = CV; cvA.setAttribute('download', 'CV_' + slug(PERFIL.nombre || 'cv') + '.pdf');
 
+const _edgeC={};
+function edgeColor(src){
+  return _edgeC[src] ||= new Promise(res=>{ const im=new Image(); im.onload=()=>{ try{
+    const n=40,c=document.createElement('canvas'); c.width=c.height=n; const x=c.getContext('2d'); x.drawImage(im,0,0,n,n);
+    const d=x.getImageData(0,0,n,n).data, R=[],G=[],B=[];
+    for(let y=0;y<n;y++)for(let xx=0;xx<n;xx++){ if(y>1&&y<n-2&&xx>1&&xx<n-2) continue; const o=(y*n+xx)*4; R.push(d[o]);G.push(d[o+1]);B.push(d[o+2]); }
+    const md=a=>a.sort((p,q)=>p-q)[a.length>>1]; res(`rgb(${md(R)},${md(G)},${md(B)})`);
+  }catch(e){res(null)} }; im.onerror=()=>res(null); im.src=src; });
+}
 const KINDS=['game','project','art'];
 
 /* ---------- portadas y cuadrícula ---------- */
@@ -1033,15 +1042,16 @@ ITEMS.forEach((it,i)=>{
     // cartucho de DS: plástico gris, pegatina blanca con la franja «Project RK» y la imagen del proyecto
     b.className='tile proj-tile';
     const cid='dsclip'+i;
-    b.innerHTML=`<span class="frame"><svg class="dsc" viewBox="0 0 381 420" aria-hidden="true">
-      <path d="M30 4H351Q377 4 377 30V390Q377 416 351 416H74Q64 416 57 409L11 363Q4 356 4 346V30Q4 4 30 4Z" fill="#6d6e71" stroke="#4b4c4e" stroke-width="8"/>
-      <rect x="40" y="28" width="296" height="292" rx="12" fill="#fff" stroke="#4b4c4e" stroke-width="4"/>
-      <clipPath id="${cid}"><path d="M42 90H140L150 81H228L238 90H334V284H42Z"/></clipPath>
-      <path d="M42 90H140L150 81H228L238 90H334V284H42Z" fill="#bcbdc0"/>
-      <image href="${it.img}" x="46" y="86" width="284" height="194" preserveAspectRatio="xMidYMid meet" clip-path="url(#${cid})"/>
-      <path d="M42 90H140L150 81H228L238 90H334V284H42Z" fill="none" stroke="#4b4c4e" stroke-width="3"/>
-      <text class="ds-t" x="188" y="66" text-anchor="middle" fill="#1d1e22">PROJECT <tspan>RK</tspan></text>
-      <path d="M158 345H219L188.5 366Z" fill="#3d3e40"/></svg></span><span class="caption">${it.title}</span>`;
+    b.innerHTML=`<span class="frame"><svg class="dsc" viewBox="0 0 381 384" aria-hidden="true">
+      <path d="M30 4H351Q377 4 377 30V354Q377 380 351 380H74Q64 380 57 373L11 327Q4 320 4 310V30Q4 4 30 4Z" fill="#6d6e71" stroke="#4b4c4e" stroke-width="8"/>
+      <rect x="24" y="22" width="333" height="318" rx="14" fill="#fff" stroke="#4b4c4e" stroke-width="4"/>
+      <clipPath id="${cid}"><path d="M26 84H132L142 75H239L249 84H355V326Q355 338 343 338H38Q26 338 26 326Z"/></clipPath>
+      <path class="ds-bg" d="M26 84H132L142 75H239L249 84H355V326Q355 338 343 338H38Q26 338 26 326Z" fill="#bcbdc0"/>
+      <image href="${it.img}" x="26" y="75" width="329" height="263" preserveAspectRatio="xMidYMid meet" clip-path="url(#${cid})"/>
+      <path d="M26 84H132L142 75H239L249 84H355V326Q355 338 343 338H38Q26 338 26 326Z" fill="none" stroke="#4b4c4e" stroke-width="3"/>
+      <text class="ds-t" x="190.5" y="60" text-anchor="middle" fill="#1d1e22">PROJECT <tspan>RK</tspan></text>
+      <path d="M159 348H222L190.5 367Z" fill="#3d3e40"/></svg></span><span class="caption">${it.title}</span>`;
+    edgeColor(it.img).then(c=>{ if(c) b.querySelector('.ds-bg').setAttribute('fill',c); });
     document.getElementById('grid-project').appendChild(b); tiles[i]=b; return;
   }
   it.caseInner=`<span class="cs-top"><span class="cs-t">${it.title}</span><i></i></span>`
