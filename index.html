@@ -61,6 +61,8 @@ a.ico{text-decoration:none;color:inherit}
 /* título seleccionado */
 .now{min-height:64px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px}
 .now h2{margin:0;font:700 clamp(22px,3vw,30px)/1.15 var(--f-display);color:var(--ink)}
+/* el título grande nunca pasa a dos líneas: si no cabe se desplaza como los de las cintas, así no empuja la página hacia abajo */
+.now h2.vt{overflow:hidden;white-space:nowrap}
 .now p{margin:0;color:var(--muted);font-size:15px}
 
 /* cuadrícula */
@@ -108,7 +110,7 @@ a.ico{text-decoration:none;color:inherit}
 .vt.scroll{-webkit-mask:linear-gradient(90deg,transparent,#000 6px,#000 calc(100% - 14px),transparent);mask:linear-gradient(90deg,transparent,#000 6px,#000 calc(100% - 14px),transparent)}
 .vt.scroll .vt-in{animation:vt-roll var(--vt-t,8s) linear infinite;padding-left:4px}
 @keyframes vt-roll{0%,18%{transform:translateX(0)}82%,100%{transform:translateX(var(--vt-d))}}
-@media (prefers-reduced-motion:reduce){.vt.scroll .vt-in{animation:none}.tile.vhs-tile .caption .vt{text-overflow:ellipsis}}
+@media (prefers-reduced-motion:reduce){.vt.scroll .vt-in{animation:none}.tile.vhs-tile .caption .vt,.now h2.vt{text-overflow:ellipsis}}
 
 /* reproductor tipo televisor */
 .tv{position:fixed;inset:0;z-index:70;background:rgba(18,19,22,.9);display:flex;align-items:center;justify-content:center;
@@ -827,7 +829,7 @@ html.poster .deco{--gr:round(down,100vw - 16px,50px);--gb:round(down,100vh,50px)
     <div class="bn-foot" aria-hidden="true"><b>RK-1611</b><i></i><span class="opt">Modelado · Texturizado · Environment · Concept</span><i class="opt"></i><svg class="jp-px" viewBox="0 -2 44 7" width="88" height="14" shape-rendering="crispEdges" aria-label="ディエゴ・レケナ" role="img"><path fill="currentColor" d="M2 -2h1v1h-1zM4 -2h1v1h-1zM0 0h5v1h-5zM0 2h5v1h-5zM2 3h1v1h-1zM0 4h3v1h-3zM9 1h1v1h-1zM8 2h1v1h-1zM7 3h2v1h-2zM8 4h1v1h-1zM11 0h5v1h-5zM13 1h1v1h-1zM13 2h1v1h-1zM13 3h1v1h-1zM11 4h5v1h-5zM19 -2h1v1h-1zM21 -2h1v1h-1zM17 0h5v1h-5zM21 1h1v1h-1zM21 2h1v1h-1zM21 3h1v1h-1zM17 4h5v1h-5zM24 2h1v1h-1zM27 0h1v1h-1zM27 1h1v1h-1zM27 2h1v1h-1zM31 2h1v1h-1zM27 3h1v1h-1zM30 3h1v1h-1zM27 4h3v1h-3zM34 0h1v1h-1zM33 1h5v1h-5zM33 2h1v1h-1zM36 2h1v1h-1zM36 3h1v1h-1zM35 4h1v1h-1zM41 0h1v1h-1zM39 1h5v1h-5zM41 2h1v1h-1zM41 3h1v1h-1zM40 4h1v1h-1z"/></svg></div>
   </header>
 
-  <div class="now" aria-live="polite"><h2 id="sel-title">Elige un juego</h2><p id="sel-meta">Ábrelo para ver qué hice en él</p></div>
+  <div class="now" aria-live="polite"><h2 id="sel-title" class="vt"><span class="vt-in">Elige un juego</span></h2><p id="sel-meta">Ábrelo para ver qué hice en él</p></div>
 
   <section class="group" aria-labelledby="g-games"><p class="group-label" id="g-games" data-code="// 01">Juegos</p><div class="grid" id="grid-game"></div></section>
   <section class="group" id="sec-art" aria-labelledby="g-art"><p class="group-label" id="g-art" data-code="// 02">Arte</p><div class="grid" id="grid-art"></div></section>
@@ -1020,6 +1022,21 @@ ITEMS.forEach((it,i)=>{
 const order = Object.keys(tiles).map(Number);
 
 const selTitle=document.getElementById('sel-title'), selMeta=document.getElementById('sel-meta');
+/* mismo desplazamiento que los títulos largos de las cintas, medido cada vez que cambia el texto o el ancho */
+function fitSel(){
+  const inner=selTitle.firstElementChild; if(!inner) return;
+  const d=inner.scrollWidth-selTitle.clientWidth+18;
+  selTitle.classList.toggle('scroll',d>18);
+  if(d>18){ selTitle.style.setProperty('--vt-d',-d+'px'); selTitle.style.setProperty('--vt-t',Math.max(6,d/25/.64).toFixed(2)+'s'); }
+}
+function setSel(t){
+  let inner=selTitle.firstElementChild;
+  if(!inner){ inner=document.createElement('span'); inner.className='vt-in'; selTitle.replaceChildren(inner); }
+  if(inner.innerHTML===t) return;
+  inner.innerHTML=t; selTitle.classList.remove('scroll'); fitSel();
+  inner.style.animation='none'; void inner.offsetWidth; inner.style.animation='';   // cada título nuevo empieza desde el principio
+}
+document.fonts.ready.then(fitSel); new ResizeObserver(fitSel).observe(selTitle);
 let sel=-1;
 /* el borde azul se queda en el último cuadro elegido, sea un juego o una cinta */
 function markSel(el){ document.querySelectorAll('.tile.is-sel').forEach(t=>{ if(t!==el) t.classList.remove('is-sel'); }); el.classList.add('is-sel'); }
@@ -1032,12 +1049,13 @@ function select(i,{focus=false,sound=true}={}){
   if(i===sel && tiles[i].classList.contains('is-sel')) return;
   markSel(tiles[i]); sel=i; if(focus) tiles[i].focus();
   if(ITEMS[i].discFull) iriMask(ITEMS[i].discFull);
-  selTitle.textContent=ITEMS[i].title; selMeta.textContent=metaOf(ITEMS[i]);
+  setSel(ITEMS[i].title); selMeta.textContent=metaOf(ITEMS[i]);
   if(sound) tone([1320],.05,.02);
 }
 Object.entries(tiles).forEach(([i,b])=>{ i=+i;
   b.addEventListener('mouseenter',()=>select(i));
-  b.addEventListener('focus',()=>select(i,{sound:false}));
+  b._pick=()=>select(i,{sound:false});
+  b.addEventListener('focus',b._pick);
   b.addEventListener('click',()=>openItem(i,true));
 });
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{
@@ -1502,6 +1520,8 @@ function render(i){
   }
   panel.innerHTML = bar + `<div class="scr-grid${it.video?' has-video':''}"><div class="media"><div class="frame">${artHTML(it)}</div></div><div class="info">${info}</div></div>`;
 }
+/* clicar fuera de la ficha (en el fondo oscuro) vuelve al menú, igual que el botón de volver */
+screen.addEventListener('click',e=>{ if(e.target===screen) closeItem(); });
 panel.addEventListener('click',e=>{
   const yt=e.target.closest('.yt');
   if(yt && !(window.claude && window.claude.use)){
@@ -1530,10 +1550,11 @@ if (VIDS.length) {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'tile vhs-tile'; b.setAttribute('aria-label', 'Ver ' + v.title);
     b.innerHTML = `<span class="frame">${vhsHTML(v)}</span><span class="caption"><span class="vt"><span class="vt-in">${v.title}</span></span><small>${[v.date, v.dur].filter(Boolean).join(' · ')}</small></span>`;
     const pick = snd => { if (b.classList.contains('is-sel')) return; markSel(b);
-      selTitle.textContent = v.title; selMeta.textContent = ['YouTube', v.date, v.dur].filter(Boolean).join(' · ');
+      setSel(v.title); selMeta.textContent = ['YouTube', v.date, v.dur].filter(Boolean).join(' · ');
       if (snd) tone([1320], .05, .02); };
     b.addEventListener('mouseenter', () => pick(true));
-    b.addEventListener('focus', () => pick(false));
+    b._pick = () => pick(false);
+    b.addEventListener('focus', b._pick);
     b.addEventListener('click', () => playTape(b, v));
     grid.appendChild(b);
   });
@@ -1601,10 +1622,12 @@ lb.addEventListener('click',e=>{ if(e.target===lb) closeLB(); });
 function selectMail(){const r=document.createRange();r.selectNodeContents(document.getElementById('mail'));const s=getSelection();s.removeAllRanges();s.addRange(r)}
 
 /* ---------- teclado y enlaces ---------- */
-function moveVert(i,dir){
-  const r0=tiles[i].getBoundingClientRect(); let best=i,bd=1e9;
-  order.forEach(k=>{const r=tiles[k].getBoundingClientRect(); const dy=(r.top-r0.top)*dir;
-    if(dy>5){const d=dy*1000+Math.abs(r.left-r0.left); if(d<bd){bd=d;best=k}}});
+/* las flechas recorren todos los cuadros visibles: juegos, arte y cintas de vídeo */
+const navTiles=()=>[...document.querySelectorAll('.group:not([hidden]) .tile')];
+function moveVert(list,cur,dir){
+  const r0=cur.getBoundingClientRect(); let best=cur,bd=1e9;
+  list.forEach(t=>{const r=t.getBoundingClientRect(); const dy=(r.top-r0.top)*dir;
+    if(dy>5){const d=dy*1000+Math.abs(r.left-r0.left); if(d<bd){bd=d;best=t}}});
   return best;
 }
 document.addEventListener('keydown',e=>{
@@ -1617,12 +1640,14 @@ document.addEventListener('keydown',e=>{
   }
   if(['ArrowRight','ArrowLeft','ArrowUp','ArrowDown'].includes(e.key)){
     e.preventDefault();
-    let p=Math.max(0,order.indexOf(sel)); let i=order[p];
-    if(sel<0) i=order[0];
-    else if(e.key==='ArrowRight') i=order[(p+1)%order.length];
-    else if(e.key==='ArrowLeft') i=order[(p-1+order.length)%order.length];
-    else i=moveVert(sel,e.key==='ArrowDown'?1:-1);
-    select(i,{focus:true});
+    const list=navTiles(), n=list.length; if(!n) return;
+    const cur=document.querySelector('.tile.is-sel'), p=list.indexOf(cur); let t;
+    if(p<0) t=list[0];
+    else if(e.key==='ArrowRight') t=list[(p+1)%n];
+    else if(e.key==='ArrowLeft') t=list[(p-1+n)%n];
+    else t=moveVert(list,cur,e.key==='ArrowDown'?1:-1);
+    if(t!==cur) tone([1320],.05,.02);
+    t.focus(); t._pick?.();
   } else if(e.key==='Enter' && e.target===document.body && sel>=0){ openItem(sel,true); }
 });
 function fromHash(){
