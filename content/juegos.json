@@ -856,7 +856,7 @@
   },
   {
     "titulo": "Light on Time",
-    "anio": "",
+    "anio": "2023",
     "genero": "Plataformas · Game jam de 48 h",
     "motor": "Unity",
     "estudio": "Equipo de 3 personas",
@@ -902,7 +902,7 @@
       }
     ],
     "herramientas": [
-      "Blender",
+      "Maya",
       "Unity"
     ],
     "enlaces": [
