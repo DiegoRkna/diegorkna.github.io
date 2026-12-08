@@ -1452,8 +1452,10 @@ function render(i){
     // ficha del juego: banner con el color del disco, tráiler, tiendas, mi trabajo, premios/críticas y enlaces
     let sn=0;
     const H=(t)=>`<h4 class="g-h"><span>${t}</span><i></i><em>// ${n2(++sn)}</em></h4>`;
-    const meta=[['Estudio',it.studio],['Publisher',it.publisher],['Plataformas',it.platforms],['Género',it.genre]].filter(([,v])=>v);
-    const kick=[it.year,it.engine].filter(Boolean).join(' // ');
+    // proyectos: sin «Mi rol» (son trabajos propios); los que no tienen proceso (modelos y similares) solo llevan el título y las capturas
+    const PJ=it.kind==='project', simple=PJ&&!it.process;
+    const meta=simple?[]:[['Estudio',it.studio],['Publisher',it.publisher],['Plataformas',it.platforms],['Género',it.genre]].filter(([,v])=>v);
+    const kick=simple?'':[it.year,it.engine].filter(Boolean).join(' // ');
     panel.innerHTML = bar + `<article class="g-sheet" style="--cc:${it.cc||it.b}">
       <header class="g-ban${it.ccLight?' light':''}">
         <span class="g-str" aria-hidden="true"></span>
@@ -1462,13 +1464,13 @@ function render(i){
         ${meta.length?`<dl class="g-meta">${meta.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`:''}
       </header>
       ${it.video?`<div class="g-block">${trailer(it)}</div>`:''}
-      ${it.blurb?`<p class="g-lead">${xpHL(it.blurb)}</p>`:''}
+      ${it.blurb&&!simple?`<p class="g-lead">${xpHL(it.blurb)}</p>`:''}
       ${buy.length?`<div class="g-block g-buy">${linksHTML(buy)}</div>`:''}
-      <section class="g-block">${H('Mi rol en el proyecto')}
+      ${PJ?'':`<section class="g-block">${H('Mi rol en el proyecto')}
         ${it.role?`<strong class="g-role${it.ccLight?' light':''}">${it.role}</strong>`:`<span class="tag todo">Por completar</span>`}
         ${it.did?`<ul class="did">${it.did.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}
         ${it.tools?`<div class="sec"><span class="lbl">Herramientas</span>${chips(it.tools)}</div>`:''}
-      </section>
+      </section>`}
       ${(()=>{const Pr=()=>it.process?`<section class="g-block">${H('El proceso')}<div class="g-proc">${it.process.map((x,k)=>`<div class="g-step">
         ${x.im?`<button type="button" class="g-step-im" data-act="view" data-src="${x.im}" data-t="${(x.cap||x.t).replace(/"/g,'')}"><img src="${x.im}" alt="${x.cap||x.t}" loading="lazy" decoding="async"></button>`:''}
         <div class="g-step-tx"><span class="g-step-n">${n2(k+1)}</span><h5>${x.t}</h5><p>${x.txt}</p>${x.cap?`<small>${x.cap}</small>`:''}
@@ -1477,7 +1479,7 @@ function render(i){
         <div class="g-tfg-tx"><span class="g-kick">PDF${it.research.pages?' · '+it.research.pages:''}</span><h5>${it.research.t}</h5>${it.research.sub?`<small>${it.research.sub}</small>`:''}
         ${it.research.txt?`<p>${it.research.txt}</p>`:''}
         ${it.research.pts.length?`<ul class="g-tfg-pts">${it.research.pts.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}
-        ${it.research.pdf?`<div class="actions"><a class="btn g-tfg-btn" href="${it.research.pdf}" target="_blank" rel="noopener">Leer el TFG (PDF) ↗</a></div>`:''}</div></div></section>`:'', G=()=>it.gallery?`<section class="g-block">${H('Arte del proyecto')}${gallery(it.gallery)}</section>`:'', S=()=>(it.sprites?`<section class="g-block">${H('Sprites y animaciones')}<div class="g-spr">${it.sprites.map(g=>`<div class="g-spr-grp">
+        ${it.research.pdf?`<div class="actions"><a class="btn g-tfg-btn" href="${it.research.pdf}" target="_blank" rel="noopener">Leer el TFG (PDF) ↗</a></div>`:''}</div></div></section>`:'', G=()=>it.gallery?`<section class="g-block">${simple?'':H('Arte del proyecto')}${gallery(it.gallery)}</section>`:'', S=()=>(it.sprites?`<section class="g-block">${H('Sprites y animaciones')}<div class="g-spr">${it.sprites.map(g=>`<div class="g-spr-grp">
         <div class="g-spr-hd"><h5>${g.t}</h5>${g.txt?`<p>${g.txt}</p>`:''}</div>
         <div class="g-spr-grid${g.wide?' wide':''}">${g.items.map(x=>`<button type="button" class="g-spr-it" data-act="view" data-src="${x.im}" data-t="${(g.t+' · '+x.t).replace(/"/g,'')}"><span class="g-spr-im"><img src="${x.im}" alt="${x.t}" loading="lazy" decoding="async"></span><small>${x.t}</small></button>`).join('')}</div></div>`).join('')}</div></section>`:'');
         return it.sprites ? S()+G()+Pr()+R() : Pr()+R()+G(); })()}
