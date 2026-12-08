@@ -155,6 +155,63 @@ content:
         label: Qué hice
         type: string
         list: true
+      - name: proceso
+        label: El proceso (bloques con imagen)
+        type: object
+        description: Bloques que explican tu trabajo paso a paso. Opcional.
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{titulo}"
+        fields:
+          - name: titulo
+            label: Título
+            type: string
+          - name: texto
+            label: Texto
+            type: text
+          - name: imagen
+            label: Imagen
+            type: image
+            options: { media: imagenes }
+          - name: pie
+            label: Pie de imagen
+            type: string
+          - name: enlace
+            label: Enlace (opcional)
+            type: string
+          - name: textoEnlace
+            label: Texto del botón del enlace
+            type: string
+      - name: investigacion
+        label: Investigación (TFG u otro documento)
+        type: object
+        description: Sección con un PDF. Déjala vacía si el juego no tiene.
+        fields:
+          - name: titulo
+            label: Título
+            type: string
+          - name: subtitulo
+            label: Subtítulo
+            type: string
+          - name: paginas
+            label: Etiqueta (junto a PDF)
+            type: string
+          - name: texto
+            label: Resumen
+            type: text
+          - name: puntos
+            label: Datos destacados
+            type: string
+            list: true
+          - name: imagen
+            label: Imagen
+            type: image
+            options: { media: imagenes }
+          - name: pdf
+            label: Archivo PDF
+            type: file
+            options: { media: documentos, categories: [document] }
       - name: galeria
         label: Arte del proyecto (galería)
         type: object

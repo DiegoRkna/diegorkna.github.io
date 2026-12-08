@@ -3,90 +3,348 @@
     "titulo": "Denshattack!",
     "anio": "2026",
     "genero": "Plataformas 3D con trenes",
-    "motor": "",
+    "motor": "Unreal Engine 5",
     "estudio": "Undercoders",
     "publisher": "Fireshine Games",
     "plataformas": "PC, PS5, Xbox Series X|S, Nintendo Switch 2",
-    "colores": { "principal": "#ff7a45", "secundario": "#e8414f" },
+    "colores": {
+      "principal": "#ff7a45",
+      "secundario": "#e8414f"
+    },
     "colorCaja": "#fbe21c",
     "desarrollador": "Undercoders",
-    "cuadro": { "fondo": "img/t-dn-bg3.jpg", "logo": "img/t-dn-logo.png", "tamanoLogo": 82, "posicionLogo": "centro", "oscurecer": 18 },
+    "cuadro": {
+      "fondo": "img/t-dn-bg3.jpg",
+      "logo": "img/t-dn-logo.png",
+      "tamanoLogo": 82,
+      "posicionLogo": "centro",
+      "oscurecer": 18
+    },
     "imagenDisco": "img/dn-keyart.jpg",
     "disco": "img/disco-denshattack.webp",
     "manual": "img/manual-denshattack.webp",
-    "trailer": { "url": "https://www.youtube.com/watch?v=1MUuSW4g0Bc", "titulo": "Release Date Trailer", "miniatura": "img/yt-1MUuSW4g0Bc.jpg" },
+    "trailer": {
+      "url": "https://www.youtube.com/watch?v=1MUuSW4g0Bc",
+      "titulo": "Release Date Trailer",
+      "miniatura": "img/yt-1MUuSW4g0Bc.jpg"
+    },
     "descripcion": "Haz trucos, flips y grinds con tu tren, derrota bandas rivales y enfréntate a una turbia megacorporación, mediante habilidad, velocidad y estilo. Reclama las vías en un trepidante viaje fuera de control por una colorida distopía japonesa.",
     "papel": "Artista 3D y Environment Artist",
-    "queHice": ["Blockout de escenarios", "Dressing de entornos", "Modelado 3D de elementos de escenario"],
+    "queHice": [
+      "Blockout de escenarios",
+      "Dressing de entornos",
+      "Modelado 3D de elementos de escenario"
+    ],
     "galeria": [
-      { "archivo": "img/dn-ss-1.jpg", "titulo": "Captura del juego (Steam)", "enlace": "" },
-      { "archivo": "img/dn-ss-2.jpg", "titulo": "Captura del juego (Steam)", "enlace": "" },
-      { "archivo": "img/dn-ss-3.jpg", "titulo": "Captura del juego (Steam)", "enlace": "" },
-      { "archivo": "img/dn-ss-4.jpg", "titulo": "Captura del juego (Steam)", "enlace": "" },
-      { "archivo": "img/dn-ss-5.jpg", "titulo": "Captura del juego (Steam)", "enlace": "" },
-      { "archivo": "img/dn-ss-6.jpg", "titulo": "Captura del juego (Steam)", "enlace": "" }
+      {
+        "archivo": "img/dn-ss-1.jpg",
+        "titulo": "Captura del juego (Steam)",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/dn-ss-2.jpg",
+        "titulo": "Captura del juego (Steam)",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/dn-ss-3.jpg",
+        "titulo": "Captura del juego (Steam)",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/dn-ss-4.jpg",
+        "titulo": "Captura del juego (Steam)",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/dn-ss-5.jpg",
+        "titulo": "Captura del juego (Steam)",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/dn-ss-6.jpg",
+        "titulo": "Captura del juego (Steam)",
+        "enlace": ""
+      }
     ],
     "premios": [
-      { "resultado": "Ganador", "evento": "PANAX Indie Game Awards 2026", "categoria": "Best Sound and Music", "icono": "img/aw-panax.png" },
-      { "resultado": "Ganador", "evento": "Premios Areajugones 2026", "categoria": "Mejor juego español", "icono": "img/aw-areajugones.png" },
-      { "resultado": "Ganador", "evento": "Premios 3DJuegos 2026", "categoria": "Mejor juego español", "icono": "img/aw-3djuegos.png" },
-      { "resultado": "Nominado", "evento": "The Game Awards 2026", "categoria": "Best Independent Game", "icono": "img/aw-tga.png" },
-      { "resultado": "Nominado", "evento": "Golden Joystick Awards 2026", "categoria": "Best Indie Game", "icono": "img/aw-gj.png" },
-      { "resultado": "4 nominaciones", "evento": "gamescom award 2026", "categoria": "Best Audio · Best Gameplay · Most Entertaining · Best Nintendo Switch 2 Game", "icono": "img/aw-gamescom.png" },
-      { "resultado": "Nominado", "evento": "PANAX Indie Game Awards 2026", "categoria": "Game of the Year · Best Visual Style", "icono": "img/aw-panax.png" }
+      {
+        "resultado": "Ganador",
+        "evento": "PANAX Indie Game Awards 2026",
+        "categoria": "Best Sound and Music",
+        "icono": "img/aw-panax.png"
+      },
+      {
+        "resultado": "Ganador",
+        "evento": "Premios Areajugones 2026",
+        "categoria": "Mejor juego español",
+        "icono": "img/aw-areajugones.png"
+      },
+      {
+        "resultado": "Ganador",
+        "evento": "Premios 3DJuegos 2026",
+        "categoria": "Mejor juego español",
+        "icono": "img/aw-3djuegos.png"
+      },
+      {
+        "resultado": "Nominado",
+        "evento": "The Game Awards 2026",
+        "categoria": "Best Independent Game",
+        "icono": "img/aw-tga.png"
+      },
+      {
+        "resultado": "Nominado",
+        "evento": "Golden Joystick Awards 2026",
+        "categoria": "Best Indie Game",
+        "icono": "img/aw-gj.png"
+      },
+      {
+        "resultado": "4 nominaciones",
+        "evento": "gamescom award 2026",
+        "categoria": "Best Audio · Best Gameplay · Most Entertaining · Best Nintendo Switch 2 Game",
+        "icono": "img/aw-gamescom.png"
+      },
+      {
+        "resultado": "Nominado",
+        "evento": "PANAX Indie Game Awards 2026",
+        "categoria": "Game of the Year · Best Visual Style",
+        "icono": "img/aw-panax.png"
+      }
     ],
     "notas": [
-      { "fuente": "Metacritic", "tipo": "metacritic", "valor": "88", "detalle": "48 críticas · «Generally Favorable»", "enlace": "https://www.metacritic.com/game/denshattack/" },
-      { "fuente": "Metacritic · usuarios", "tipo": "metacritic-usuarios", "valor": "8.4", "detalle": "223 valoraciones", "enlace": "https://www.metacritic.com/game/denshattack/" },
-      { "fuente": "OpenCritic", "tipo": "opencritic", "valor": "87", "detalle": "96 % de la crítica lo recomienda · 143 críticas", "enlace": "https://opencritic.com/game/20193/denshattack-" },
-      { "fuente": "Steam", "tipo": "steam", "valor": "98 %", "detalle": "Extremadamente positivas · 4.736 reseñas en total", "enlace": "https://store.steampowered.com/app/2524850/Denshattack/" }
+      {
+        "fuente": "Metacritic",
+        "tipo": "metacritic",
+        "valor": "88",
+        "detalle": "48 críticas · «Generally Favorable»",
+        "enlace": "https://www.metacritic.com/game/denshattack/"
+      },
+      {
+        "fuente": "Metacritic · usuarios",
+        "tipo": "metacritic-usuarios",
+        "valor": "8.4",
+        "detalle": "223 valoraciones",
+        "enlace": "https://www.metacritic.com/game/denshattack/"
+      },
+      {
+        "fuente": "OpenCritic",
+        "tipo": "opencritic",
+        "valor": "87",
+        "detalle": "96 % de la crítica lo recomienda · 143 críticas",
+        "enlace": "https://opencritic.com/game/20193/denshattack-"
+      },
+      {
+        "fuente": "Steam",
+        "tipo": "steam",
+        "valor": "98 %",
+        "detalle": "Extremadamente positivas · 4.736 reseñas en total",
+        "enlace": "https://store.steampowered.com/app/2524850/Denshattack/"
+      }
     ],
     "herramientas": [],
     "enlaces": [
-      { "texto": "Comprar en Steam", "url": "https://store.steampowered.com/app/2524850/Denshattack/?l=spanish" },
-      { "texto": "Nintendo Switch 2", "url": "https://www.nintendo.com/es-es/Juegos/Juegos-de-Nintendo-Switch-2/Denshattack--3037822.html" },
-      { "texto": "PlayStation", "url": "https://www.playstation.com/es-es/games/denshattack/" },
-      { "texto": "Xbox", "url": "https://www.xbox.com/es-ES/games/store/denshattack/9n18l56xhk8z" },
-      { "texto": "Página de Undercoders", "url": "https://www.undercoders.com/game/denshattack/" },
-      { "texto": "Página de Fireshine", "url": "https://fireshinegames.co.uk/featured/denshattack/" }
+      {
+        "texto": "Comprar en Steam",
+        "url": "https://store.steampowered.com/app/2524850/Denshattack/?l=spanish"
+      },
+      {
+        "texto": "Nintendo Switch 2",
+        "url": "https://www.nintendo.com/es-es/Juegos/Juegos-de-Nintendo-Switch-2/Denshattack--3037822.html"
+      },
+      {
+        "texto": "PlayStation",
+        "url": "https://www.playstation.com/es-es/games/denshattack/"
+      },
+      {
+        "texto": "Xbox",
+        "url": "https://www.xbox.com/es-ES/games/store/denshattack/9n18l56xhk8z"
+      },
+      {
+        "texto": "Página de Undercoders",
+        "url": "https://www.undercoders.com/game/denshattack/"
+      },
+      {
+        "texto": "Página de Fireshine",
+        "url": "https://fireshinegames.co.uk/featured/denshattack/"
+      }
     ]
   },
   {
     "titulo": "Catography",
-    "anio": "",
+    "anio": "2023",
     "genero": "Plataformas collectathon 3D",
     "motor": "Unity",
     "estudio": "KoalaInABox y equipo",
     "publisher": "",
     "plataformas": "",
-    "colores": { "principal": "#7fd3f2", "secundario": "#3aa4dc" },
+    "colores": {
+      "principal": "#7fd3f2",
+      "secundario": "#3aa4dc"
+    },
     "colorCaja": "#5b9df8",
     "desarrollador": "Koala in a Box",
-    "cuadro": { "fondo": "img/t-cat-bg3.jpg", "logo": "img/t-cat-logo2.png", "tamanoLogo": 84, "posicionLogo": "arriba", "oscurecer": 0 },
+    "cuadro": {
+      "fondo": "img/t-cat-bg3.jpg",
+      "logo": "img/t-cat-logo2.png",
+      "tamanoLogo": 84,
+      "posicionLogo": "arriba",
+      "oscurecer": 0
+    },
     "imagenDisco": "img/itch-catography.png",
     "disco": "img/disco-catography.webp",
     "manual": "img/manual-catography.webp",
-    "trailer": { "url": "https://www.youtube.com/watch?v=eafZiLuyh6w", "titulo": "Tráiler de itch.io", "miniatura": "img/yt-eafZiLuyh6w.jpg" },
+    "trailer": {
+      "url": "https://www.youtube.com/watch?v=eafZiLuyh6w",
+      "titulo": "Tráiler de itch.io",
+      "miniatura": "img/yt-eafZiLuyh6w.jpg"
+    },
     "descripcion": "Catography es un plataformas 3D collectathon de estética tierna y acogedora, ¡lleno de gatitos! Tu objetivo principal es explorar y cartografiar la isla que acabas de descubrir. Recoge ovillos morados y dorados y ayuda a los habitantes de la isla Arcadia.",
-    "papel": "Artista generalista: concept, modelado 3D, texturizado, rigging y animación",
-    "queHice": ["Concept art de Tofu, el protagonista", "Modelado, texturizado, rig y animación de Tofu", "Animaciones de los gatos NPC de la isla"],
+    "papel": "Artista generalista: Concept, Modelado 3D, Texturizado, Rigging y Animación",
+    "queHice": [
+      "Definición del estilo visual cozy: paleta pastel, outline y shader toon en Unity",
+      "Concept, modelado, texturizado, rig y animación de Tofu, el protagonista",
+      "Los 6 hermanos Belly (NPCs): diseño, modelado, rig y animaciones de personalidad",
+      "Entornos modulares, texturas del terreno y decoración de las 5 zonas de la isla"
+    ],
     "galeria": [
-      { "archivo": "img/as-tofuconcept.jpg", "titulo": "Concept de Tofu", "enlace": "https://www.artstation.com/artwork/g093KZ" },
-      { "archivo": "img/as-tofu3d.jpg", "titulo": "Tofu en 3D", "enlace": "https://www.artstation.com/artwork/39wQEA" },
-      { "archivo": "img/as-npcs.jpg", "titulo": "Animaciones de NPCs", "enlace": "https://www.artstation.com/artwork/5vRdJO" },
-      { "archivo": "img/cat-logo.png", "titulo": "Logo provisional", "enlace": "" }
+      {
+        "archivo": "img/as-tofuconcept.jpg",
+        "titulo": "Concept de Tofu",
+        "enlace": "https://www.artstation.com/artwork/g093KZ"
+      },
+      {
+        "archivo": "img/as-tofu3d.jpg",
+        "titulo": "Tofu en 3D",
+        "enlace": "https://www.artstation.com/artwork/39wQEA"
+      },
+      {
+        "archivo": "img/as-npcs.jpg",
+        "titulo": "Animaciones de NPCs",
+        "enlace": "https://www.artstation.com/artwork/5vRdJO"
+      },
+      {
+        "archivo": "img/cat-g-poses.jpg",
+        "titulo": "Poses de Tofu (Art Bible)",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/cat-g-siluetas.jpg",
+        "titulo": "Siluetas y thumbnails",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/cat-g-caras.jpg",
+        "titulo": "Expresiones de Tofu",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/cat-g-texturas.jpg",
+        "titulo": "Pruebas de texturas del terreno",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/cat-g-zona1.jpg",
+        "titulo": "Zona 1 · Playa",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/cat-g-zona3.jpg",
+        "titulo": "Zona 3",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/cat-g-zona4.jpg",
+        "titulo": "Zona 4",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/cat-g-zona5.jpg",
+        "titulo": "Zona 5",
+        "enlace": ""
+      }
     ],
     "premios": [
-      { "resultado": "Ganador", "evento": "ENTI-UB Demoday '23", "categoria": "Premio del público 22-23", "icono": "img/aw-enti.png" }
+      {
+        "resultado": "Ganador",
+        "evento": "ENTI-UB Demoday '23",
+        "categoria": "Premio del público 22-23",
+        "icono": "img/aw-enti.png"
+      }
     ],
     "notas": [
-      { "fuente": "itch.io", "tipo": "itch", "valor": "4,9 ★", "detalle": "14 valoraciones", "enlace": "https://koalainabox.itch.io/catography" }
+      {
+        "fuente": "itch.io",
+        "tipo": "itch",
+        "valor": "4,9 ★",
+        "detalle": "14 valoraciones",
+        "enlace": "https://koalainabox.itch.io/catography"
+      }
     ],
-    "herramientas": ["Blender", "Substance Painter", "Photoshop", "Unity"],
+    "herramientas": [
+      "Blender",
+      "Maya",
+      "Substance Painter",
+      "Photoshop",
+      "Unity"
+    ],
     "enlaces": [
-      { "texto": "Jugar en itch.io", "url": "https://koalainabox.itch.io/catography" },
-      { "texto": "Tofu en ArtStation", "url": "https://www.artstation.com/artwork/39wQEA" }
-    ]
+      {
+        "texto": "Jugar en itch.io",
+        "url": "https://koalainabox.itch.io/catography"
+      }
+    ],
+    "proceso": [
+      {
+        "titulo": "Un estilo cozy",
+        "texto": "Catography es el vertical slice de un collectathon en el que llevé todo el arte. Busqué un estilo acogedor: paleta pastel, un outline algo más oscuro que cada modelo, shader stylized lit en Unity y un postproceso con sombras azuladas y luces cálidas. Al pivotar de juego lento a plataformas 3D subí la saturación para que todo se leyera mejor.",
+        "imagen": "img/cat-p-estilo.jpg",
+        "pie": "Captura final in-game"
+      },
+      {
+        "titulo": "De Maw a Tofu",
+        "texto": "La primera versión del protagonista, Maw, era un siamés de tonos tierra con ojos enormes que generaba rechazo en las pruebas. La rediseñé como Tofu: silueta de almohada, orejas redondas, simetría y patitas circulares. Su paleta calicó (blanco, marrón y naranja) salió de votaciones del equipo y externas.",
+        "imagen": "img/cat-p-concept.jpg",
+        "pie": "Concept anotado de la segunda iteración",
+        "enlace": "https://www.artstation.com/artwork/g093KZ",
+        "textoEnlace": "Concept en ArtStation"
+      },
+      {
+        "titulo": "Modelado, rig y animación",
+        "texto": "Modelé a Tofu en Blender por piezas, con la cara hecha a base de planos para cambiar las 6 expresiones dibujadas en Photoshop, y color plano en Substance Painter. El rig lo hice en Maya con smooth skin, y las animaciones (correr, saltar, doble salto, escalar, bucear y planear) pose a pose con squash & stretch. La de escalar pasó por 3 iteraciones.",
+        "imagen": "img/cat-p-rig.jpg",
+        "pie": "Rig de Tofu en Maya",
+        "enlace": "https://www.youtube.com/watch?v=BkzC6UosIaY",
+        "textoEnlace": "Ver animaciones"
+      },
+      {
+        "titulo": "Los hermanos Belly",
+        "texto": "Seis gatos NPC construidos sobre la base de Tofu, cada uno con una personalidad que se lee solo con props y animación: Waffle (playa), Panini (jardinero), Tamale (escalador), Taco (cocinero), Nugget (dormilón) y Cheddar (monje). En las pruebas, casi todos los jugadores identificaron bien cada personalidad.",
+        "imagen": "img/cat-p-belly.png",
+        "pie": "Los gatos de la isla",
+        "enlace": "https://www.artstation.com/artwork/5vRdJO",
+        "textoEnlace": "NPCs en ArtStation"
+      },
+      {
+        "titulo": "Entornos modulares",
+        "texto": "Pasé del terreno de Unity a un sistema modular de piezas de 1, 2, 5 y 10 m con bordes biselados y redondeados, porque las aristas rectas chocaban con unos personajes tan redondos. Hice 6 pruebas de textura del terreno y repartí la isla en 5 zonas, cada una con su paleta y su decoración: árboles, fuente, casas…",
+        "imagen": "img/cat-p-zonas.jpg",
+        "pie": "Mapa de zonas de la isla"
+      }
+    ],
+    "investigacion": {
+      "titulo": "Arte cozy para un collectathon 3D",
+      "subtitulo": "Trabajo de Fin de Grado · ENTI-UB · 2022-2023",
+      "paginas": "Parte individual",
+      "imagen": "img/cat-tfg.jpg",
+      "pdf": "docs/tfg-catography.pdf",
+      "texto": "Mi TFG documenta todo el proceso artístico de Catography: referentes, iteraciones del personaje, pipeline de modelado y animación, entornos y una validación con 55 jugadores para comprobar si el arte transmitía lo que buscábamos.",
+      "puntos": [
+        "Estilo cozy: 4,73 / 5",
+        "Tofu adorable: 4,78 / 5",
+        "Animaciones fluidas: 4,2 / 5",
+        "55 jugadores en las pruebas"
+      ]
+    }
   },
   {
     "titulo": "Chrono Fish",
@@ -96,33 +354,96 @@
     "estudio": "Olympia Studios (4 estudiantes)",
     "publisher": "",
     "plataformas": "",
-    "colores": { "principal": "#ffc94a", "secundario": "#f08a24" },
+    "colores": {
+      "principal": "#ffc94a",
+      "secundario": "#f08a24"
+    },
     "colorCaja": "#5ef3df",
     "desarrollador": "Olympia Studio",
-    "cuadro": { "completo": "img/cuadro-chronofish.webp", "fondo": "img/t-cf-bg.jpg", "logo": "img/t-cf-logo.png", "tamanoLogo": 70, "posicionLogo": "centro", "oscurecer": 0 },
+    "cuadro": {
+      "completo": "img/cuadro-chronofish.webp",
+      "fondo": "img/t-cf-bg.jpg",
+      "logo": "img/t-cf-logo.png",
+      "tamanoLogo": 70,
+      "posicionLogo": "centro",
+      "oscurecer": 0
+    },
     "imagenDisco": "img/itch-chronofish.png",
     "disco": "img/disco-chronofish.webp",
     "manual": "img/manual-chronofish.webp",
-    "trailer": { "url": "https://www.youtube.com/watch?v=g6t-Ix3g1V0", "titulo": "Release Trailer", "miniatura": "img/yt-g6t-Ix3g1V0.jpg" },
+    "trailer": {
+      "url": "https://www.youtube.com/watch?v=g6t-Ix3g1V0",
+      "titulo": "Release Trailer",
+      "miniatura": "img/yt-g6t-Ix3g1V0.jpg"
+    },
     "descripcion": "Chrono Fish es un juego de acción top-down en pixel art. En esta demo llevarás a cabo tu primera misión viajando al pasado, a un templo azteca lleno de trampas y enemigos peligrosos. Tu objetivo principal es derrotar al jefe final del templo: «Kukulkán, la serpiente emplumada».",
     "papel": "Pixel artist y artista general del juego",
-    "queHice": ["Pixel art de personajes, enemigos y escenarios", "Animación de sprites", "Arte general del juego"],
+    "queHice": [
+      "Pixel art de personajes, enemigos y escenarios",
+      "Animación de sprites",
+      "Arte general del juego"
+    ],
     "galeria": [
-      { "archivo": "img/cf-a.gif", "titulo": "Protagonista", "enlace": "https://franky-style.itch.io/chrono-fish" },
-      { "archivo": "img/cf-b.gif", "titulo": "Enemigo tótem", "enlace": "https://franky-style.itch.io/chrono-fish" },
-      { "archivo": "img/cf-c.gif", "titulo": "Enemigo", "enlace": "https://franky-style.itch.io/chrono-fish" },
-      { "archivo": "img/cf-4.png", "titulo": "Jefe: Kukulkán", "enlace": "https://franky-style.itch.io/chrono-fish" },
-      { "archivo": "img/cf-2.png", "titulo": "Sala del templo", "enlace": "https://franky-style.itch.io/chrono-fish" },
-      { "archivo": "img/cf-1.png", "titulo": "Menú principal", "enlace": "https://franky-style.itch.io/chrono-fish" },
-      { "archivo": "img/cf-flyer.jpg", "titulo": "Flyer (frontal)", "enlace": "" },
-      { "archivo": "img/cf-flyer2.jpg", "titulo": "Flyer (trasero)", "enlace": "" }
+      {
+        "archivo": "img/cf-a.gif",
+        "titulo": "Protagonista",
+        "enlace": "https://franky-style.itch.io/chrono-fish"
+      },
+      {
+        "archivo": "img/cf-b.gif",
+        "titulo": "Enemigo tótem",
+        "enlace": "https://franky-style.itch.io/chrono-fish"
+      },
+      {
+        "archivo": "img/cf-c.gif",
+        "titulo": "Enemigo",
+        "enlace": "https://franky-style.itch.io/chrono-fish"
+      },
+      {
+        "archivo": "img/cf-4.png",
+        "titulo": "Jefe: Kukulkán",
+        "enlace": "https://franky-style.itch.io/chrono-fish"
+      },
+      {
+        "archivo": "img/cf-2.png",
+        "titulo": "Sala del templo",
+        "enlace": "https://franky-style.itch.io/chrono-fish"
+      },
+      {
+        "archivo": "img/cf-1.png",
+        "titulo": "Menú principal",
+        "enlace": "https://franky-style.itch.io/chrono-fish"
+      },
+      {
+        "archivo": "img/cf-flyer.jpg",
+        "titulo": "Flyer (frontal)",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/cf-flyer2.jpg",
+        "titulo": "Flyer (trasero)",
+        "enlace": ""
+      }
     ],
     "premios": [],
     "notas": [
-      { "fuente": "itch.io", "tipo": "itch", "valor": "3,5 ★", "detalle": "2 valoraciones", "enlace": "https://franky-style.itch.io/chrono-fish" }
+      {
+        "fuente": "itch.io",
+        "tipo": "itch",
+        "valor": "3,5 ★",
+        "detalle": "2 valoraciones",
+        "enlace": "https://franky-style.itch.io/chrono-fish"
+      }
     ],
-    "herramientas": ["Aseprite"],
-    "enlaces": [ { "texto": "Jugar en itch.io", "url": "https://franky-style.itch.io/chrono-fish" } ]
+    "herramientas": [
+      "Aseprite"
+    ],
+    "enlaces": [
+      {
+        "texto": "Jugar en itch.io",
+        "url": "https://franky-style.itch.io/chrono-fish"
+      }
+    ]
   },
   {
     "titulo": "Untitled Project",
@@ -132,33 +453,89 @@
     "estudio": "Equipo de 4 personas",
     "publisher": "",
     "plataformas": "",
-    "colores": { "principal": "#ff9a3c", "secundario": "#f2661f" },
+    "colores": {
+      "principal": "#ff9a3c",
+      "secundario": "#f2661f"
+    },
     "colorCaja": "#7f4f9f",
     "desarrollador": "Beluga Games",
-    "cuadro": { "completo": "img/cuadro-untitled.webp", "fondo": "img/t-up-bg.jpg", "logo": "img/t-up-logo.png", "tamanoLogo": 66, "posicionLogo": "centro", "oscurecer": 45 },
+    "cuadro": {
+      "completo": "img/cuadro-untitled.webp",
+      "fondo": "img/t-up-bg.jpg",
+      "logo": "img/t-up-logo.png",
+      "tamanoLogo": 66,
+      "posicionLogo": "centro",
+      "oscurecer": 45
+    },
     "imagenDisco": "img/itch-untitled.png",
     "disco": "img/disco-untitled.webp",
     "manual": "img/manual-untitled2.webp",
-    "trailer": { "url": "https://www.youtube.com/watch?v=8kLaOsb12aU", "titulo": "Teaser Trailer", "miniatura": "img/yt-8kLaOsb12aU.jpg" },
+    "trailer": {
+      "url": "https://www.youtube.com/watch?v=8kLaOsb12aU",
+      "titulo": "Teaser Trailer",
+      "miniatura": "img/yt-8kLaOsb12aU.jpg"
+    },
     "descripcion": "Untitled Project es un juego de puzles en primera persona en el que te encuentras dentro de un videojuego sin terminar. Su creador abandonó el desarrollo por la presión de los constantes errores y bugs que aparecían a causa de una corrupción. A lo largo de los niveles irás desbloqueando exploits para resolver puzles y escapar del juego:\n/Physics/ — activa o desactiva las físicas de los objetos.\n/Collisions/ — activa o desactiva las colisiones de los objetos para atravesarlos.\n/Visibility/ — activa o desactiva la visibilidad de los objetos para ver a través de ellos.\n/Animation/ — activa o desactiva la animación de los objetos para pararlos o ponerlos en marcha.",
     "papel": "Artista 3D, VFX, Tech Art y diseño de niveles",
-    "queHice": ["Arte 3D y efectos visuales de la corrupción", "Tech Art y diseño de niveles", "Bocetos de concept art del proyecto"],
+    "queHice": [
+      "Arte 3D y efectos visuales de la corrupción",
+      "Tech Art y diseño de niveles",
+      "Bocetos de concept art del proyecto"
+    ],
     "galeria": [
-      { "archivo": "img/as-doodles.jpg", "titulo": "Bocetos de concept", "enlace": "https://www.artstation.com/artwork/OGBX28" },
-      { "archivo": "img/up-doodle.jpg", "titulo": "Bocetos de personajes", "enlace": "" },
-      { "archivo": "img/up-doodle2.jpg", "titulo": "Bocetos de personajes", "enlace": "" }
+      {
+        "archivo": "img/as-doodles.jpg",
+        "titulo": "Bocetos de concept",
+        "enlace": "https://www.artstation.com/artwork/OGBX28"
+      },
+      {
+        "archivo": "img/up-doodle.jpg",
+        "titulo": "Bocetos de personajes",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/up-doodle2.jpg",
+        "titulo": "Bocetos de personajes",
+        "enlace": ""
+      }
     ],
     "premios": [
-      { "resultado": "Ganador", "evento": "ENTI-UB Demoday '22", "categoria": "Best of 2n CAVJA · mejor juego de 2.º", "icono": "img/aw-enti.png" },
-      { "resultado": "Ganador", "evento": "ENTI-UB Demoday '23 · 10 años", "categoria": "Best of CAVJA · mejor juego de los 10 años del grado", "icono": "img/aw-enti.png" }
+      {
+        "resultado": "Ganador",
+        "evento": "ENTI-UB Demoday '22",
+        "categoria": "Best of 2n CAVJA · mejor juego de 2.º",
+        "icono": "img/aw-enti.png"
+      },
+      {
+        "resultado": "Ganador",
+        "evento": "ENTI-UB Demoday '23 · 10 años",
+        "categoria": "Best of CAVJA · mejor juego de los 10 años del grado",
+        "icono": "img/aw-enti.png"
+      }
     ],
     "notas": [
-      { "fuente": "itch.io", "tipo": "itch", "valor": "4,5 ★", "detalle": "4 valoraciones", "enlace": "https://ramon-matas.itch.io/untitled-project" }
+      {
+        "fuente": "itch.io",
+        "tipo": "itch",
+        "valor": "4,5 ★",
+        "detalle": "4 valoraciones",
+        "enlace": "https://ramon-matas.itch.io/untitled-project"
+      }
     ],
-    "herramientas": ["Unreal Engine", "Blender", "Substance Painter"],
+    "herramientas": [
+      "Unreal Engine",
+      "Blender",
+      "Substance Painter"
+    ],
     "enlaces": [
-      { "texto": "Jugar en itch.io", "url": "https://ramon-matas.itch.io/untitled-project" },
-      { "texto": "Bocetos en ArtStation", "url": "https://www.artstation.com/artwork/OGBX28" }
+      {
+        "texto": "Jugar en itch.io",
+        "url": "https://ramon-matas.itch.io/untitled-project"
+      },
+      {
+        "texto": "Bocetos en ArtStation",
+        "url": "https://www.artstation.com/artwork/OGBX28"
+      }
     ]
   },
   {
@@ -169,24 +546,55 @@
     "estudio": "Equipo de 3 personas",
     "publisher": "",
     "plataformas": "",
-    "colores": { "principal": "#5aa8ff", "secundario": "#2f5fd8" },
+    "colores": {
+      "principal": "#5aa8ff",
+      "secundario": "#2f5fd8"
+    },
     "colorCaja": "#f4455c",
     "desarrollador": "Patè Ibiza",
-    "cuadro": { "completo": "img/cuadro-lightontime.webp", "fondo": "img/t-lot-bg.jpg", "logo": "img/t-lot-logo.png", "tamanoLogo": 62, "posicionLogo": "centro", "oscurecer": 0 },
+    "cuadro": {
+      "completo": "img/cuadro-lightontime.webp",
+      "fondo": "img/t-lot-bg.jpg",
+      "logo": "img/t-lot-logo.png",
+      "tamanoLogo": 62,
+      "posicionLogo": "centro",
+      "oscurecer": 0
+    },
     "imagenDisco": "img/itch-lightontime.png",
     "disco": "img/disco-lightontime.webp",
     "manual": "img/manual-lightontime.webp",
-    "trailer": { "url": "https://www.youtube.com/watch?v=GyDNhcqSBAo", "titulo": "Gameplay de la comunidad", "miniatura": "img/yt-GyDNhcqSBAo.jpg" },
+    "trailer": {
+      "url": "https://www.youtube.com/watch?v=GyDNhcqSBAo",
+      "titulo": "Gameplay de la comunidad",
+      "miniatura": "img/yt-GyDNhcqSBAo.jpg"
+    },
     "descripcion": "Proyecto hecho para una game jam de 48 horas. El tema era «Isla» y creamos un juego sobre un personaje faro que tiene que llegar puntual al trabajo, porque todo está a oscuras hasta que llega a su sitio e ilumina las islas.",
     "papel": "Rigger y animador 3D",
-    "queHice": ["Rig del personaje faro", "Animaciones del protagonista"],
+    "queHice": [
+      "Rig del personaje faro",
+      "Animaciones del protagonista"
+    ],
     "galeria": [],
     "premios": [],
     "notas": [
-      { "fuente": "itch.io", "tipo": "itch", "valor": "5,0 ★", "detalle": "1 valoración", "enlace": "https://rkna.itch.io/light-on-time" }
+      {
+        "fuente": "itch.io",
+        "tipo": "itch",
+        "valor": "5,0 ★",
+        "detalle": "1 valoración",
+        "enlace": "https://rkna.itch.io/light-on-time"
+      }
     ],
-    "herramientas": ["Blender", "Unity"],
-    "enlaces": [ { "texto": "Jugar en itch.io", "url": "https://rkna.itch.io/light-on-time" } ]
+    "herramientas": [
+      "Blender",
+      "Unity"
+    ],
+    "enlaces": [
+      {
+        "texto": "Jugar en itch.io",
+        "url": "https://rkna.itch.io/light-on-time"
+      }
+    ]
   },
   {
     "titulo": "Platform",
@@ -196,21 +604,41 @@
     "estudio": "Proyecto de universidad",
     "publisher": "",
     "plataformas": "",
-    "colores": { "principal": "#c58cff", "secundario": "#8a4fe0" },
+    "colores": {
+      "principal": "#c58cff",
+      "secundario": "#8a4fe0"
+    },
     "colorCaja": "#e9703f",
     "desarrollador": "Diego Requena",
-    "cuadro": { "fondo": "img/t-pl-bg.jpg", "logo": "img/t-pl-logo.png", "tamanoLogo": 80, "posicionLogo": "centro", "oscurecer": 0 },
+    "cuadro": {
+      "fondo": "img/t-pl-bg.jpg",
+      "logo": "img/t-pl-logo.png",
+      "tamanoLogo": 80,
+      "posicionLogo": "centro",
+      "oscurecer": 0
+    },
     "imagenDisco": "img/itch-platform.png",
     "disco": "img/disco-platform.webp",
     "manual": "img/manual-platform.webp",
-    "trailer": { "url": "", "titulo": "", "miniatura": "" },
+    "trailer": {
+      "url": "",
+      "titulo": "",
+      "miniatura": ""
+    },
     "descripcion": "Platform es un juego de puzles corto hecho en una semana para un proyecto de la universidad. El jugador tiene un mando que cambia las propiedades de las plataformas, inspiradas en la saga «Q.U.B.E» de Toxic Games Studios.",
     "papel": "Proyecto individual",
-    "queHice": ["Juego completo hecho en una semana"],
+    "queHice": [
+      "Juego completo hecho en una semana"
+    ],
     "galeria": [],
     "premios": [],
     "notas": [],
     "herramientas": [],
-    "enlaces": [ { "texto": "Jugar en itch.io", "url": "https://rkna.itch.io/platform" } ]
+    "enlaces": [
+      {
+        "texto": "Jugar en itch.io",
+        "url": "https://rkna.itch.io/platform"
+      }
+    ]
   }
 ]
