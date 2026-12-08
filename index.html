@@ -112,22 +112,13 @@ a.ico{text-decoration:none;color:inherit}
 @keyframes vt-roll{0%,18%{transform:translateX(0)}82%,100%{transform:translateX(var(--vt-d))}}
 @media (prefers-reduced-motion:reduce){.vt.scroll .vt-in{animation:none}.tile.vhs-tile .caption .vt,.now h2.vt{text-overflow:ellipsis}}
 
-/* ---------- proyectos: cartuchos de DS (como el dibujo oficial: esquina de abajo a la izquierda en diagonal) ---------- */
-.tile.proj-tile .frame{aspect-ratio:auto;padding:0;background:none;box-shadow:none;border-radius:6px;filter:drop-shadow(0 5px 5px rgba(0,0,0,.3))}
-.tile.proj-tile .frame::after{border-radius:9px}
+/* ---------- proyectos: cartuchos de DS dibujados en SVG con las proporciones del cartucho real ---------- */
+.tile.proj-tile .frame{aspect-ratio:auto;padding:0;background:none;box-shadow:none;border-radius:7%;filter:drop-shadow(0 5px 5px rgba(0,0,0,.3))}
+.tile.proj-tile .frame::after{border-radius:12px}
 .tile.proj-tile .caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.dsc{display:block;position:relative;width:100%;aspect-ratio:1/1.14;container-type:inline-size;border-radius:2.5cqw 2.5cqw 0 0;
-  background:#62656b;box-shadow:inset 0 0 0 2.4cqw #4c4f54,inset 0 0 0 3.4cqw rgba(255,255,255,.14);
-  clip-path:polygon(0 0,100% 0,100% 100%,12% 100%,0 89.5%)}
-/* línea del borde también en la diagonal */
-.dsc::before{content:"";position:absolute;left:0;bottom:0;width:12%;height:10.5%;background:linear-gradient(to top right,transparent calc(50% - 1.4cqw),#4c4f54 calc(50% - 1.4cqw) calc(50% + 1.2cqw),transparent calc(50% + 1.2cqw))}
-.ds-label{position:absolute;left:8%;right:8%;top:6%;bottom:13%;display:flex;flex-direction:column;border-radius:1cqw;overflow:hidden;background:#fbfbf9}
-.ds-top{flex:none;display:flex;align-items:baseline;justify-content:center;gap:1.6cqw;padding:3cqw 0 2.6cqw;color:#1d1e22;
-  font:700 5.6cqw/1 var(--f-tech,var(--f-display));letter-spacing:.12em;text-transform:uppercase}
-.ds-top b{font:900 7.6cqw/1 var(--f-title);font-stretch:125%;font-style:italic;letter-spacing:-.02em}
-.ds-art{flex:1;min-height:0;margin:0 3cqw 3cqw;border-radius:.6cqw;background:#cfd1d4 center/cover no-repeat}
-/* flecha de inserción abajo */
-.ds-arrow{position:absolute;left:50%;bottom:4.2%;width:9cqw;height:5cqw;margin-left:-4.5cqw;background:#2c2e32;clip-path:polygon(0 0,100% 0,50% 100%)}
+.dsc{display:block;width:100%;height:auto}
+.dsc .ds-t{font:700 30px var(--f-tech,var(--f-display));letter-spacing:.08em}
+.dsc .ds-t tspan{font:900 italic 40px var(--f-title);font-stretch:125%;letter-spacing:-.02em}
 .grid.proj-grid{grid-template-columns:repeat(auto-fill,minmax(80px,96px));justify-content:start}
 
 /* reproductor tipo televisor */
@@ -1041,7 +1032,16 @@ ITEMS.forEach((it,i)=>{
   if(it.kind==='project'){
     // cartucho de DS: plástico gris, pegatina blanca con la franja «Project RK» y la imagen del proyecto
     b.className='tile proj-tile';
-    b.innerHTML=`<span class="frame"><span class="dsc"><span class="ds-label"><span class="ds-top">Project<b>RK</b></span><span class="ds-art" style="background-image:url(${it.img})"></span></span><span class="ds-arrow"></span></span></span><span class="caption">${it.title}</span>`;
+    const cid='dsclip'+i;
+    b.innerHTML=`<span class="frame"><svg class="dsc" viewBox="0 0 381 420" aria-hidden="true">
+      <path d="M30 4H351Q377 4 377 30V390Q377 416 351 416H84Q4 416 4 336V30Q4 4 30 4Z" fill="#6d6e71" stroke="#4b4c4e" stroke-width="8"/>
+      <rect x="40" y="28" width="296" height="318" rx="12" fill="#fff" stroke="#4b4c4e" stroke-width="4"/>
+      <clipPath id="${cid}"><path d="M42 90H140L150 81H228L238 90H334V300H42Z"/></clipPath>
+      <path d="M42 90H140L150 81H228L238 90H334V300H42Z" fill="#bcbdc0"/>
+      <image href="${it.img}" x="42" y="81" width="292" height="219" preserveAspectRatio="xMidYMid slice" clip-path="url(#${cid})"/>
+      <path d="M42 90H140L150 81H228L238 90H334V300H42Z" fill="none" stroke="#4b4c4e" stroke-width="3"/>
+      <text class="ds-t" x="188" y="66" text-anchor="middle" fill="#1d1e22">PROJECT <tspan>RK</tspan></text>
+      <path d="M155 357H222L188.5 380Z" fill="#3d3e40"/></svg></span><span class="caption">${it.title}</span>`;
     document.getElementById('grid-project').appendChild(b); tiles[i]=b; return;
   }
   it.caseInner=`<span class="cs-top"><span class="cs-t">${it.title}</span><i></i></span>`
