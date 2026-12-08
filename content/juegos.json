@@ -494,17 +494,17 @@
       },
       {
         "archivo": "img/cf-g-sala.jpg",
-        "titulo": "Gameplay · sala de enemigos",
+        "titulo": "Gameplay",
         "enlace": ""
       },
       {
         "archivo": "img/cf-g-checkpoint.jpg",
-        "titulo": "Gameplay · checkpoint",
+        "titulo": "Gameplay",
         "enlace": ""
       },
       {
         "archivo": "img/cf-g-jefe.jpg",
-        "titulo": "Gameplay · Kukulkán",
+        "titulo": "Gameplay",
         "enlace": ""
       },
       {
@@ -1049,7 +1049,48 @@
     "queHice": [
       "Juego completo hecho en una semana"
     ],
-    "galeria": [],
+    "galeria": [
+      {
+        "archivo": "img/pl-g-1.jpg",
+        "titulo": "Gameplay",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/pl-g-2.jpg",
+        "titulo": "Gameplay",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/pl-g-3.jpg",
+        "titulo": "Gameplay",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/pl-g-4.jpg",
+        "titulo": "Gameplay",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/pl-g-5.jpg",
+        "titulo": "Gameplay",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/pl-g-6.jpg",
+        "titulo": "Gameplay",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/pl-g-7.jpg",
+        "titulo": "Gameplay",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/pl-g-8.jpg",
+        "titulo": "Gameplay",
+        "enlace": ""
+      }
+    ],
     "premios": [],
     "notas": [],
     "herramientas": [],
