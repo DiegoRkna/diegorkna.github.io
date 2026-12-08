@@ -195,7 +195,7 @@
     "manual": "img/manual-catography.webp",
     "trailer": {
       "url": "https://www.youtube.com/watch?v=eafZiLuyh6w",
-      "titulo": "Tráiler de itch.io",
+      "titulo": "Tráiler del juego",
       "miniatura": "img/yt-eafZiLuyh6w.jpg"
     },
     "descripcion": "Catography es un plataformas 3D collectathon de estética tierna y acogedora, ¡lleno de gatitos! Tu objetivo principal es explorar y cartografiar la isla que acabas de descubrir. Recoge ovillos morados y dorados y ayuda a los habitantes de la isla Arcadia.",
@@ -204,7 +204,8 @@
       "Definición del estilo visual cozy: paleta pastel, outline y shader toon en Unity",
       "Concept, modelado, texturizado, rig y animación de Tofu, el protagonista",
       "Los 6 hermanos Belly (NPCs): diseño, modelado, rig y animaciones de personalidad",
-      "Entornos modulares, texturas del terreno y decoración de las 5 zonas de la isla"
+      "Entornos modulares, texturas del terreno y decoración de las 5 zonas de la isla",
+      "Montaje y edición del tráiler del juego"
     ],
     "galeria": [
       {
@@ -301,6 +302,11 @@
         "archivo": "img/cat-g-itch.jpg",
         "titulo": "En Fresh Games de itch.io",
         "enlace": ""
+      },
+      {
+        "archivo": "img/cat-g-iba.jpg",
+        "titulo": "Nominación a los Indie Burger Awards",
+        "enlace": ""
       }
     ],
     "premios": [
@@ -309,6 +315,18 @@
         "evento": "ENTI-UB Demoday '23",
         "categoria": "Premio del público 22-23",
         "icono": "img/aw-enti.png"
+      },
+      {
+        "resultado": "Nominado",
+        "evento": "BIG Conference 2023 · Bilbao",
+        "categoria": "BIG Contest",
+        "icono": ""
+      },
+      {
+        "resultado": "Nominado",
+        "evento": "Indie Burger Awards",
+        "categoria": "",
+        "icono": ""
       }
     ],
     "notas": [
@@ -375,6 +393,14 @@
         "texto": "Junto a los diseñadores de gameplay, pasamos del terreno de Unity a un sistema modular de piezas de 1, 2, 5 y 10 m con bordes biselados y redondeados, porque las aristas rectas chocaban con unos personajes tan redondos. Probamos 6 texturas de terreno y repartimos la isla en 5 zonas, cada una con su paleta y su decoración: árboles, fuente, casas…",
         "imagen": "img/cat-p-zonas.jpg",
         "pie": "Mapa de zonas de la isla"
+      },
+      {
+        "titulo": "El tráiler y su repercusión",
+        "texto": "El tráiler del juego también lo hice yo. Lo publicamos en mayo de 2023 y Wholesome Games lo compartió por su cuenta, sin que habláramos con ellos, lo que nos dio mucha más visibilidad en redes. Más adelante llevamos el juego a la BIG Conference de Bilbao (diciembre de 2023), donde estuvimos nominados en sus premios, y también nos nominaron a los Indie Burger Awards.",
+        "imagen": "img/cat-g-iba.jpg",
+        "pie": "Agradecimiento por la nominación a los Indie Burger Awards",
+        "enlace": "https://www.youtube.com/watch?v=eafZiLuyh6w",
+        "textoEnlace": "Ver el tráiler"
       },
       {
         "titulo": "Promoción en eventos",
