@@ -320,13 +320,13 @@
         "resultado": "Nominado",
         "evento": "Titanium Awards 2023 · Bilbao",
         "categoria": "Best Student Game",
-        "icono": ""
+        "icono": "img/aw-big.png"
       },
       {
         "resultado": "Nominado",
         "evento": "Indie Burger Awards 2023",
         "categoria": "Hidden Gem Award",
-        "icono": ""
+        "icono": "img/aw-burger.png"
       }
     ],
     "notas": [
