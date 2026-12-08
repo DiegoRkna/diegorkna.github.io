@@ -1454,7 +1454,7 @@ function render(i){
     const H=(t)=>`<h4 class="g-h"><span>${t}</span><i></i><em>// ${n2(++sn)}</em></h4>`;
     // proyectos: sin «Mi rol» (son trabajos propios); los que no tienen proceso (modelos y similares) solo llevan el título y las capturas
     const PJ=it.kind==='project', simple=PJ&&!it.process;
-    const meta=simple?[]:[['Estudio',it.studio],['Publisher',it.publisher],['Plataformas',it.platforms],['Género',it.genre]].filter(([,v])=>v);
+    const meta=PJ?[]:[['Estudio',it.studio],['Publisher',it.publisher],['Plataformas',it.platforms],['Género',it.genre]].filter(([,v])=>v);
     const kick=simple?'':[it.year,it.engine].filter(Boolean).join(' // ');
     panel.innerHTML = bar + `<article class="g-sheet" style="--cc:${it.cc||it.b}">
       <header class="g-ban${it.ccLight?' light':''}">
