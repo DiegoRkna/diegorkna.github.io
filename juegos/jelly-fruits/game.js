@@ -219,8 +219,45 @@ const Sound = {
   },
   merge(tier) { const b = 300 + tier * 70; this.tone(b, b * 2.2, 0.13, 'sine', 0.22); this.tone(b * 1.5, b * 3, 0.1, 'triangle', 0.08, 0.05); },
   big() { [523, 659, 784, 1046].forEach((f, i) => this.tone(f, f * 1.02, 0.25, 'triangle', 0.15, i * 0.08)); },
-  comboUp(m) { const f = 500 + m * 90; this.tone(f, f * 1.5, 0.12, 'triangle', 0.1, 0.04); },
-  combo(m) { [0, 4, 7, 12].slice(0, 2 + Math.min(m, 2)).forEach((st, i) => { const f = 523 * Math.pow(2, st / 12); this.tone(f, f, 0.2, 'triangle', 0.14, i * 0.07); }); },
+  // Ruido filtrado (barridos "fiuuu" y platillos), con un buffer de ruido reutilizable
+  noise(dur, f0, f1, vol, delay = 0, q = 1.2) {
+    if (!this.on || !this.ctx) return;
+    const c = this.ctx, t = c.currentTime + delay;
+    if (!this.noiseBuf) {
+      this.noiseBuf = c.createBuffer(1, c.sampleRate, c.sampleRate);
+      const d = this.noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    const src = c.createBufferSource(), bp = c.createBiquadFilter(), g = c.createGain();
+    src.buffer = this.noiseBuf; src.loop = true;
+    bp.type = 'bandpass'; bp.Q.value = q;
+    bp.frequency.setValueAtTime(f0, t); bp.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + dur * 0.3); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(bp).connect(g).connect(this.out());
+    src.start(t); src.stop(t + dur + 0.05);
+  },
+  // destellos agudos tipo "tilín"
+  sparkle(n, delay = 0) { for (let i = 0; i < n; i++) { const f = rand(1900, 3400); this.tone(f, f * 1.08, 0.09, 'sine', 0.04, delay + i * 0.045); } },
+  // Cada fusión encadenada sube un escalón de una escala brillante: se nota que va a más
+  comboUp(m) {
+    const steps = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24];
+    const f = 523 * Math.pow(2, steps[Math.min(m - 1, steps.length - 1)] / 12);
+    this.tone(f, f * 1.01, 0.2, 'triangle', 0.14, 0.03);
+    this.tone(f * 2, f * 2.02, 0.14, 'sine', 0.07, 0.06);
+    if (m >= 3) this.sparkle(Math.min(m, 7), 0.08);
+    if (m >= 5) { this.noise(0.35, 600, 5000, 0.05, 0.02); this.tone(f / 2, f, 0.3, 'sawtooth', 0.025, 0.02); }
+  },
+  // Al cobrar el combo: fanfarria que crece con el multiplicador (más notas, más alta, platillo)
+  combo(m) {
+    const key = 523 * Math.pow(2, Math.min(m - 2, 8) / 12);
+    const arp = [0, 4, 7, 12, 16, 19, 24].slice(0, 3 + Math.min(m, 4));
+    arp.forEach((st, i) => { const f = key * Math.pow(2, st / 12); this.tone(f, f, 0.16, 'triangle', 0.13, i * 0.055); this.tone(f * 2, f * 2, 0.1, 'sine', 0.04, i * 0.055); });
+    const end = arp.length * 0.055;
+    [0, 4, 7, 12].forEach(st => { const f = key * Math.pow(2, st / 12); this.tone(f, f * 1.003, 0.6, 'triangle', 0.08, end); this.tone(f, f, 0.45, 'square', 0.018, end); });
+    this.tone(key / 4, key / 8, 0.4, 'sine', 0.3, end);            // golpe grave
+    if (m >= 3) this.noise(0.6, 7000, 3000, 0.07, end, 0.6);       // platillo
+    if (m >= 4) this.sparkle(10, end + 0.05);
+    if (m >= 5) { this.noise(0.4, 300, 4000, 0.06, 0); setTimeout(() => this.voice(1), (end + 0.15) * 1000); }
+  },
   click() { this.tone(600, 900, 0.07, 'square', 0.06); },
   pop() { this.tone(rand(500, 800), 200, 0.08, 'sine', 0.12); },
   over() { [392, 330, 262, 196].forEach((f, i) => this.tone(f, f * 0.97, 0.3, 'triangle', 0.14, i * 0.16)); },
@@ -586,6 +623,7 @@ function newGame() {
     aimX: W / 2, cur: randomTier(), next: randomTier(),
     cooldown: 0, curAppear: 1, nextAppear: 1,
     combo: 0, comboPts: 0, comboT: 0, comboPop: 0, banners: [],
+    rings: [], confetti: [], flash: 0, scoreBump: 0,
     danger: 0, shake: 0,
     over: false, overT: 0, overQueue: null, popTimer: 0, panelT: 0, newBest: false,
     bg: pickBg(), acc: 0,
@@ -690,7 +728,8 @@ function mergeFruits(A, B) {
   if (tier === FRUITS.length - 1) {
     addScore(WATERMELON_BONUS, x, y);
     burst(A.x, A.y, color, 30, 1.6); burst(B.x, B.y, color, 30, 1.6);
-    game.shake = 14; Sound.big();
+    game.shake = 18; game.flash = 1; Sound.big();
+    ring(x, y, 160, '#ffffff', 0.7); confetti(90);
     return;
   }
   const nf = makeFruit(tier + 1, x, y, true);
@@ -706,7 +745,9 @@ function mergeFruits(A, B) {
     if (d < nf.tr * 2.4) { o.sur = 1; o.wobV += 1.4 * (1 - d / (nf.tr * 2.4)); o.wobA = Math.atan2(o.y - y, o.x - x); }
   }
   addScore(MERGE_POINTS[tier + 1], x, y);
-  burst(x, y, FRUITS[tier + 1].color, 10 + tier * 3, 1 + tier * 0.15);
+  burst(x, y, FRUITS[tier + 1].color, Math.round((10 + tier * 3) * (1 + Math.min(game.combo, 8) * 0.12)), 1 + tier * 0.15);
+  ring(x, y, nf.tr * 1.15, FRUITS[tier + 1].color);
+  game.shake = Math.max(game.shake, 2.5 + tier * 1.3);
   if (tier + 1 === FRUITS.length - 1) { game.shake = 8; Sound.big(); } else Sound.merge(tier);
   if (tier + 1 >= 5) Sound.bigVoice(tier + 1);
 }
@@ -719,7 +760,7 @@ function addScore(pts, x, y) {
   g.comboPts += pts;
   g.comboT = COMBO_WINDOW;
   g.comboPop = 1;
-  g.popups.push({ x, y, text: '+' + pts, life: 0 });
+  g.popups.push({ x, y, text: '+' + pts, life: 0, size: 32 + Math.min(g.combo, 8) * 3 });
   if (g.combo >= 2) Sound.comboUp(Math.min(g.combo, COMBO_MAX_MULT));
 }
 function comboMult() { return Math.min(Math.max(game.combo, 1), COMBO_MAX_MULT); }
@@ -729,8 +770,13 @@ function bankCombo() {
     const mult = comboMult(), total = g.comboPts * mult;
     g.score += total;
     if (mult >= 2) {
-      g.banners.push({ text: `COMBO x${mult}!`, sub: `${g.comboPts} × ${mult} = +${total}`, life: 0 });
+      const word = mult >= 10 ? 'FRUITASTIC!' : mult >= 7 ? 'AMAZING!' : mult >= 5 ? 'AWESOME!' : mult >= 3 ? 'GREAT!' : 'NICE!';
+      g.banners.push({ word, text: `COMBO x${mult}`, sub: `${g.comboPts} × ${mult} = +${total}`, life: 0, mult });
       Sound.combo(mult);
+      g.scoreBump = 1;
+      if (mult >= 3) confetti(Math.min(20 * mult, 170));
+      if (mult >= 4) g.flash = Math.max(g.flash, 0.35 + mult * 0.05);
+      g.shake = Math.max(g.shake, 4 + mult * 1.5);
     }
   }
   g.combo = 0; g.comboPts = 0; g.comboT = 0;
@@ -741,6 +787,17 @@ function burst(x, y, color, n, power) {
     const a = Math.random() * Math.PI * 2, s = rand(120, 420) * power;
     game.particles.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 100, r: rand(4, 10) * Math.sqrt(power), color: Math.random() < 0.3 ? '#ffffff' : color, life: 0, max: rand(0.4, 0.8) });
   }
+  // estrellitas que salen girando
+  for (let i = 0; i < Math.min(2 + n / 6, 8); i++) {
+    const a = rand(-Math.PI * 0.9, -Math.PI * 0.1), s = rand(200, 460) * power;
+    game.particles.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, r: rand(14, 24) * Math.sqrt(power), star: true, rot: rand(0, 6.28), spin: rand(-8, 8), life: 0, max: rand(0.6, 1.0) });
+  }
+}
+// onda expansiva al fusionar
+function ring(x, y, r, color, max = 0.45) { game.rings.push({ x, y, r, color, life: 0, max }); }
+// confeti arcoíris que cae desde arriba
+function confetti(n) {
+  for (let i = 0; i < n; i++) game.confetti.push({ x: rand(0, W), y: rand(-260, -10), vx: rand(-60, 60), vy: rand(150, 380), w: rand(10, 18), h: rand(6, 10), rot: rand(0, 6.28), spin: rand(-9, 9), hue: rand(0, 360), sway: rand(0, 6.28), life: 0 });
 }
 
 // ---- Lógica de juego -------------------------------------------------------
@@ -796,6 +853,8 @@ function updatePlay(dt) {
     if (imp > 260 && f.age > 0.05) {
       f.wobV += Math.min(imp, 1600) * 0.0014; f.wobA = Math.atan2(iy, ix);
       if (imp > 520) f.sur = 1;   // golpe fuerte: cara de sorpresa
+      if (imp > 650 && g.particles.length < 260) for (let i = 0; i < 4; i++)   // polvito al chocar fuerte
+        g.particles.push({ x: f.x + rand(-f.r, f.r) * 0.6, y: f.y + f.r * 0.8, vx: rand(-140, 140), vy: rand(-200, -60), r: rand(3, 6), color: '#ffffff', life: 0, max: rand(0.25, 0.45) });
     }
     f.sur = Math.max(0, f.sur - dt * 1.5);
     f.lvx = f.vx; f.lvy = f.vy;
@@ -823,7 +882,13 @@ function updatePlay(dt) {
     } else g.panelT = Math.min(1, g.panelT + dt * 3);
   }
 
-  for (const p of g.particles) { p.life += dt; p.vy += 900 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= 0.98; }
+  for (const p of g.particles) { p.life += dt; p.vy += (p.star ? 700 : 900) * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= 0.98; if (p.star) p.rot += p.spin * dt; }
+  for (const r of g.rings) r.life += dt;
+  g.rings = g.rings.filter(r => r.life < r.max);
+  for (const c of g.confetti) { c.life += dt; c.vy = Math.min(c.vy + 300 * dt, 420); c.x += (c.vx + Math.sin(time * 4 + c.sway) * 70) * dt; c.y += c.vy * dt; c.rot += c.spin * dt; }
+  g.confetti = g.confetti.filter(c => c.y < H + 40);
+  g.flash = Math.max(0, g.flash - dt * 3);
+  g.scoreBump = Math.max(0, g.scoreBump - dt * 3);
   g.particles = g.particles.filter(p => p.life < p.max);
   for (const p of g.popups) { p.life += dt; p.y -= 60 * dt; }
   g.popups = g.popups.filter(p => p.life < 0.9);
@@ -833,7 +898,7 @@ function updatePlay(dt) {
   if (g.comboT > 0) { g.comboT -= dt; if (g.comboT <= 0) bankCombo(); }
   g.comboPop = Math.max(0, g.comboPop - dt * 4);
   for (const b of g.banners) b.life += dt;
-  g.banners = g.banners.filter(b => b.life < 1.6);
+  g.banners = g.banners.filter(b => b.life < 1.8);
   g.shake = Math.max(0, g.shake - dt * 40);
 }
 
@@ -1035,6 +1100,21 @@ function jellyBox(x, y, w, h, style, radius) {
   roundRect(x + pad + ir * 0.6, y + pad + Math.min(ih * 0.1, 10), iw - ir * 1.2, hh, hh / 2); ctx.fill();
 }
 
+// Caja gelatina arcoíris (combos grandes): los colores recorren la caja sin parar
+function rainbowBox(x, y, w, h) {
+  const rr = h * 0.34, hue = (time * 200) % 360;
+  const grad = (l, s) => { const g = ctx.createLinearGradient(x, y, x + w, y + h); for (let i = 0; i <= 6; i++) g.addColorStop(i / 6, `hsl(${(hue + i * 55) % 360},${s}%,${l}%)`); return g; };
+  ctx.fillStyle = 'rgba(0,0,0,0.14)'; roundRect(x, y + 6, w, h, rr); ctx.fill();
+  ctx.fillStyle = grad(42, 85); roundRect(x, y, w, h, rr); ctx.fill();
+  const pad = Math.min(w, h) * 0.14, iw = w - pad * 2, ih = h - pad * 2, ir = Math.max(4, rr - pad);
+  ctx.fillStyle = grad(52, 95); roundRect(x + pad, y + pad, iw, ih, ir); ctx.fill();
+  ctx.fillStyle = grad(64, 100); roundRect(x + pad, y + pad, iw, ih - Math.min(ih * 0.12, 14), ir); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,0.5)';
+  const hh = Math.min(ih * 0.22, 26);
+  roundRect(x + pad + ir * 0.6, y + pad + Math.min(ih * 0.1, 10), iw - ir * 1.2, hh, hh / 2); ctx.fill();
+}
+const rainbowDark = (off = 0) => `hsl(${(time * 200 + off) % 360},75%,32%)`;
+
 // Botón con estilo gelatina (igual en el menú y en la partida)
 const hoverAnim = {};   // 0..1 por botón: el brillo entra y sale suave
 function button(id, x, y, w, h, label, style, size, onClick) {
@@ -1159,37 +1239,64 @@ function drawHUD() {
   ctx.font = `700 60px ${FONT}`; const w1 = ctx.measureText(sc).width;
   ctx.font = `700 30px ${FONT}`; const w2 = ctx.measureText(' pts').width;
   const x0 = 352 - (w1 + w2) / 2;
-  text(sc, x0, 72, 60, '#ffffff', { align: 'left', stroke: '#1f4fd8', strokeW: 12 });
+  const sb = 1 + g.scoreBump * 0.35;
+  ctx.save(); ctx.translate(352, 75); ctx.scale(sb, sb); ctx.translate(-352, -75);
+  const scFill = g.scoreBump > 0.05 ? '#ffd21f' : '#ffffff';
+  text(sc, x0, 72, 60, scFill, { align: 'left', stroke: '#1f4fd8', strokeW: 12 });
   text(' pts', x0 + w1, 82, 30, '#ffffff', { align: 'left', stroke: '#1f4fd8', strokeW: 9 });
+  ctx.restore();
 
   // combo activo: multiplicador + bote pendiente + tiempo restante
   if (g.combo >= 2 && g.comboT > 0) {
     const mult = comboMult();
-    const style = mult >= 6 ? 'pink' : mult >= 4 ? 'red' : 'gold';
-    const pop = 1 + g.comboPop * 0.25;
-    const bw = 210, bh = 60, bx = 352 - bw / 2, by = 104;
+    // x2 dorado, x3 rojo, x4 rosa, x5 o más: ¡arcoíris!
+    const rainbow = mult >= 5;
+    const style = mult >= 4 ? 'pink' : mult >= 3 ? 'red' : 'gold';
+    const dark = rainbow ? rainbowDark() : JELLY[style][0];
+    const pop = 1 + g.comboPop * (rainbow ? 0.4 : 0.25) + (rainbow ? Math.sin(time * 14) * 0.03 : 0);
+    const bw = 210 + Math.min(mult, 10) * 4, bh = 60, bx = 352 - bw / 2, by = 104;
     ctx.save();
     ctx.translate(352, by + bh / 2); ctx.scale(pop, pop); ctx.rotate(Math.sin(time * 12) * 0.03 * Math.min(mult, 5)); ctx.translate(-352, -(by + bh / 2));
-    jellyBox(bx, by, bw, bh, style);
-    text(`COMBO x${mult}`, 352, by + bh / 2 + 1, 31, '#ffffff', { stroke: JELLY[style][0], strokeW: 8 });
+    if (rainbow) {   // halo de color detrás
+      ctx.save(); ctx.shadowColor = `hsl(${(time * 200) % 360},100%,60%)`; ctx.shadowBlur = 30 + Math.sin(time * 10) * 10;
+      ctx.fillStyle = 'rgba(255,255,255,0.9)'; roundRect(bx - 5, by - 5, bw + 10, bh + 10, bh * 0.4); ctx.fill(); ctx.restore();
+      rainbowBox(bx, by, bw, bh);
+    } else jellyBox(bx, by, bw, bh, style);
+    text(`COMBO x${mult}`, 352, by + bh / 2 + 1, 31, '#ffffff', { stroke: dark, strokeW: 8 });
     ctx.restore();
+    // estrellitas que giran alrededor de la caja en los combos grandes
+    if (rainbow && IMG.star) for (let i = 0; i < Math.min(mult - 2, 8); i++) {
+      const a = time * 2.5 + i * Math.PI * 2 / Math.min(mult - 2, 8), sz = 22 + Math.sin(time * 8 + i) * 5;
+      ctx.save(); ctx.translate(352 + Math.cos(a) * (bw / 2 + 22), by + bh / 2 + Math.sin(a) * (bh / 2 + 18)); ctx.rotate(a * 2);
+      ctx.drawImage(IMG.star, -sz / 2, -sz / 2, sz, sz); ctx.restore();
+    }
     // barra de tiempo
     const tw = 150, tx = 352 - tw / 2, ty = by + bh + 10, k = clamp(g.comboT / COMBO_WINDOW, 0, 1);
     ctx.fillStyle = 'rgba(20,40,90,0.35)'; roundRect(tx, ty, tw, 10, 5); ctx.fill();
     ctx.fillStyle = '#ffffff'; roundRect(tx, ty, Math.max(10, tw * k), 10, 5); ctx.fill();
     // bote pendiente, a la izquierda bajo el botón Back
-    text(`+${g.comboPts}`, 84, 150, 34, '#ffffff', { stroke: JELLY[style][0], strokeW: 9 });
-    text(`× ${mult}`, 84, 188, 28, '#ffd21f', { stroke: JELLY[style][0], strokeW: 8 });
+    text(`+${g.comboPts}`, 84, 150, 34, '#ffffff', { stroke: dark, strokeW: 9 });
+    text(`× ${mult}`, 84, 188, 28, '#ffd21f', { stroke: dark, strokeW: 8 });
   }
 
   // combo cobrado
   for (const b of g.banners) {
-    const t = b.life, a = t < 1.2 ? 1 : 1 - (t - 1.2) / 0.4;
-    const s = easeOutBack(Math.min(1, t * 3));
+    const t = b.life, a = t < 1.4 ? 1 : 1 - (t - 1.4) / 0.4;
+    const big = b.mult >= 5, s = easeOutBack(Math.min(1, t * 3)) * (big ? 1.12 : 1);
     ctx.save(); ctx.globalAlpha = clamp(a, 0, 1);
-    ctx.translate(W / 2, 250 - t * 20); ctx.scale(s, s); ctx.rotate(-0.06);
-    text(b.text, 0, 0, 54, '#ffd21f', { stroke: '#c8177a', strokeW: 14 });
-    text(b.sub, 0, 46, 28, '#ffffff', { stroke: '#1f4fd8', strokeW: 8 });
+    ctx.translate(W / 2, 250 - t * 20); ctx.scale(s, s); ctx.rotate(-0.06 + (big ? Math.sin(time * 9) * 0.03 : 0));
+    if (big) {   // cada letra de un color del arcoíris, botando
+      ctx.font = `700 64px ${FONT}`;
+      const chars = [...b.word], ws = chars.map(c => ctx.measureText(c).width);
+      let cx = -ws.reduce((p, q) => p + q, 0) / 2;
+      chars.forEach((c, i) => {
+        const hue = (time * 240 + i * 40) % 360;
+        text(c, cx + ws[i] / 2, -54 + Math.sin(time * 12 + i * 0.7) * 6, 64, `hsl(${hue},100%,65%)`, { stroke: `hsl(${hue},80%,30%)`, strokeW: 14 });
+        cx += ws[i];
+      });
+    } else text(b.word, 0, -48, 46, '#ffffff', { stroke: '#c8177a', strokeW: 12 });
+    text(b.text, 0, 6, 54, '#ffd21f', { stroke: big ? rainbowDark() : '#c8177a', strokeW: 14 });
+    text(b.sub, 0, 52, 28, '#ffffff', { stroke: '#1f4fd8', strokeW: 8 });
     ctx.restore();
   }
 
@@ -1230,19 +1337,58 @@ function drawPlay() {
     drawFruit(f.tier, f.x, f.y, f.tr, f.a, f.wob, f.wobA, pop, { seed: f.id + 0.5, surprise: f.sur, jelly: true });
   }
 
+  for (const r of g.rings) {
+    const k = r.life / r.max, e = 1 - Math.pow(1 - k, 3);
+    ctx.globalAlpha = (1 - k) * 0.9; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 14 * (1 - k) + 2;
+    ctx.beginPath(); ctx.arc(r.x, r.y, r.r * (0.6 + e * 0.9), 0, Math.PI * 2); ctx.stroke();
+    ctx.globalAlpha = (1 - k) * 0.6; ctx.strokeStyle = r.color; ctx.lineWidth = 6 * (1 - k) + 1;
+    ctx.beginPath(); ctx.arc(r.x, r.y, r.r * (0.5 + e * 1.15), 0, Math.PI * 2); ctx.stroke();
+  }
   for (const p of g.particles) {
-    ctx.globalAlpha = 1 - p.life / p.max; ctx.fillStyle = p.color;
-    ctx.beginPath(); ctx.arc(p.x, p.y, p.r * (1 - 0.5 * p.life / p.max), 0, Math.PI * 2); ctx.fill();
+    const k = p.life / p.max;
+    ctx.globalAlpha = 1 - k;
+    if (p.star) {
+      if (!IMG.star) continue;
+      const sz = p.r * 2 * (k < 0.15 ? k / 0.15 : 1);
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.drawImage(IMG.star, -sz / 2, -sz / 2, sz, sz); ctx.restore();
+      continue;
+    }
+    ctx.fillStyle = p.color;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r * (1 - 0.5 * k), 0, Math.PI * 2); ctx.fill();
   }
   ctx.globalAlpha = 1;
   for (const p of g.popups) {
-    ctx.globalAlpha = 1 - p.life / 0.9;
-    text(p.text, p.x, p.y, 34, '#ffffff', { stroke: JELLY.blue[0], strokeW: 7 });
+    const k = p.life / 0.9, s = easeOutBack(Math.min(1, p.life * 5));
+    ctx.save(); ctx.globalAlpha = 1 - k * k; ctx.translate(p.x, p.y); ctx.scale(s, s);
+    text(p.text, 0, 0, p.size || 34, g.combo >= 5 ? `hsl(${(time * 240) % 360},100%,75%)` : '#ffffff', { stroke: JELLY.blue[0], strokeW: 7 });
+    ctx.restore();
   }
   ctx.globalAlpha = 1;
+  for (const c of g.confetti) {
+    ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(c.rot); ctx.scale(1, Math.cos(time * 6 + c.sway));
+    ctx.fillStyle = `hsl(${c.hue},90%,62%)`; ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h); ctx.restore();
+  }
 
   setWorldTransform(0);
   drawHUD();
+  // efectos de pantalla completa: destello blanco y borde arcoíris en los combos grandes
+  const fever = g.combo >= 5 && g.comboT > 0 ? 1 : 0;
+  g.fever = lerp(g.fever || 0, fever, 0.08);
+  if (g.fever > 0.02 || g.flash > 0.01) {
+    ctx.save(); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (g.fever > 0.02) {
+      const th = Math.min(cssW, cssH) * 0.09, hue = (time * 200) % 360;
+      ctx.globalAlpha = g.fever * (0.45 + 0.15 * Math.sin(time * 10));
+      const edges = [[0, 0, cssW, th, 0, 0, 0, th], [0, cssH - th, cssW, th, 0, cssH, 0, cssH - th], [0, 0, th, cssH, 0, 0, th, 0], [cssW - th, 0, th, cssH, cssW, 0, cssW - th, 0]];
+      edges.forEach(([x, y, w, h, x0, y0, x1, y1], i) => {
+        const gr = ctx.createLinearGradient(x0, y0, x1, y1);
+        gr.addColorStop(0, `hsl(${(hue + i * 90) % 360},100%,62%)`); gr.addColorStop(1, `hsla(${(hue + i * 90) % 360},100%,62%,0)`);
+        ctx.fillStyle = gr; ctx.fillRect(x, y, w, h);
+      });
+    }
+    if (g.flash > 0.01) { ctx.globalAlpha = g.flash * 0.45; ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, cssW, cssH); }
+    ctx.restore();
+  }
   if (g.over && g.panelT > 0) drawGameOver();
 }
 
