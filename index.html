@@ -944,7 +944,7 @@ document.documentElement.classList.toggle('crt-on', PERFIL.filtroCRT !== false &
   crtPx(); addEventListener('resize', crtPx);
 const ITEMS = [
   ...list(juegos).map(fromGame),
-  ...list(proyectos).map(g => ({...fromGame(g), kind:'project'})),   // proyectos: misma ficha que los juegos, en disquete
+  ...list(proyectos).map(g => ({...fromGame(g), kind:'project', iconY:+g.bajarIcono || 0})),   // proyectos: misma ficha que los juegos, en disquete
   ...(PERFIL.mostrarArte === false ? [] : list(arte).map(fromArt)),   // la sección Arte se puede ocultar desde el panel
   {id:'sobre-mi', key:'about', kind:'about', title:'Sobre mí', genre:'Ficha', a: esc(pc.principal || '#f0a070'), b: esc(pc.secundario || '#e97f45'), img: P(PERFIL.foto || PERFIL.avatar)},
   {id:'contacto', key:'contact', kind:'contact', title:'Contacto', genre:'Hablemos', a:'#ffd06b', b:'#f5a524'}
@@ -1047,7 +1047,7 @@ ITEMS.forEach((it,i)=>{
       <path d="M38 22H343Q357 22 357 36V326Q357 340 343 340H86Q77 340 71 334L30 293Q24 287 24 278V36Q24 22 38 22Z" fill="#fff" stroke="#4b4c4e" stroke-width="4"/>
       <clipPath id="${cid}"><path d="M26 84H132L142 75H239L249 84H355V326Q355 338 343 338H86Q78 338 72.5 332.5L31.5 291.5Q26 286 26 278Z"/></clipPath>
       <path class="ds-bg" d="M26 84H132L142 75H239L249 84H355V326Q355 338 343 338H86Q78 338 72.5 332.5L31.5 291.5Q26 286 26 278Z" fill="#bcbdc0"/>
-      <image href="${it.img}" x="26" y="75" width="329" height="263" preserveAspectRatio="xMidYMid meet" clip-path="url(#${cid})"/>
+      <image href="${it.img}" x="26" y="${75 + (it.iconY || 0) * 2.63}" width="329" height="263" preserveAspectRatio="xMidYMid meet" clip-path="url(#${cid})"/>
       <path d="M26 84H132L142 75H239L249 84H355V326Q355 338 343 338H86Q78 338 72.5 332.5L31.5 291.5Q26 286 26 278Z" fill="none" stroke="#4b4c4e" stroke-width="3"/>
       <text class="ds-t" x="190.5" y="60" text-anchor="middle" fill="#1d1e22">PROJECT <tspan>RK</tspan></text>
       <path d="M159 348H222L190.5 367Z" fill="#3d3e40"/></svg></span><span class="caption">${it.title}</span>`;

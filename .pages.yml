@@ -420,6 +420,11 @@ content:
         type: image
         description: La ilustración que se ve impresa en el CD al abrir el estuche.
         options: { media: imagenes }
+      - name: bajarIcono
+        label: Bajar icono del cartucho (%)
+        type: number
+        description: Mueve la imagen del cartucho hacia abajo (o hacia arriba con números negativos) para centrarla.
+        options: { min: -40, max: 40 }
       - name: disco
         label: Disco completo (plantilla)
         type: image
