@@ -58,18 +58,82 @@
       },
       {
         "titulo": "Métricas",
-        "texto": "Tomando un cubo del editor como unidad (1u): el salto vertical es de 0,5u y el horizontal de 1u. Las salas que se repiten miden todas 3u × 5u × 4u para que parezcan la misma. La sala de la salida es pequeña para que la atención vaya a la puerta y al receptor, y la del micro challenge 2 es más alta para que mirar al techo cueste menos movimiento de ratón."
+        "texto": "Tomando un cubo del editor como unidad (1u): el salto vertical es de 0,5u y el horizontal de 1u. Las salas que se repiten miden todas 3u × 5u × 4u para que parezcan la misma. La sala de la salida es pequeña para que la atención vaya a la puerta y al receptor, y la del micro challenge 2 es más alta para que mirar al techo cueste menos movimiento de ratón.",
+        "imagen": "img/ld-g-sala-alta.jpg",
+        "pie": "La sala alta del micro challenge 2"
       },
       {
         "titulo": "Testeo e iteración",
-        "texto": "El primer tester resolvió casi todo de formas que no estaban previstas: fue directo al camino alternativo y usó portales en las paredes del hueco del primer micro challenge. A partir de ahí esas paredes dejaron de ser portalizables, se añadió un botón con dispensador de cubos en el micro challenge 2 para no quedarse atrapado, y el último interruptor se cambió por un trigger para evitar otro bloqueo."
+        "texto": "El primer tester resolvió casi todo de formas que no estaban previstas: fue directo al camino alternativo y usó portales en las paredes del hueco del primer micro challenge. A partir de ahí esas paredes dejaron de ser portalizables, se añadió un botón con dispensador de cubos en el micro challenge 2 para no quedarse atrapado, y el último interruptor se cambió por un trigger para evitar otro bloqueo.",
+        "imagen": "img/ld-v-3.jpg",
+        "pie": "Vista cenital del nivel final"
       }
     ],
-    "galeria": [],
+    "galeria": [
+      {
+        "archivo": "img/ld-g-inicio.jpg",
+        "titulo": "Sala inicial",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/ld-g-sala-alta.jpg",
+        "titulo": "Sala alta",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/ld-g-laser.jpg",
+        "titulo": "El láser",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/ld-g-portales.jpg",
+        "titulo": "Portales",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/ld-g-redirector.jpg",
+        "titulo": "Cubo redirector",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/ld-g-receptor.jpg",
+        "titulo": "Láser en el receptor",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/ld-g-bucle.jpg",
+        "titulo": "Una sala que se repite",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/ld-v-1.jpg",
+        "titulo": "Vista del nivel · 1",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/ld-v-2.jpg",
+        "titulo": "Vista del nivel · 2",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/ld-v-3.jpg",
+        "titulo": "Vista cenital del nivel",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/ld-v-4.jpg",
+        "titulo": "Vista del nivel · 4",
+        "enlace": ""
+      }
+    ],
     "enlaces": [
       {
         "texto": "Jugar en Steam Workshop",
         "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2951464118"
+      },
+      {
+        "texto": "Leer el documento de diseño (PDF)",
+        "url": "docs/LD-Stanley-Portal.pdf"
       }
     ],
     "bajarIcono": 8
