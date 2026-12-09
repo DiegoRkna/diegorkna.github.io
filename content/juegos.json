@@ -806,13 +806,13 @@
       "titulo": "Teaser Trailer",
       "miniatura": "img/yt-8kLaOsb12aU.jpg"
     },
-    "descripcion": "Untitled Project es un juego de puzles en primera persona en el que te encuentras dentro de un videojuego sin terminar. Su creador abandonó el desarrollo por la presión de los constantes errores y bugs que aparecían a causa de una corrupción. A lo largo de los niveles irás desbloqueando exploits para resolver puzles y escapar del juego:\n\n/Physics/ — activa o desactiva las físicas de los objetos.\n/Collisions/ — activa o desactiva las colisiones de los objetos para atravesarlos.\n/Visibility/ — activa o desactiva la visibilidad de los objetos para ver a través de ellos.\n/Animation/ — activa o desactiva la animación de los objetos para pararlos o ponerlos en marcha.",
+    "descripcion": "Untitled Project es un juego de puzles en primera persona ambientado dentro de un videojuego sin terminar. Su creador lo abandonó, roto y lleno de bugs, y para avanzar por un mundo que no funciona tienes un arma mal programada que selecciona objetos y cambia sus atributos. La idea es usar la propia lógica de un videojuego (físicas, colisiones, animaciones…) como mecánica: avanzas a base de exploits.\n\n/Physics/ — activa o desactiva las físicas de los objetos.\n/Collisions/ — activa o desactiva las colisiones de los objetos para atravesarlos.\n/Visibility/ — activa o desactiva la visibilidad de los objetos para ver a través de ellos.\n/Animation/ — activa o desactiva la animación de los objetos para pararlos o ponerlos en marcha.",
     "papel": "Artista 3D, VFX, Tech Art y diseño de niveles",
     "queHice": [
       "Arte 3D de algunos props",
       "VFX generales del arma y del entorno",
       "Tech Art general: materiales, shaders de entorno y postprocesado",
-      "Concept art de algunos personajes"
+      "Rediseño de los personajes del pitch para darles narrativa y un aspecto meta"
     ],
     "galeria": [
       {
@@ -861,6 +861,16 @@
         "enlace": ""
       },
       {
+        "archivo": "img/up-proto-2.jpg",
+        "titulo": "Prototipo: plataforma flotante",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/up-proto-3.jpg",
+        "titulo": "Prototipo: primera sala",
+        "enlace": ""
+      },
+      {
         "archivo": "img/as-doodles.jpg",
         "titulo": "Bocetos de concept",
         "enlace": "https://www.artstation.com/artwork/OGBX28"
@@ -873,6 +883,11 @@
       {
         "archivo": "img/up-doodle.jpg",
         "titulo": "Concepts: guardianes del juego",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/up-pitch-npcs.jpg",
+        "titulo": "NPCs del pitch (concepts originales)",
         "enlace": ""
       }
     ],
@@ -912,20 +927,38 @@
     ],
     "proceso": [
       {
+        "titulo": "El pitch",
+        "texto": "Todo empezó con un Game Vision Statement: un juego de puzles en primera persona dentro de un juego abandonado por su creador, sin terminar y roto. El punto diferencial era usar la lógica de un videojuego (físicas, colliders…) de forma meta para crear mecánicas y puzles emergentes. Los pilares eran dos: puzles intrigantes con mecánicas poco explotadas y una narrativa que contara el proceso creativo detrás de un videojuego. El bucle era sencillo: te enfrentas a un obstáculo, analizas la situación y eliges la herramienta adecuada.",
+        "imagen": "img/up-proto-1.jpg",
+        "pie": "Prototipo del pitch: blockout y primera arma"
+      },
+      {
         "titulo": "Un juego sin terminar",
         "texto": "La idea de hacer un juego de puzles dentro de un videojuego inacabado estuvo ahí desde el principio, de ahí el nombre. Lo que más cambió fue lo visual. Al principio el jugador iba a explorar una ciudad abandonada llena de guiños al desarrollo de videojuegos: edificios con texturas de grid de blockout, gizmos por el entorno… Era más un juego de exploración que de puzles por niveles, pero a nivel de diseño resultaba muy complicado, así que pasamos a puzles por «salas» abiertas que en gameplay funcionaban como cerradas.",
         "imagen": "img/up-p-ciudad.jpg",
         "pie": "Blockout de la primera ciudad abandonada"
       },
       {
-        "titulo": "Personajes abandonados",
-        "texto": "La ciudad iba a estar habitada por personajes olvidados en un juego vacío, con bromas meta sobre el desarrollo. En los concepts aparecen un tipo que quería un sombrero, pero el desarrollador era tan vago que le dejó un cubo y un cono en la cabeza; otro con el rig roto que se ha quedado en T-pose caminando por la ciudad; un chatarrero skater al que le fallan las texturas, y un aventurero al que se le rompió la escala del rig de los brazos y ahora le pesan demasiado.",
+        "titulo": "Primer prototipo",
+        "texto": "Con el pitch montamos un prototipo en Unreal: blockout blanco, un cielo de atardecer y el arma para probar los exploits sobre bloques sueltos. La historia de entonces giraba en torno a la identidad: no sabías quién eras ni qué papel tenías en el juego, si el héroe o el villano, y lo ibas descubriendo con tu paso por el mundo y tus interacciones con NPCs que estaban en tu misma situación.",
+        "imagen": "img/up-p-alpha.jpg",
+        "pie": "Capturas del prototipo: pruebas de mecánicas en la ciudad"
+      },
+      {
+        "titulo": "Los NPCs del pitch",
+        "texto": "Los primeros concepts de personajes, que no son míos, eran NPCs con una función en el nivel: uno en el lobby que te daba una pista de que estabas dentro de un juego, otro que te marcaba el objetivo de llegar al edificio más alto de la ciudad, un vigilante que no te dejaba pasar al segundo nivel y te obligaba a modificar el entorno para escapar, o un chaval con mal genio que bloqueaba una zona hasta que resolvías un puzle con él y con el escenario.",
+        "imagen": "img/up-pitch-npcs.jpg",
+        "pie": "Concepts originales de los NPCs del pitch"
+      },
+      {
+        "titulo": "Rediseño: personajes abandonados",
+        "texto": "Rediseñé todos esos personajes para darles una narrativa y un aspecto más ligados a la ambientación meta del juego: personajes olvidados en un juego vacío, con bromas sobre el desarrollo. Hay un tipo que quería un sombrero, pero el desarrollador era tan vago que le dejó un cubo y un cono en la cabeza; otro con el rig roto que se ha quedado en T-pose caminando por la ciudad; un chatarrero skater al que le fallan las texturas, y un aventurero al que se le rompió la escala del rig de los brazos y ahora le pesan demasiado.",
         "imagen": "img/up-doodle2.jpg",
-        "pie": "Concepts de personajes abandonados"
+        "pie": "Rediseño de los personajes con un toque meta"
       },
       {
         "titulo": "Los guardianes del juego",
-        "texto": "También ideamos a un señor barbudo que vigila las zonas core del juego para que no puedas cambiarlas, y a un robot que era un jefe final: se cansó de esperar a que llegara algún jugador, abandonó su puesto y ahora cuida de una niña que le pintó una sonrisa. Completaba el reparto un chatarrero urbano.",
+        "texto": "Para las zonas core del juego diseñé a un señor barbudo que las vigila para que no puedas cambiarlas, y a un robot que era un jefe final: se cansó de esperar a que llegara algún jugador, abandonó su puesto y ahora cuida de una niña que le pintó una sonrisa. Completaba el reparto un chatarrero urbano.",
         "imagen": "img/up-doodle.jpg",
         "pie": "Concepts del vigilante, el robot con la niña y el chatarrero",
         "enlace": "https://www.artstation.com/artwork/OGBX28",
@@ -933,9 +966,7 @@
       },
       {
         "titulo": "La alpha no funcionaba",
-        "texto": "Las mecánicas y la idea molaban, pero la ejecución no, ni en lo visual ni en el diseño, y suspendimos la entrega de la alpha. Tuvimos que marcar en amarillo los objetos con los que interactuaba el arma, y ni así sentías que estabas usando una herramienta que altera la programación del juego para abrirte paso. Se sentía genérico.",
-        "imagen": "img/up-p-alpha.jpg",
-        "pie": "Prototipo de la primera versión"
+        "texto": "Las mecánicas y la idea molaban, pero la ejecución no, ni en lo visual ni en el diseño, y suspendimos la entrega de la alpha. Tuvimos que marcar en amarillo los objetos con los que interactuaba el arma, y ni así sentías que estabas usando una herramienta que altera la programación del juego para abrirte paso. Se sentía genérico."
       },
       {
         "titulo": "Borrón y cuenta nueva",
