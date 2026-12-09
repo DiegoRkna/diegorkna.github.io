@@ -72,8 +72,21 @@ function randomTier() {
   for (let i = 0; i < SPAWN_WEIGHTS.length; i++) { if ((r -= SPAWN_WEIGHTS[i]) < 0) return i; }
   return 0;
 }
-function loadBest() { try { return +localStorage.getItem('jellyfruits_best') || 0; } catch (e) { return 0; } }
-function saveBest(v) { try { localStorage.setItem('jellyfruits_best', String(v)); } catch (e) {} }
+function loadBest(key = 'jellyfruits_best') { try { return +localStorage.getItem(key) || 0; } catch (e) { return 0; } }
+function saveBest(v, key = 'jellyfruits_best') { try { localStorage.setItem(key, String(v)); } catch (e) {} }
+
+// ---- Modos de juego ----------------------------------------------------------
+// Infinito: el de siempre. Contrarreloj: 90 s, los combos y las frutas grandes dan tiempo.
+// Misiones: reglas normales, pero con objetivos encadenados que dan puntos extra.
+const MODES = [
+  { id: 'endless',  name: 'ENDLESS',     style: 'green', key: 'jellyfruits_best',          desc: 'Merge fruits as long as you can!' },
+  { id: 'time',     name: 'TIME ATTACK', style: 'gold',  key: 'jellyfruits_best_time',     desc: '90 seconds. Combos give extra time!' },
+  { id: 'missions', name: 'MISSIONS',    style: 'pink',  key: 'jellyfruits_best_missions', desc: 'Clear goals to earn bonus points!' },
+];
+const TIME_LIMIT = 90;
+let modeIdx = 0;
+try { modeIdx = Math.max(0, MODES.findIndex(m => m.id === localStorage.getItem('jellyfruits_mode'))); } catch (e) {}
+const curMode = () => MODES[modeIdx];
 
 // ---- Canvas / escalado -----------------------------------------------------
 const canvas = document.getElementById('game');
@@ -259,6 +272,13 @@ const Sound = {
     if (m >= 5) { this.noise(0.4, 300, 4000, 0.06, 0); setTimeout(() => this.voice(1), (end + 0.15) * 1000); }
   },
   click() { this.tone(600, 900, 0.07, 'square', 0.06); },
+  tick(last) { this.tone(last ? 1500 : 1100, last ? 1500 : 1100, 0.06, 'square', 0.05); },
+  timeGain() { this.tone(880, 1320, 0.14, 'triangle', 0.11); this.sparkle(3, 0.05); },
+  mission() {
+    [0, 4, 7, 12, 16].forEach((st, i) => { const f = 659 * Math.pow(2, st / 12); this.tone(f, f, 0.18, 'triangle', 0.13, i * 0.07); });
+    [0, 7, 12].forEach(st => { const f = 659 * Math.pow(2, st / 12); this.tone(f, f, 0.6, 'triangle', 0.07, 0.38); });
+    this.sparkle(8, 0.35); this.noise(0.5, 6000, 2500, 0.06, 0.38, 0.6);
+  },
   pop() { this.tone(rand(500, 800), 200, 0.08, 'sine', 0.12); },
   over() { [392, 330, 262, 196].forEach((f, i) => this.tone(f, f * 0.97, 0.3, 'triangle', 0.14, i * 0.16)); },
 };
@@ -602,7 +622,13 @@ document.addEventListener('visibilitychange', () => {
 // ---- Estado ----------------------------------------------------------------
 let scene = 'loading';     // loading | menu | play
 let game = null;
-let best = loadBest();
+let best = loadBest(curMode().key);
+function changeMode(d) {
+  modeIdx = (modeIdx + d + MODES.length) % MODES.length;
+  best = loadBest(curMode().key);
+  try { localStorage.setItem('jellyfruits_mode', curMode().id); } catch (e) {}
+  menu.modePop = 1;
+}
 let lastBg = 0;
 let menuBg = 'bg1';
 let time = 0;
@@ -627,8 +653,36 @@ function newGame() {
     danger: 0, shake: 0,
     over: false, overT: 0, overQueue: null, popTimer: 0, panelT: 0, newBest: false,
     bg: pickBg(), acc: 0,
+    mode: curMode().id, timeLeft: TIME_LIMIT, timeUp: false, timeAdds: [],
+    mission: null, missionN: 0, missionPop: 0, hintT: 0,
   };
+  if (game.mode === 'missions') game.mission = makeMission(0);
   scene = 'play';
+}
+
+// ---- Misiones: alternan "crea X frutas" y "haz un combo xN", cada vez más difíciles ----
+function makeMission(n) {
+  const reward = 150 * (n + 1);
+  if (n % 2 === 0) {
+    const tier = Math.min(2 + Math.floor(n / 2), FRUITS.length - 1);
+    return { type: 'make', tier, count: tier <= 2 ? 3 : tier === 3 ? 2 : 1, have: 0, reward };
+  }
+  return { type: 'combo', mult: Math.min(3 + Math.floor(n / 2), 9), reward };
+}
+function completeMission() {
+  const g = game, m = g.mission;
+  g.score += m.reward; g.scoreBump = 1;
+  g.banners.push({ word: 'MISSION CLEAR!', text: `+${m.reward}`, sub: '', life: 0, mult: 5, y: 400 });
+  Sound.mission(); confetti(80); g.flash = Math.max(g.flash, 0.4);
+  g.missionN++; g.mission = makeMission(g.missionN); g.missionPop = 1;
+}
+// Contrarreloj: sumar segundos con aviso
+function addTime(s) {
+  const g = game;
+  if (g.mode !== 'time' || g.timeUp || g.over) return;
+  g.timeLeft += s;
+  g.timeAdds.push({ text: `+${s}s`, life: 0 });
+  Sound.timeGain();
 }
 
 let fruitId = 0;
@@ -728,7 +782,7 @@ function mergeFruits(A, B) {
   if (tier === FRUITS.length - 1) {
     addScore(WATERMELON_BONUS, x, y);
     burst(A.x, A.y, color, 30, 1.6); burst(B.x, B.y, color, 30, 1.6);
-    game.shake = 18; game.flash = 1; Sound.big();
+    game.shake = 18; game.flash = 1; Sound.big(); addTime(8);
     ring(x, y, 160, '#ffffff', 0.7); confetti(90);
     return;
   }
@@ -750,6 +804,9 @@ function mergeFruits(A, B) {
   game.shake = Math.max(game.shake, 2.5 + tier * 1.3);
   if (tier + 1 === FRUITS.length - 1) { game.shake = 8; Sound.big(); } else Sound.merge(tier);
   if (tier + 1 >= 5) Sound.bigVoice(tier + 1);
+  if (tier + 1 >= 4) addTime(tier + 1 - 2);   // manzana +2 s, melocotón +3 s, sandía +4 s
+  const m = game.mission;
+  if (m && m.type === 'make' && m.tier === tier + 1) { m.have++; game.missionPop = 1; if (m.have >= m.count) completeMission(); }
 }
 
 // Los puntos de cada fusión van a un "bote" de combo. Si encadenas fusiones antes de
@@ -762,6 +819,7 @@ function addScore(pts, x, y) {
   g.comboPop = 1;
   g.popups.push({ x, y, text: '+' + pts, life: 0, size: 32 + Math.min(g.combo, 8) * 3 });
   if (g.combo >= 2) Sound.comboUp(Math.min(g.combo, COMBO_MAX_MULT));
+  if (g.mission && g.mission.type === 'combo' && g.combo >= g.mission.mult) completeMission();
 }
 function comboMult() { return Math.min(Math.max(game.combo, 1), COMBO_MAX_MULT); }
 function bankCombo() {
@@ -777,6 +835,7 @@ function bankCombo() {
       if (mult >= 3) confetti(Math.min(20 * mult, 170));
       if (mult >= 4) g.flash = Math.max(g.flash, 0.35 + mult * 0.05);
       g.shake = Math.max(g.shake, 4 + mult * 1.5);
+      addTime(mult);
     }
   }
   g.combo = 0; g.comboPts = 0; g.comboT = 0;
@@ -820,7 +879,8 @@ function triggerGameOver() {
   game.overQueue = game.fruits.slice().sort((a, b) => a.y - b.y);
   game.popTimer = 0.6;
   Sound.over();
-  if (game.score > best) { best = game.score; saveBest(best); game.newBest = true; }
+  const md = MODES.find(m => m.id === game.mode) || MODES[0];
+  if (game.score > best) { best = game.score; saveBest(best, md.key); game.newBest = true; }
 }
 
 function updatePlay(dt) {
@@ -834,6 +894,17 @@ function updatePlay(dt) {
     if (g.cooldown <= 0) g.curAppear = Math.min(1, g.curAppear + dt * 5);
     g.nextAppear = Math.min(1, g.nextAppear + dt * 4);
   }
+
+  g.hintT += dt;
+  if (g.mode === 'time' && !g.over) {
+    const before = Math.ceil(g.timeLeft);
+    g.timeLeft -= dt;
+    if (g.timeLeft <= 10 && g.timeLeft > 0 && Math.ceil(g.timeLeft) < before) Sound.tick(g.timeLeft <= 3);
+    if (g.timeLeft <= 0) { g.timeLeft = 0; g.timeUp = true; triggerGameOver(); }
+  }
+  for (const a of g.timeAdds) a.life += dt;
+  g.timeAdds = g.timeAdds.filter(a => a.life < 1.1);
+  g.missionPop = Math.max(0, g.missionPop - dt * 3);
 
   g.acc += dt;
   let steps = 0;
@@ -1275,23 +1346,32 @@ function drawHUD() {
     ctx.fillStyle = 'rgba(20,40,90,0.35)'; roundRect(tx, ty, tw, 10, 5); ctx.fill();
     ctx.fillStyle = '#ffffff'; roundRect(tx, ty, Math.max(10, tw * k), 10, 5); ctx.fill();
     // bote pendiente, a la izquierda bajo el botón Back
-    text(`+${g.comboPts}`, 84, 150, 34, '#ffffff', { stroke: dark, strokeW: 9 });
-    text(`× ${mult}`, 84, 188, 28, '#ffd21f', { stroke: dark, strokeW: 8 });
+    if (g.mode === 'endless') {
+      text(`+${g.comboPts}`, 84, 150, 34, '#ffffff', { stroke: dark, strokeW: 9 });
+      text(`× ${mult}`, 84, 188, 28, '#ffd21f', { stroke: dark, strokeW: 8 });
+    } else {   // a la izquierda va el reloj / la misión: el bote pasa bajo la siguiente fruta
+      text(`+${g.comboPts}`, 600, 192, 30, '#ffffff', { stroke: dark, strokeW: 8 });
+      text(`× ${mult}`, 666, 192, 26, '#ffd21f', { stroke: dark, strokeW: 7 });
+    }
   }
+
+  drawModeCard();
 
   // combo cobrado
   for (const b of g.banners) {
     const t = b.life, a = t < 1.4 ? 1 : 1 - (t - 1.4) / 0.4;
     const big = b.mult >= 5, s = easeOutBack(Math.min(1, t * 3)) * (big ? 1.12 : 1);
     ctx.save(); ctx.globalAlpha = clamp(a, 0, 1);
-    ctx.translate(W / 2, 250 - t * 20); ctx.scale(s, s); ctx.rotate(-0.06 + (big ? Math.sin(time * 9) * 0.03 : 0));
+    ctx.translate(W / 2, (b.y || 250) - t * 20); ctx.scale(s, s); ctx.rotate(-0.06 + (big ? Math.sin(time * 9) * 0.03 : 0));
     if (big) {   // cada letra de un color del arcoíris, botando
       ctx.font = `700 64px ${FONT}`;
+      const fs = Math.min(64, 64 * 560 / ctx.measureText(b.word).width);   // que no se salga de la pantalla
+      ctx.font = `700 ${fs}px ${FONT}`;
       const chars = [...b.word], ws = chars.map(c => ctx.measureText(c).width);
       let cx = -ws.reduce((p, q) => p + q, 0) / 2;
       chars.forEach((c, i) => {
         const hue = (time * 240 + i * 40) % 360;
-        text(c, cx + ws[i] / 2, -54 + Math.sin(time * 12 + i * 0.7) * 6, 64, `hsl(${hue},100%,65%)`, { stroke: `hsl(${hue},80%,30%)`, strokeW: 14 });
+        text(c, cx + ws[i] / 2, -54 + Math.sin(time * 12 + i * 0.7) * 6, fs, `hsl(${hue},100%,65%)`, { stroke: `hsl(${hue},80%,30%)`, strokeW: 14 });
         cx += ws[i];
       });
     } else text(b.word, 0, -48, 46, '#ffffff', { stroke: '#c8177a', strokeW: 12 });
@@ -1301,9 +1381,61 @@ function drawHUD() {
   }
 
   // siguiente fruta
-  jellyBox(556, 30, 140, 132, 'blue', 40);
-  const nr = [24, 28, 33, 38][g.next] || 38;
-  drawFruit(g.next, 556 + 70, 30 + 66, nr, 0, 0, 0, easeOutBack(g.nextAppear), { seed: 57.1, jelly: true });
+  // la fruta se ajusta al hueco interior de la caja (hojas y rabitos incluidos), sin salirse
+  const nb = { x: 550, y: 26, w: 148, h: 142 }, npad = Math.min(nb.w, nb.h) * 0.14;
+  jellyBox(nb.x, nb.y, nb.w, nb.h, 'blue', 40);
+  const nf = fitFruit(g.next, nb.x + npad + 8, nb.y + npad + 8, nb.w - npad * 2 - 16, nb.h - npad * 2 - 16, [24, 28, 33, 38][g.next] || 38);
+  drawFruit(g.next, nf.cx, nf.cy, nf.r, 0, 0, 0, easeOutBack(g.nextAppear), { seed: 57.1, jelly: true });
+}
+
+// Cuánto sobresale cada sprite por arriba (hojas, rabito), en radios: para encajarlo en un hueco
+const FRUIT_TOP = [1.37, 1.05, 1.49, 1.05, 1.46, 1.47, 1.05];
+// La fruta (su círculo) queda centrada en el hueco, y se reduce lo justo para que hojas y rabitos quepan
+function fitFruit(tier, x, y, w, h, maxR) {
+  const top = FRUIT_TOP[tier] * 1.03, side = 1.03;   // margen por el bamboleo de gelatina
+  const r = Math.min(maxR, w / (2 * side), h / 2 / Math.max(top, side));
+  return { r, cx: x + w / 2, cy: y + h / 2 };
+}
+
+// Tarjeta bajo el botón Back: reloj (contrarreloj) u objetivo (misiones)
+function drawModeCard() {
+  const g = game, x = 14, y = 128, w = 176, h = g.mode === 'missions' ? 84 : 70;
+  if (g.mode === 'time') {
+    const tl = Math.ceil(g.timeLeft), low = g.timeLeft <= 10 && !g.over;
+    const s = low ? 1 + Math.max(0, Math.sin(time * Math.PI * 2)) * 0.08 : 1;
+    ctx.save(); ctx.translate(x + w / 2, y + h / 2); ctx.scale(s, s); ctx.translate(-(x + w / 2), -(y + h / 2));
+    jellyBox(x, y, w, h, low ? 'red' : 'blue');
+    const str = `${Math.floor(tl / 60)}:${String(tl % 60).padStart(2, '0')}`;
+    text(str, x + w / 2, y + h / 2 + 1, 38, '#ffffff', { stroke: JELLY[low ? 'red' : 'blue'][0], strokeW: 9 });
+    ctx.restore();
+    for (const a of g.timeAdds) {
+      ctx.save(); ctx.globalAlpha = 1 - a.life / 1.1;
+      const sc = easeOutBack(Math.min(1, a.life * 5));
+      ctx.translate(x + w + 34, y + h / 2 - a.life * 40); ctx.scale(sc, sc);
+      text(a.text, 0, 0, 32, '#ffd21f', { stroke: '#e69a00', strokeW: 8 });
+      ctx.restore();
+    }
+  } else if (g.mode === 'missions' && g.mission) {
+    const m = g.mission, s = 1 + g.missionPop * 0.15;
+    ctx.save(); ctx.translate(x + w / 2, y + h / 2); ctx.scale(s, s); ctx.translate(-(x + w / 2), -(y + h / 2));
+    jellyBox(x, y, w, h, 'pink');
+    text(`MISSION ${g.missionN + 1}`, x + w / 2, y + 25, 19, '#ffffff', { stroke: JELLY.pink[0], strokeW: 5 });
+    if (m.type === 'make') {
+      const ol = 3, mf = fitFruit(m.tier, x + 24 + ol, y + 34 + ol, 56 - ol * 2, 40 - ol * 2, 20);
+      drawFruitSticker(m.tier, mf.cx, mf.cy, mf.r, 0, ol);   // con reborde blanco para que destaque
+      text(`${m.have}/${m.count}`, x + 116, y + 53, 30, '#ffffff', { stroke: JELLY.pink[0], strokeW: 7 });
+    } else text(`COMBO x${m.mult}`, x + w / 2, y + 53, 28, '#ffffff', { stroke: JELLY.pink[0], strokeW: 7 });
+    ctx.restore();
+  }
+  // pista al empezar
+  if (g.hintT < 4.5) {
+    ctx.save(); ctx.globalAlpha = clamp(Math.min(g.hintT * 3, (4.5 - g.hintT) * 2), 0, 1);
+    const md = MODES.find(mm => mm.id === g.mode) || MODES[0];
+    text(md.name, W / 2, 560, 46, '#ffffff', { stroke: JELLY[md.style][0], strokeW: 12 });
+    text(md.desc, W / 2, 612, 26, '#ffffff', { stroke: 'rgba(30,60,90,0.5)', strokeW: 7, weight: 600 });
+    text('Move & click / tap to drop', W / 2, 652, 24, '#ffffff', { stroke: 'rgba(30,60,90,0.5)', strokeW: 6, weight: 600 });
+    ctx.restore();
+  }
 }
 
 function drawPlay() {
@@ -1402,9 +1534,9 @@ function drawGameOver() {
   ctx.fillStyle = 'rgba(0,0,0,0.15)'; roundRect(px, py + 10, pw, ph, 60); ctx.fill();
   ctx.fillStyle = JELLY.blue[0]; roundRect(px, py, pw, ph, 60); ctx.fill();
   ctx.fillStyle = COL.blueLight; roundRect(px + 26, py + 26, pw - 52, ph - 52, 42); ctx.fill();
-  text('GAME OVER', W / 2, py + 90, 58, '#ffffff', { stroke: JELLY.blue[0], strokeW: 14 });
+  text(g.timeUp ? "TIME'S UP!" : 'GAME OVER', W / 2, py + 90, 58, '#ffffff', { stroke: JELLY.blue[0], strokeW: 14 });
   text(String(g.score), W / 2, py + 185, 84, COL.blue);
-  text('pts', W / 2, py + 240, 30, COL.blue, { weight: 600 });
+  text(g.mode === 'missions' ? `pts · ${g.missionN} mission${g.missionN === 1 ? '' : 's'}` : 'pts', W / 2, py + 240, 30, COL.blue, { weight: 600 });
   const bestStr = (g.newBest ? 'NEW BEST! ' : 'Best: ') + best;
   ctx.font = `700 30px ${FONT}`;
   const bw = ctx.measureText(bestStr).width, bx = W / 2 - (bw + 46) / 2;
@@ -1542,17 +1674,27 @@ function drawMenu() {
   button('play', W / 2 - 170, 495, 340, 130, 'PLAY', 'green', 64, () => newGame());
   ctx.restore();
 
-  // récord
-  { // estrella + texto centrados como grupo, con hueco entre ellos (el texto cambia de ancho)
-    const label = 'Best: ' + best, sw = 46, gap = 18;
-    ctx.font = `700 36px ${FONT}`;
-    const tw = ctx.measureText(label).width + 10, x0 = W / 2 - (sw + gap + tw) / 2;
-    drawOutlinedImage('star', x0, 666, sw, 45, 5, JELLY.blue[0]);
-    text(label, x0 + sw + gap, 689, 36, '#ffffff', { stroke: JELLY.blue[0], strokeW: 10, align: 'left' });
+  // selector de modo
+  {
+    const md = curMode(), my = 642, mh = 62;
+    menu.modePop = Math.max(0, (menu.modePop || 0) - 0.08);
+    button('modeL', W / 2 - 250, my, 72, mh, '‹', 'blue', 50, () => changeMode(-1));
+    button('modeR', W / 2 + 178, my, 72, mh, '›', 'blue', 50, () => changeMode(1));
+    const s = 1 + menu.modePop * 0.12;
+    ctx.save(); ctx.translate(W / 2, my + mh / 2); ctx.scale(s, s); ctx.translate(-W / 2, -(my + mh / 2));
+    jellyBox(W / 2 - 165, my, 330, mh, md.style);
+    text(md.name, W / 2, my + mh / 2 + 1, 34, '#ffffff', { stroke: JELLY[md.style][0], strokeW: 9 });
+    ctx.restore();
   }
-
-  text('Move & click / tap to drop', W / 2, 748, 28, '#ffffff', { stroke: 'rgba(30,60,90,0.45)', strokeW: 7, weight: 600 });
-  text('Merge equal fruits to grow them!', W / 2, 784, 28, '#ffffff', { stroke: 'rgba(30,60,90,0.45)', strokeW: 7, weight: 600 });
+  // récord del modo elegido
+  { // estrella + texto centrados como grupo, con hueco entre ellos (el texto cambia de ancho)
+    const label = 'Best: ' + best, sw = 40, gap = 14;
+    ctx.font = `700 32px ${FONT}`;
+    const tw = ctx.measureText(label).width + 10, x0 = W / 2 - (sw + gap + tw) / 2;
+    drawOutlinedImage('star', x0, 720, sw, 39, 5, JELLY.blue[0]);
+    text(label, x0 + sw + gap, 740, 32, '#ffffff', { stroke: JELLY.blue[0], strokeW: 9, align: 'left' });
+  }
+  text(curMode().desc, W / 2, 784, 26, '#ffffff', { stroke: 'rgba(30,60,90,0.45)', strokeW: 7, weight: 600 });
 
   // cadena de evolución
   const px = 24, py = 806, pw = W - 48, ph = 166;
@@ -1652,6 +1794,8 @@ window.addEventListener('keydown', e => {
   if (['Space', 'ArrowLeft', 'ArrowRight', 'ArrowDown', 'ArrowUp'].includes(e.code)) e.preventDefault();
   if (e.repeat) return;
   if (scene === 'menu' && (e.code === 'Enter' || e.code === 'Space')) newGame();
+  else if (scene === 'menu' && (e.code === 'ArrowLeft' || e.code === 'KeyA')) { changeMode(-1); Sound.click(); }
+  else if (scene === 'menu' && (e.code === 'ArrowRight' || e.code === 'KeyD')) { changeMode(1); Sound.click(); }
   else if (scene === 'play') {
     if (game.over) {
       if (game.panelT >= 1 && (e.code === 'Enter' || e.code === 'Space')) newGame();
