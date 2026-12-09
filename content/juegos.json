@@ -856,6 +856,31 @@
         "enlace": ""
       },
       {
+        "archivo": "img/up-g-robot.jpg",
+        "titulo": "El robot guía",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/up-g-pasillo.jpg",
+        "titulo": "Pasillo del primer nivel",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/up-g-codigo.jpg",
+        "titulo": "La sala del código fuente",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/up-g-bsod.jpg",
+        "titulo": "Pantalla azul final",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/up-g-menu.jpg",
+        "titulo": "Menú principal",
+        "enlace": ""
+      },
+      {
         "archivo": "img/up-g-arma2.jpg",
         "titulo": "Arma final",
         "enlace": ""
@@ -923,6 +948,10 @@
       {
         "texto": "Jugar en itch.io",
         "url": "https://ramon-matas.itch.io/untitled-project"
+      },
+      {
+        "texto": "Leer el GDD (PDF)",
+        "url": "docs/GDD_UntitledProject.pdf"
       }
     ],
     "proceso": [
@@ -964,9 +993,15 @@
       },
       {
         "titulo": "Borrón y cuenta nueva",
-        "texto": "Tras suspender cambiamos toda la estética y el diseño. Nos fijamos en Portal y otros juegos de puzles: estética abstracta que aprovecha lo meta del juego inacabado y salas cerradas para que el gameplay se entienda mejor y sea más inmersivo. Adoptamos un estilo brutalista que nos permitió usar una herramienta de UVs automáticas en Blender, y todo quedó mucho mejor integrado. Por fin el jugador sentía que cambiaba cosas del juego para avanzar. Quitamos los personajes y todo lo demás, menos las mecánicas.",
+        "texto": "Tras suspender cambiamos toda la estética y el diseño. En las pruebas con jugadores vimos que se distraían con edificios, farolas o bidones, así que apostamos por algo mucho más minimalista. Nos fijamos en Portal y otros juegos de puzles: estética abstracta que aprovecha lo meta del juego inacabado y salas cerradas para que el gameplay se entienda mejor y sea más inmersivo. Adoptamos un estilo brutalista con piezas tileables de varios tamaños (6×6×1, 3×3×1…) que encajan entre sí para montar los niveles rápido. Las UVs se desplegaban casi solas con DreamUV en Blender y todas las piezas compartían el mismo mapa de texturas y material. Por fin el jugador sentía que cambiaba cosas del juego para avanzar. Quitamos los personajes y todo lo demás, menos las mecánicas.",
         "imagen": "img/up-p-brutal.jpg",
         "pie": "Pruebas de UVs automáticas y resultado final"
+      },
+      {
+        "titulo": "Un color por mecánica",
+        "texto": "Las salas no tienen luz natural, sino grandes paneles de luz artificial muy intensos, con mucho claroscuro. Así controlábamos la iluminación y la usábamos para enseñar: cada nivel tiene el color de la mecánica que estás aprendiendo. Los mismos colores aparecen en el panel de código que sale sobre cada objeto interactuable, imitando los de Visual Studio: azul para las físicas, naranja para las colisiones, amarillo para la visibilidad y violeta para las animaciones.",
+        "imagen": "img/up-g-pasillo.jpg",
+        "pie": "Pasillo del primer nivel"
       },
       {
         "titulo": "Dos armas",
@@ -975,10 +1010,22 @@
         "pie": "Primera arma y arma final"
       },
       {
+        "titulo": "Una interfaz hecha de código",
+        "texto": "Toda la interfaz imita un editor de código inspirado en Visual Studio: el menú principal, las opciones y los créditos son funciones con sus llaves y números de línea, y los botones parecen líneas de código. Dentro del juego, el menú del objeto interactuable es diegético: flota sobre lo que apuntas con la pistola y solo muestra las propiedades que puedes cambiar.",
+        "imagen": "img/up-g-menu.jpg",
+        "pie": "Menú principal con estética de código"
+      },
+      {
         "titulo": "La voz del desarrollador",
         "texto": "Añadimos una grabadora en la pistola que te habla a medida que avanzas por las salas. Quien te habla es el desarrollador del juego desde fuera: quiere ayudarte a escapar del juego corrupto que no pudo terminar, mientras el propio juego intenta encerrarte. Como en Portal, el juego es tu enemigo y tienes que «romperlo» o engañarlo para salir. No llegamos a dar con un tono tan redondo como el de nuestras referencias, pero quedó una demo curiosa que llamó la atención en el Indie Dev Day 2022 y en las jornadas de puertas abiertas de la universidad.",
         "imagen": "img/up-g-radio.jpg",
         "pie": "Sala de la radio"
+      },
+      {
+        "titulo": "Romper el juego",
+        "texto": "El juego tiene cinco niveles lineales: los cuatro primeros enseñan una mecánica cada uno y el último las combina todas. Un pequeño robot te recibe al principio de cada nivel y te explica la mecánica nueva, y el propio mundo es otro personaje que te habla con textos para despistarte y que no llegues al final. Cuanto más avanzas, más inacabado y con más glitches está todo: el robot acaba perdiendo la cabeza, se corta la comunicación con el creador y terminas en una sala que representa el código fuente del juego. Al romperla, el juego se cierra con una pantalla azul de Windows.",
+        "imagen": "img/up-g-codigo.jpg",
+        "pie": "La sala del código fuente"
       }
     ]
   },
