@@ -243,6 +243,10 @@ content:
               - name: titulo
                 label: Título
                 type: string
+              - name: fila
+                label: Fila (personaje)
+                type: string
+                description: Los sprites con el mismo nombre de fila se muestran juntos en una fila. Pon primero el estático.
               - name: fondoClaro
                 label: Fondo claro
                 type: boolean
@@ -591,6 +595,10 @@ content:
               - name: titulo
                 label: Título
                 type: string
+              - name: fila
+                label: Fila (personaje)
+                type: string
+                description: Los sprites con el mismo nombre de fila se muestran juntos en una fila. Pon primero el estático.
               - name: fondoClaro
                 label: Fondo claro
                 type: boolean

@@ -595,36 +595,49 @@
         "texto": "Un pez viajero en el tiempo. Sprites de 36×36 px con animaciones de reposo, carrera, dash y parry para devolver las balas.",
         "piezas": [
           {
+            "archivo": "img/cf-s-fish-static.png",
+            "titulo": "Estático",
+            "fila": "Chrono Fish"
+          },
+          {
             "archivo": "img/cf-s-fish-idle.gif",
-            "titulo": "Reposo"
+            "titulo": "Reposo",
+            "fila": "Chrono Fish"
           },
           {
             "archivo": "img/cf-s-fish-talk.gif",
-            "titulo": "Hablando"
+            "titulo": "Hablando",
+            "fila": "Chrono Fish"
           },
           {
             "archivo": "img/cf-s-fish-run.gif",
-            "titulo": "Correr"
+            "titulo": "Correr",
+            "fila": "Chrono Fish"
           },
           {
             "archivo": "img/cf-s-fish-dash.gif",
-            "titulo": "Dash"
+            "titulo": "Dash",
+            "fila": "Chrono Fish"
           },
           {
             "archivo": "img/cf-s-fish-parry.gif",
-            "titulo": "Parry"
+            "titulo": "Parry",
+            "fila": "Chrono Fish"
           },
           {
             "archivo": "img/cf-s-fish-parryrun.gif",
-            "titulo": "Parry corriendo"
+            "titulo": "Parry corriendo",
+            "fila": "Chrono Fish"
           },
           {
             "archivo": "img/cf-s-fish-hurt.gif",
-            "titulo": "Daño"
+            "titulo": "Daño",
+            "fila": "Chrono Fish"
           },
           {
             "archivo": "img/cf-s-fish-death.gif",
-            "titulo": "Efecto de muerte"
+            "titulo": "Efecto de muerte",
+            "fila": "Chrono Fish"
           }
         ]
       },
@@ -633,113 +646,218 @@
         "texto": "Máscaras y tótems inspirados en el arte azteca, cada uno con su propio patrón de ataque.",
         "piezas": [
           {
+            "archivo": "img/cf-s-e1-static.png",
+            "titulo": "Estático",
+            "fila": "Guerrero tiki"
+          },
+          {
             "archivo": "img/cf-s-e1-idle.gif",
-            "titulo": "Guerrero tiki · reposo"
+            "titulo": "Reposo",
+            "fila": "Guerrero tiki"
           },
           {
             "archivo": "img/cf-s-e1-run.gif",
-            "titulo": "Guerrero tiki · correr"
+            "titulo": "Correr",
+            "fila": "Guerrero tiki"
           },
           {
             "archivo": "img/cf-s-e1-attack.gif",
-            "titulo": "Guerrero tiki · ataque"
+            "titulo": "Ataque",
+            "fila": "Guerrero tiki"
+          },
+          {
+            "archivo": "img/cf-s-fire-static.png",
+            "titulo": "Estático",
+            "fila": "Tiki de fuego"
           },
           {
             "archivo": "img/cf-s-fire-run.gif",
-            "titulo": "Tiki de fuego · correr"
+            "titulo": "Correr",
+            "fila": "Tiki de fuego"
           },
           {
             "archivo": "img/cf-s-fire-attack.gif",
-            "titulo": "Tiki de fuego · ataque"
+            "titulo": "Ataque",
+            "fila": "Tiki de fuego"
+          },
+          {
+            "archivo": "img/cf-s-e2-static.png",
+            "titulo": "Estático",
+            "fila": "Máscara tótem"
           },
           {
             "archivo": "img/cf-s-e2-idle.gif",
-            "titulo": "Máscara tótem · reposo"
+            "titulo": "Reposo",
+            "fila": "Máscara tótem"
           },
           {
             "archivo": "img/cf-s-e2-attack.gif",
-            "titulo": "Máscara tótem · ataque"
+            "titulo": "Ataque",
+            "fila": "Máscara tótem"
           },
           {
-            "archivo": "img/cf-s-spider-idle.gif",
-            "titulo": "Araña · reposo"
-          },
-          {
-            "archivo": "img/cf-s-spider-walk.gif",
-            "titulo": "Araña · andar"
-          },
-          {
-            "archivo": "img/cf-s-spider-attack.gif",
-            "titulo": "Araña · ataque"
-          },
-          {
-            "archivo": "img/cf-s-trap-idle.gif",
-            "titulo": "Trampero · reposo"
-          },
-          {
-            "archivo": "img/cf-s-trap-attack.gif",
-            "titulo": "Trampero · ataque"
-          },
-          {
-            "archivo": "img/cf-s-triple-walk.gif",
-            "titulo": "Tótem andante"
-          },
-          {
-            "archivo": "img/cf-s-triple-shoot.gif",
-            "titulo": "Tótem andante · disparo"
-          },
-          {
-            "archivo": "img/cf-s-turret.gif",
-            "titulo": "Torreta de piedra"
-          },
-          {
-            "archivo": "img/cf-s-zz-walk.gif",
-            "titulo": "Serpiente · andar"
-          },
-          {
-            "archivo": "img/cf-s-zz-shoot.gif",
-            "titulo": "Serpiente · disparo"
-          },
-          {
-            "archivo": "img/cf-s-mask-idle.gif",
-            "titulo": "Máscara voladora · reposo"
+            "archivo": "img/cf-s-mask-static.png",
+            "titulo": "Estático",
+            "fila": "Máscara voladora"
           },
           {
             "archivo": "img/cf-s-mask-attack.gif",
-            "titulo": "Máscara voladora · ataque"
+            "titulo": "Ataque",
+            "fila": "Máscara voladora"
+          },
+          {
+            "archivo": "img/cf-s-spider-static.png",
+            "titulo": "Estático",
+            "fila": "Araña"
+          },
+          {
+            "archivo": "img/cf-s-spider-idle.gif",
+            "titulo": "Reposo",
+            "fila": "Araña"
+          },
+          {
+            "archivo": "img/cf-s-spider-walk.gif",
+            "titulo": "Andar",
+            "fila": "Araña"
+          },
+          {
+            "archivo": "img/cf-s-spider-attack.gif",
+            "titulo": "Ataque",
+            "fila": "Araña"
+          },
+          {
+            "archivo": "img/cf-s-trap-static.png",
+            "titulo": "Estático",
+            "fila": "Trampero"
+          },
+          {
+            "archivo": "img/cf-s-trap-idle.gif",
+            "titulo": "Reposo",
+            "fila": "Trampero"
+          },
+          {
+            "archivo": "img/cf-s-trap-attack.gif",
+            "titulo": "Ataque",
+            "fila": "Trampero"
+          },
+          {
+            "archivo": "img/cf-s-trap-spikes.gif",
+            "titulo": "Pinchos",
+            "fila": "Trampero",
+            "fondoClaro": true
+          },
+          {
+            "archivo": "img/cf-s-triple-static.png",
+            "titulo": "Estático",
+            "fila": "Tótem andante"
+          },
+          {
+            "archivo": "img/cf-s-triple-walk.gif",
+            "titulo": "Andar",
+            "fila": "Tótem andante"
+          },
+          {
+            "archivo": "img/cf-s-triple-shoot.gif",
+            "titulo": "Disparo",
+            "fila": "Tótem andante"
+          },
+          {
+            "archivo": "img/cf-s-triple-bullet.png",
+            "titulo": "Bala",
+            "fila": "Tótem andante"
+          },
+          {
+            "archivo": "img/cf-s-turret-static.png",
+            "titulo": "Estático",
+            "fila": "Torreta de piedra"
+          },
+          {
+            "archivo": "img/cf-s-turret.gif",
+            "titulo": "Disparo",
+            "fila": "Torreta de piedra"
+          },
+          {
+            "archivo": "img/cf-s-zz-static.png",
+            "titulo": "Estático",
+            "fila": "Serpiente"
+          },
+          {
+            "archivo": "img/cf-s-zz-walk.gif",
+            "titulo": "Andar",
+            "fila": "Serpiente"
+          },
+          {
+            "archivo": "img/cf-s-zz-shoot.gif",
+            "titulo": "Disparo",
+            "fila": "Serpiente"
+          },
+          {
+            "archivo": "img/cf-s-zz-bullet.png",
+            "titulo": "Bala",
+            "fila": "Serpiente"
           }
         ]
       },
       {
         "grupo": "Kukulkán, el jefe final",
-        "texto": "La serpiente emplumada: sprites de 144×168 px para la cabeza, con fases de disparo, embestida, aturdimiento y derrota.",
+        "texto": "La serpiente emplumada: sprites de 144×168 px para la cabeza, con fases de disparo, embestida, aturdimiento y derrota, además de las piezas del cuerpo y la cola.",
         "ancho": true,
         "piezas": [
           {
+            "archivo": "img/cf-s-boss-static.png",
+            "titulo": "Estático",
+            "fila": "Kukulkán"
+          },
+          {
             "archivo": "img/cf-s-boss-idle.gif",
-            "titulo": "Reposo"
+            "titulo": "Reposo",
+            "fila": "Kukulkán"
           },
           {
             "archivo": "img/cf-s-boss-shoot.gif",
-            "titulo": "Disparo"
+            "titulo": "Disparo",
+            "fila": "Kukulkán"
           },
           {
             "archivo": "img/cf-s-boss-tackle.gif",
-            "titulo": "Embestida"
+            "titulo": "Embestida",
+            "fila": "Kukulkán"
           },
           {
             "archivo": "img/cf-s-boss-weaken.gif",
-            "titulo": "Aturdido"
+            "titulo": "Aturdido",
+            "fila": "Kukulkán"
           },
           {
             "archivo": "img/cf-s-boss-death.gif",
-            "titulo": "Derrota"
+            "titulo": "Derrota",
+            "fila": "Kukulkán"
+          },
+          {
+            "archivo": "img/cf-s-boss-tail.gif",
+            "titulo": "Cola",
+            "fila": "Kukulkán"
+          },
+          {
+            "archivo": "img/cf-s-boss-body.png",
+            "titulo": "Cuerpo",
+            "fila": "Kukulkán"
+          },
+          {
+            "archivo": "img/cf-s-boss-body2.png",
+            "titulo": "Cuerpo · pieza 2",
+            "fila": "Kukulkán"
+          },
+          {
+            "archivo": "img/cf-s-boss-bullet.png",
+            "titulo": "Bala",
+            "fila": "Kukulkán"
           }
         ]
       },
       {
-        "grupo": "Balas y efectos",
-        "texto": "Proyectiles de los enemigos en varios colores, su impacto al romperse y un remolino de partículas.",
+        "grupo": "Balas e impactos",
+        "texto": "Balas de los enemigos en varios colores y su impacto al romperse.",
         "piezas": [
           {
             "archivo": "img/cf-s-bullets.gif",
@@ -747,16 +865,11 @@
           },
           {
             "archivo": "img/cf-s-bullet-red.gif",
-            "titulo": "Bala alargada"
+            "titulo": "Bala de fuego"
           },
           {
             "archivo": "img/cf-s-bullet-hit.gif",
             "titulo": "Impacto de bala"
-          },
-          {
-            "archivo": "img/cf-s-swirl.gif",
-            "titulo": "Remolino de partículas",
-            "fondoClaro": true
           }
         ]
       },

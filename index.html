@@ -715,7 +715,11 @@ html.poster .lid-front.case.cs-light .cs-top{color:#1d1e22}
 .g-spr-im.light{background:#d8d5df repeating-conic-gradient(#d8d5df 0 25%,#cdcad6 0 50%) 0 0/16px 16px}
 .g-spr-it:hover .g-spr-im{transform:translateY(-2px);box-shadow:inset 0 0 0 2px var(--cc)}
 .g-spr-im img{width:82%;height:82%;object-fit:contain;image-rendering:pixelated}
-@media (max-width:560px){.g-spr-grid,.g-spr-grid.wide{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.g-spr-it small{font-size:11.5px}}
+@media (max-width:560px){.g-spr-grid,.g-spr-grid.wide{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.g-spr-rows{display:flex;flex-direction:column;gap:14px}
+.g-spr-row{display:flex;flex-direction:column;gap:6px;padding-top:12px;border-top:1px dashed color-mix(in srgb,var(--muted) 35%,transparent)}
+.g-spr-row:first-child{border-top:0;padding-top:0}
+.g-spr-rn{font:800 12.5px var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--cc)}
+.g-spr-it small{font-size:11.5px}}
 .g-spr-it small{font-size:12.5px;font-weight:700;color:var(--muted);line-height:1.25}
 .g-proc{display:flex;flex-direction:column;gap:18px}
 .g-step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(16px,2.6vw,28px);align-items:center;padding:16px;border-radius:18px;background:var(--surface-2);box-shadow:inset 4px 0 0 var(--cc)}
@@ -909,7 +913,7 @@ function fromGame(g){
   const iv = g.investigacion && (g.investigacion.titulo || g.investigacion.pdf) ? {t:esc(g.investigacion.titulo), sub:esc(g.investigacion.subtitulo), txt:esc(g.investigacion.texto),
     pts:strs(g.investigacion.puntos) || [], pdf:g.investigacion.pdf ? P(g.investigacion.pdf) : '', im:g.investigacion.imagen ? P(g.investigacion.imagen) : '', pages:esc(g.investigacion.paginas)} : null;
   const sp = list(g.sprites).filter(x => x.grupo && list(x.piezas).length).map(x => ({t:esc(x.grupo), txt:esc(x.texto), wide:!!x.ancho,
-    items:list(x.piezas).filter(y => y.archivo).map(y => ({im:P(y.archivo), t:esc(y.titulo), light:!!y.fondoClaro}))}));
+    items:list(x.piezas).filter(y => y.archivo).map(y => ({im:P(y.archivo), t:esc(y.titulo), light:!!y.fondoClaro, row:esc(y.fila)}))}));
   return {
     id: uniqueId(g.titulo), kind:'game', title: esc(g.titulo), year: esc(g.anio), genre: esc(g.genero),
     caseColor: /^#[0-9a-f]{6}$/i.test(g.colorCaja||'') ? g.colorCaja : '', dev: esc(g.desarrollador || g.estudio),
@@ -1552,7 +1556,11 @@ function render(i){
         ${it.research.pts.length?`<ul class="g-tfg-pts">${it.research.pts.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}
         ${it.research.pdf?`<div class="actions"><a class="btn g-tfg-btn" href="${it.research.pdf}" target="_blank" rel="noopener">Leer el TFG (PDF) ↗</a></div>`:''}</div></div></section>`:'', G=()=>it.gallery?`<section class="g-block">${simple?'':H('Arte del proyecto')}${gallery(it.gallery)}</section>`:'', S=()=>(it.sprites?`<section class="g-block">${H('Sprites y animaciones')}<div class="g-spr">${it.sprites.map(g=>`<div class="g-spr-grp">
         <div class="g-spr-hd"><h5>${g.t}</h5>${g.txt?`<p>${g.txt}</p>`:''}</div>
-        <div class="g-spr-grid${g.wide?' wide':''}">${g.items.map(x=>`<button type="button" class="g-spr-it" data-act="view" data-src="${x.im}" data-t="${(g.t+' · '+x.t).replace(/"/g,'')}"><span class="g-spr-im${x.light?' light':''}"><img src="${x.im}" alt="${x.t}" loading="lazy" decoding="async"></span><small>${x.t}</small></button>`).join('')}</div></div>`).join('')}</div></section>`:'');
+        ${(()=>{const it1=x=>`<button type="button" class="g-spr-it" data-act="view" data-src="${x.im}" data-t="${((x.row||g.t)+' · '+x.t).replace(/"/g,'')}"><span class="g-spr-im${x.light?' light':''}"><img src="${x.im}" alt="${x.t}" loading="lazy" decoding="async"></span><small>${x.t}</small></button>`,
+          grid=l=>`<div class="g-spr-grid${g.wide?' wide':''}">${l.map(it1).join('')}</div>`;
+          if(!g.items.some(x=>x.row)) return grid(g.items);
+          const rows=[]; g.items.forEach(x=>{const r=rows.find(r=>r.n===x.row); r?r.l.push(x):rows.push({n:x.row,l:[x]});});
+          return `<div class="g-spr-rows">${rows.map(r=>`<div class="g-spr-row">${r.n&&rows.length>1?`<span class="g-spr-rn">${r.n}</span>`:''}${grid(r.l)}</div>`).join('')}</div>`;})()}</div>`).join('')}</div></section>`:'');
         return it.sprites ? S()+G()+Pr()+R() : Pr()+R()+G(); })()}
       ${it.awards||it.scores?`<section class="g-block">${H('Premios y críticas')}${reception(it)}</section>`:''}
       ${rest.length?`<section class="g-block">${H('Enlaces')}${linksHTML(rest,false)}</section>`:''}
