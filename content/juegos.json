@@ -358,6 +358,17 @@
       "Photoshop",
       "Unity"
     ],
+    "equipo": {
+      "estudio": "Koala in a Box",
+      "integrantes": [
+        "Diego Requena Salmeron",
+        "Francesc Ausió i Navarro",
+        "Ian Dorado Rivillas",
+        "Joan Mesalles Campos",
+        "Josep Albareda Solans",
+        "Sara Yang"
+      ]
+    },
     "enlaces": [
       {
         "texto": "Jugar en itch.io",
@@ -558,6 +569,15 @@
       "Aseprite",
       "Photoshop"
     ],
+    "equipo": {
+      "estudio": "Olympia Studio",
+      "integrantes": [
+        "Aarón Deza Zapata",
+        "Diego Requena Salmeron",
+        "Francesc Borras Lleida",
+        "Jordi Planas Martínez"
+      ]
+    },
     "enlaces": [
       {
         "texto": "Jugar en itch.io",
@@ -947,10 +967,10 @@
     "equipo": {
       "estudio": "Beluga Games",
       "integrantes": [
-        "Martí Barnils i Vilar",
-        "Ramón Matas Aleacar",
+        "Diego Requena Salmeron",
         "Georgina Linuesa Gómez",
-        "Diego Requena Salmeron"
+        "Martí Barnils i Vilar",
+        "Ramón Matas Aleacar"
       ]
     },
     "enlaces": [
@@ -1089,6 +1109,14 @@
       "Maya",
       "Unity"
     ],
+    "equipo": {
+      "estudio": "Patè Ibiza",
+      "integrantes": [
+        "Aitor Garrido",
+        "Diego Requena Salmeron",
+        "Joan Mesalles Campos"
+      ]
+    },
     "enlaces": [
       {
         "texto": "Jugar en itch.io",
