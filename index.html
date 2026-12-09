@@ -846,7 +846,7 @@ html.poster .deco{--gr:round(down,100vw - 16px,50px);--gb:round(down,100vh,50px)
     <div class="me"><img class="avatar" src="img/avatar.png" alt="Avatar de Diego Requena"><div><span class="bn-kicker">Portfolio // Game Art</span><h1>Diego Requena</h1><p>Artista 2D / 3D · Barcelona</p></div></div>
     <nav class="icons" aria-label="Secciones">
       <button type="button" class="ico" data-open="about" aria-label="Sobre mí"><svg viewBox="0 0 32 32"><path d="M2 6h28v20H2z" fill="#3cb54a"/><path d="M6 11h8v10H6z" fill="#fff"/><path d="M18 12h8M18 16h8M18 20h5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="square"/></svg><span class="tip">Sobre mí</span></button>
-      <a class="ico" id="cv-link" href="docs/cv.pdf" download="CV_Diego_Requena.pdf" target="_blank" rel="noopener" aria-label="Descargar CV"><svg viewBox="0 0 32 32"><path d="M5 2h15l7 7v21H5z" fill="#2f8fe8"/><path d="M16 11v10M11 16.5l5 5 5-5M10 25.5h12" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="square"/></svg><span class="tip">Descargar CV</span></a>
+      <a class="ico" id="cv-link" href="docs/cv-2026-12.pdf" download="CV_Diego_Requena.pdf" target="_blank" rel="noopener" aria-label="Descargar CV"><svg viewBox="0 0 32 32"><path d="M5 2h15l7 7v21H5z" fill="#2f8fe8"/><path d="M16 11v10M11 16.5l5 5 5-5M10 25.5h12" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="square"/></svg><span class="tip">Descargar CV</span></a>
       <button type="button" class="ico" data-open="contact" aria-label="Contacto"><svg viewBox="0 0 32 32"><path d="M2 6h28v20H2z" fill="#f0553a"/><path d="M3 8l13 9.5L29 8" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="square"/></svg><span class="tip">Contacto</span></button>
       <button type="button" class="ico" id="snd" aria-pressed="true" aria-label="Sonido"><svg viewBox="0 0 32 32"><path d="M2 11h7l9-7v24l-9-7H2z" fill="#8b8e93"/><path d="M22 12l3 4-3 4M26.5 8.5l4 7.5-4 7.5" stroke="#8b8e93" stroke-width="2.6" fill="none" stroke-linecap="square"/></svg><span class="tip">Sonido</span></button>
     </nav>
@@ -975,7 +975,7 @@ if (!ITEMS.some(i=>i.kind==='art')) document.getElementById('sec-art').hidden = 
 if (ITEMS.some(i=>i.kind==='project')) document.getElementById('sec-proj').hidden = false;
 
 /* cabecera desde el perfil */
-const CV = String(PERFIL.cv || 'docs/cv.pdf').replace(/^\/+/, '');
+const CV = String(PERFIL.cv || 'docs/cv-2026-12.pdf').replace(/^\/+/, '');
 document.querySelector('.me h1').textContent = PERFIL.nombre || '';
 if (PERFIL.nombre) document.title = PERFIL.nombre + ' Portfolio';   // el nombre de la pestaña sigue al del panel
 document.querySelector('.me p').textContent = [PERFIL.profesion, PERFIL.ciudad].filter(Boolean).join(' · ');
