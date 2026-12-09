@@ -211,7 +211,8 @@
       "url": "juegos/jelly-fruits/index.html",
       "titulo": "Jugar aquí",
       "proporcion": "711/1104",
-      "portada": "img/jf-ss-1.jpg"
+      "portada": "img/jf-ss-1.jpg",
+      "fondo": "img/jf-fondo.jpg"
     },
     "descripcion": "Jelly Fruits es una versión jugable que hice para reaprovechar los assets de un proyecto abandonado: un juego casual en el que fui el artista general de assets.\n\nEs un puzle de soltar y fusionar frutas de gelatina: dos iguales se fusionan en una más grande hasta llegar a la sandía, y encadenar fusiones sube el multiplicador de combo. Las frutas son blanditas, parpadean, se sorprenden con los golpes y hacen grititos.\n\nNo soy programador: el juego está programado con IA (Claude Code), a partir de mis assets y mis indicaciones.",
     "papel": "",

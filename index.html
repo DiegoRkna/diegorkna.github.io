@@ -918,7 +918,7 @@ function fromGame(g){
     bg: c.fondo ? P(c.fondo) : null, logo: c.logo ? P(c.logo) : null, full: c.completo ? P(c.completo) : null, manualImg: g.manual ? P(g.manual) : null,
     logoW: Number(c.tamanoLogo) || 80, shade: (Number(c.oscurecer) || 0) / 100, logoCss: LOGO_POS[c.posicionLogo] || '',
     play: g.jugable && g.jugable.url ? {src: P(g.jugable.url), label: esc(g.jugable.titulo || 'Jugar aquí'), ratio: esc(g.jugable.proporcion || '16/9'),
-      poster: g.jugable.portada ? P(g.jugable.portada) : P(c.fondo), fill: P(c.fondo)} : null,
+      poster: g.jugable.portada ? P(g.jugable.portada) : P(c.fondo), fill: P(g.jugable.fondo || c.fondo || g.imagenDisco)} : null,
     video: vid ? {id: vid, label: esc(tr.titulo || 'Tráiler'), thumb: tr.miniatura ? P(tr.miniatura) : `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`} : null,
     blurb: esc(g.descripcion), role: esc(g.papel), did: strs(g.queHice), tools: strs(g.herramientas), team: (g.equipo && (g.equipo.estudio || list(g.equipo.integrantes).length)) ? {name: esc(g.equipo.estudio), people: (strs(g.equipo.integrantes) || [])} : null,
     process: pr.length ? pr : null, research: iv, sprites: sp.length ? sp : null,

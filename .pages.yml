@@ -150,6 +150,11 @@ content:
             label: Imagen antes de jugar
             type: image
             options: { media: imagenes }
+          - name: fondo
+            label: Fondo de los lados de la ventana
+            type: image
+            description: Se ve a los lados del juego mientras se juega.
+            options: { media: imagenes }
       - name: trailer
         label: Tráiler
         type: object
@@ -488,6 +493,11 @@ content:
           - name: portada
             label: Imagen antes de jugar
             type: image
+            options: { media: imagenes }
+          - name: fondo
+            label: Fondo de los lados de la ventana
+            type: image
+            description: Se ve a los lados del juego mientras se juega.
             options: { media: imagenes }
       - name: trailer
         label: Tráiler
