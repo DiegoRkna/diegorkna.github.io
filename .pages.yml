@@ -243,6 +243,10 @@ content:
               - name: titulo
                 label: Título
                 type: string
+              - name: fondoClaro
+                label: Fondo claro
+                type: boolean
+                description: Actívalo si el sprite es oscuro y no se ve sobre el fondo de la tarjeta.
       - name: investigacion
         label: Investigación (TFG u otro documento)
         type: object
@@ -587,6 +591,10 @@ content:
               - name: titulo
                 label: Título
                 type: string
+              - name: fondoClaro
+                label: Fondo claro
+                type: boolean
+                description: Actívalo si el sprite es oscuro y no se ve sobre el fondo de la tarjeta.
       - name: investigacion
         label: Investigación (TFG u otro documento)
         type: object

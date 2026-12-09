@@ -685,6 +685,10 @@
             "titulo": "Tótem andante"
           },
           {
+            "archivo": "img/cf-s-triple-shoot.gif",
+            "titulo": "Tótem andante · disparo"
+          },
+          {
             "archivo": "img/cf-s-turret.gif",
             "titulo": "Torreta de piedra"
           },
@@ -695,6 +699,14 @@
           {
             "archivo": "img/cf-s-zz-shoot.gif",
             "titulo": "Serpiente · disparo"
+          },
+          {
+            "archivo": "img/cf-s-mask-idle.gif",
+            "titulo": "Máscara voladora · reposo"
+          },
+          {
+            "archivo": "img/cf-s-mask-attack.gif",
+            "titulo": "Máscara voladora · ataque"
           }
         ]
       },
@@ -722,6 +734,29 @@
           {
             "archivo": "img/cf-s-boss-death.gif",
             "titulo": "Derrota"
+          }
+        ]
+      },
+      {
+        "grupo": "Balas y efectos",
+        "texto": "Proyectiles de los enemigos en varios colores, su impacto al romperse y un remolino de partículas.",
+        "piezas": [
+          {
+            "archivo": "img/cf-s-bullets.gif",
+            "titulo": "Balas"
+          },
+          {
+            "archivo": "img/cf-s-bullet-red.gif",
+            "titulo": "Bala alargada"
+          },
+          {
+            "archivo": "img/cf-s-bullet-hit.gif",
+            "titulo": "Impacto de bala"
+          },
+          {
+            "archivo": "img/cf-s-swirl.gif",
+            "titulo": "Remolino de partículas",
+            "fondoClaro": true
           }
         ]
       },
