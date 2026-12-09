@@ -524,6 +524,11 @@
         "enlace": ""
       },
       {
+        "archivo": "img/cf-g-ilustracion.jpg",
+        "titulo": "Ilustración del flyer",
+        "enlace": ""
+      },
+      {
         "archivo": "img/cf-g-kuku.jpg",
         "titulo": "Ilustración de Kukulkán",
         "enlace": ""
@@ -767,8 +772,8 @@
       {
         "titulo": "Del boceto a la ilustración",
         "texto": "Antes de pasar al pixel art, los personajes se bocetaban a línea para fijar formas y proporciones. El boceto de Kukulkán acabó convertido en la ilustración del flyer.",
-        "imagen": "img/cf-p-boceto.jpg",
-        "pie": "Boceto e ilustración final de Kukulkán"
+        "imagen": "img/cf-p-boceto2.jpg",
+        "pie": "Boceto e ilustración final del flyer"
       },
       {
         "titulo": "De spritesheet a animación",
