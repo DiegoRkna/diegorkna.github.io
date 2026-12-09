@@ -884,11 +884,6 @@
         "archivo": "img/up-doodle.jpg",
         "titulo": "Concepts: guardianes del juego",
         "enlace": ""
-      },
-      {
-        "archivo": "img/up-pitch-npcs.jpg",
-        "titulo": "NPCs del pitch (concepts originales)",
-        "enlace": ""
       }
     ],
     "premios": [
@@ -945,14 +940,8 @@
         "pie": "Capturas del prototipo: pruebas de mecánicas en la ciudad"
       },
       {
-        "titulo": "Los NPCs del pitch",
-        "texto": "Los primeros concepts de personajes, que no son míos, eran NPCs con una función en el nivel: uno en el lobby que te daba una pista de que estabas dentro de un juego, otro que te marcaba el objetivo de llegar al edificio más alto de la ciudad, un vigilante que no te dejaba pasar al segundo nivel y te obligaba a modificar el entorno para escapar, o un chaval con mal genio que bloqueaba una zona hasta que resolvías un puzle con él y con el escenario.",
-        "imagen": "img/up-pitch-npcs.jpg",
-        "pie": "Concepts originales de los NPCs del pitch"
-      },
-      {
         "titulo": "Rediseño: personajes abandonados",
-        "texto": "Rediseñé todos esos personajes para darles una narrativa y un aspecto más ligados a la ambientación meta del juego: personajes olvidados en un juego vacío, con bromas sobre el desarrollo. Hay un tipo que quería un sombrero, pero el desarrollador era tan vago que le dejó un cubo y un cono en la cabeza; otro con el rig roto que se ha quedado en T-pose caminando por la ciudad; un chatarrero skater al que le fallan las texturas, y un aventurero al que se le rompió la escala del rig de los brazos y ahora le pesan demasiado.",
+        "texto": "Estos cuatro son un rediseño de los primeros personajes del pitch: personajes olvidados en un juego vacío, con bromas sobre el desarrollo. Hay un tipo que quería un sombrero, pero el desarrollador era tan vago que le dejó un cubo y un cono en la cabeza; otro con el rig roto que se ha quedado en T-pose caminando por la ciudad; un chatarrero skater al que le fallan las texturas, y un aventurero al que se le rompió la escala del rig de los brazos y ahora le pesan demasiado.",
         "imagen": "img/up-doodle2.jpg",
         "pie": "Rediseño de los personajes con un toque meta"
       },
