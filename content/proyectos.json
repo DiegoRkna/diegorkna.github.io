@@ -41,7 +41,7 @@
       {
         "titulo": "Bubble diagram y level sketch",
         "texto": "El bubble diagram marca dos caminos desde la primera sala: uno lleva directo a la salida cerrada y el otro pasa por varias salas con micro puzles. Las salas iguales se intercalan con zonas distintas para que la repetición no aburra, y la última esconde un «troll path» que devuelve al inicio. Después se dibujó el nivel en planta, por alturas, con leyenda y cortes laterales donde hay verticalidad.",
-        "imagen": "img/ld-sketch.jpg",
+        "imagen": "img/ld-sketch2.jpg",
         "pie": "Sketch del nivel con la leyenda y el bubble diagram"
       },
       {
