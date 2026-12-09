@@ -129,6 +129,27 @@ content:
         type: image
         description: PNG de 1140x1260 hecho con la plantilla de manuales. Si lo subes, sustituye al manual automático del estuche.
         options: { media: imagenes }
+      - name: jugable
+        label: Juego jugable en la web
+        type: object
+        description: Si el juego es web, súbelo a la carpeta juegos/ y pon aquí su ruta. Sale una ventana para jugarlo dentro de la ficha.
+        fields:
+          - name: url
+            label: Ruta del juego
+            type: string
+            description: "Por ejemplo juegos/jelly-fruits/index.html. Déjalo vacío si no es jugable."
+          - name: titulo
+            label: Texto del botón
+            type: string
+            description: Por defecto "Jugar aquí".
+          - name: proporcion
+            label: Proporción de la ventana
+            type: string
+            description: "Ancho/alto del juego, por ejemplo 711/1104 (vertical) o 16/9."
+          - name: portada
+            label: Imagen antes de jugar
+            type: image
+            options: { media: imagenes }
       - name: trailer
         label: Tráiler
         type: object
@@ -447,6 +468,27 @@ content:
         type: image
         description: PNG de 1140x1260 hecho con la plantilla de manuales. Si lo subes, sustituye al manual automático del estuche.
         options: { media: imagenes }
+      - name: jugable
+        label: Juego jugable en la web
+        type: object
+        description: Si el juego es web, súbelo a la carpeta juegos/ y pon aquí su ruta. Sale una ventana para jugarlo dentro de la ficha.
+        fields:
+          - name: url
+            label: Ruta del juego
+            type: string
+            description: "Por ejemplo juegos/jelly-fruits/index.html. Déjalo vacío si no es jugable."
+          - name: titulo
+            label: Texto del botón
+            type: string
+            description: Por defecto "Jugar aquí".
+          - name: proporcion
+            label: Proporción de la ventana
+            type: string
+            description: "Ancho/alto del juego, por ejemplo 711/1104 (vertical) o 16/9."
+          - name: portada
+            label: Imagen antes de jugar
+            type: image
+            options: { media: imagenes }
       - name: trailer
         label: Tráiler
         type: object

@@ -194,5 +194,75 @@
       }
     ],
     "enlaces": []
+  },
+  {
+    "titulo": "Jelly Fruits",
+    "anio": "2026",
+    "motor": "JavaScript + Claude Code",
+    "genero": "Puzle casual · Suelta y fusiona",
+    "estudio": "Proyecto personal",
+    "colorCaja": "#ff6fa0",
+    "colores": {
+      "principal": "#ff6fa0",
+      "secundario": "#5fc8b4"
+    },
+    "imagenDisco": "img/jf-cart.jpg",
+    "jugable": {
+      "url": "juegos/jelly-fruits/index.html",
+      "titulo": "Jugar aquí",
+      "proporcion": "711/1104",
+      "portada": "img/jf-ss-1.jpg"
+    },
+    "descripcion": "Jelly Fruits es una versión jugable que hice para reaprovechar los assets de un proyecto abandonado: un juego casual en el que fui el artista general de assets.\n\nEs un puzle de soltar y fusionar frutas de gelatina: dos iguales se fusionan en una más grande hasta llegar a la sandía, y encadenar fusiones sube el multiplicador de combo. Las frutas son blanditas, parpadean, se sorprenden con los golpes y hacen grititos.\n\nNo soy programador: el juego está programado con IA (Claude Code), a partir de mis assets y mis indicaciones.",
+    "papel": "",
+    "queHice": [],
+    "herramientas": [
+      "JavaScript",
+      "HTML5 Canvas",
+      "Claude Code"
+    ],
+    "galeria": [
+      {
+        "archivo": "img/jf-partida.webp",
+        "titulo": "Partida",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/jf-concept-ui.jpg",
+        "titulo": "Concept art de la interfaz (proyecto original)",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/jf-ss-1.jpg",
+        "titulo": "Menú principal",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/jf-ss-2.jpg",
+        "titulo": "Combo x10",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/jf-ss-3.jpg",
+        "titulo": "Sandía y combo x8",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/jf-ss-4.jpg",
+        "titulo": "Bote casi lleno",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/jf-ss-5.jpg",
+        "titulo": "Game over",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/jf-evolucion.webp",
+        "titulo": "Cadena de evolución de las frutas",
+        "enlace": ""
+      }
+    ],
+    "enlaces": []
   }
 ]

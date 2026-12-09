@@ -336,6 +336,18 @@ a.ico{text-decoration:none;color:inherit}
 .yt-label{position:absolute;left:16px;bottom:12px;z-index:1;font:700 16px var(--f-display);display:flex;flex-direction:column}
 .yt-label small{font:600 12px var(--f-body);opacity:.85}
 .yt-frame{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:18px;background:#000}
+/* juego web jugable dentro de la ficha (estilo ventana de itch.io) */
+.play{position:relative;display:grid;place-items:center;width:100%;height:min(78vh,760px);min-height:420px;border-radius:14px;overflow:hidden;
+  background:#111 center no-repeat;background-size:contain,cover;box-shadow:0 0 0 2px var(--cc,var(--edge)),0 18px 34px -24px rgba(0,0,0,.6)}
+.play-start{position:absolute;inset:0;border:0;padding:0;cursor:pointer;background:transparent;color:#fff;font:inherit}
+.play-start::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.55))}
+.play-start:hover .yt-play,.play-start:focus-visible .yt-play{transform:scale(1.08)}
+.play-start:focus-visible{outline:none;box-shadow:inset 0 0 0 3px var(--white),inset 0 0 0 6px var(--sel)}
+.play-start .yt-label{text-align:left}
+.play.on{background-size:cover}
+.play iframe{position:absolute;top:12px;left:50%;transform:translateX(-50%);display:block;height:calc(100% - 24px);width:auto;max-width:calc(100% - 24px);aspect-ratio:var(--ar,16/9);
+  box-sizing:border-box;border:5px solid #fff;border-radius:12px;background:#000;box-shadow:0 10px 30px -8px rgba(0,0,0,.45)}
+.play-act{display:flex;flex-wrap:wrap;gap:10px}
 .reception{background:var(--surface-1);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:18px;box-shadow:inset 0 0 0 1px var(--edge)}
 .rc-block{display:flex;flex-direction:column;gap:10px}
 .awards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
@@ -905,6 +917,8 @@ function fromGame(g){
     img: P(g.imagenDisco || c.fondo), discFull: g.disco ? P(g.disco) : null,
     bg: c.fondo ? P(c.fondo) : null, logo: c.logo ? P(c.logo) : null, full: c.completo ? P(c.completo) : null, manualImg: g.manual ? P(g.manual) : null,
     logoW: Number(c.tamanoLogo) || 80, shade: (Number(c.oscurecer) || 0) / 100, logoCss: LOGO_POS[c.posicionLogo] || '',
+    play: g.jugable && g.jugable.url ? {src: P(g.jugable.url), label: esc(g.jugable.titulo || 'Jugar aquí'), ratio: esc(g.jugable.proporcion || '16/9'),
+      poster: g.jugable.portada ? P(g.jugable.portada) : P(c.fondo), fill: P(c.fondo)} : null,
     video: vid ? {id: vid, label: esc(tr.titulo || 'Tráiler'), thumb: tr.miniatura ? P(tr.miniatura) : `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`} : null,
     blurb: esc(g.descripcion), role: esc(g.papel), did: strs(g.queHice), tools: strs(g.herramientas), team: (g.equipo && (g.equipo.estudio || list(g.equipo.integrantes).length)) ? {name: esc(g.equipo.estudio), people: (strs(g.equipo.integrantes) || [])} : null,
     process: pr.length ? pr : null, research: iv, sprites: sp.length ? sp : null,
@@ -1349,7 +1363,7 @@ async function insertDisc(g){
   await wait(60);
 }
 async function closeItem(){
-  if(busy||current<0) return; busy=true; tone([1319,988,784],.07);
+  if(busy||current<0) return; stopAllPlay(); busy=true; tone([1319,988,784],.07);
   const i=current;
   await screenOff();
   if(tiles[i] && !reduce){
@@ -1364,7 +1378,7 @@ async function closeItem(){
   busy=false;
 }
 async function step(d){
-  if(busy) return; busy=true;
+  if(busy) return; stopAllPlay(); busy=true;
   const n=(current+d+ITEMS.length)%ITEMS.length;
   current=n; markOut(n); if(tiles[n]) select(n,{sound:false});
   tone([d>0?1047:880],.06);
@@ -1448,6 +1462,33 @@ const gallery = g => `<div class="pieces">${g.map(([im,t,u,s])=>{
   const px=isPx(im)?'px':'';
   return u ? `<a class="piece" href="${u}" target="_blank" rel="noopener">${media(im,t,px)}<strong>${t}</strong><span>${s?s+' · ':''}Ver en ${u.includes('itch.io')?'itch.io':/youtu/.test(u)?'YouTube':'ArtStation'} ↗</span></a>`
            : `<button type="button" class="piece" data-act="view" data-src="${im}" data-t="${t.replace(/"/g,'')}">${media(im,t,px)}<strong>${t}</strong><span>${s?s+' · ':''}Ampliar</span></button>`;}).join('')}</div>`;
+function playHTML(it){
+  if(!it.play) return '';
+  const p=it.play;
+  return `<div class="play" style="--ar:${p.ratio};background-image:url(${p.poster}),url(${p.fill})">
+    <button type="button" class="play-start" data-act="play" data-src="${p.src}" aria-label="${p.label}: ${it.title}">
+      <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+      <span class="yt-label">${p.label}<small>Juego web · también en móvil</small></span></button></div>
+    <div class="play-act"><button type="button" class="btn play-exit" data-act="playexit" hidden>Salir del juego ✕</button><button type="button" class="btn" data-act="playfs">Pantalla completa ⛶</button><a class="btn" href="${p.src}" target="_blank" rel="noopener">Abrir en otra pestaña ↗</a></div>`;
+}
+/* el juego web solo existe mientras se juega: al salir se borra el iframe (y con él la música y los sonidos) */
+const playSaved=new WeakMap();
+function startPlay(b){
+  const box=b.parentElement, f=document.createElement('iframe');
+  playSaved.set(box,{btn:b, bg:box.style.backgroundImage});
+  f.src=b.dataset.src; f.title=b.getAttribute('aria-label'); f.allow='autoplay; fullscreen; gamepad'; f.allowFullscreen=true;
+  box.style.backgroundImage=box.style.backgroundImage.split(/,\s*(?=url)/).slice(1).join(',')||'none'; box.classList.add('on');
+  b.replaceWith(f); f.focus();
+  const ex=box.closest('.g-block').querySelector('.play-exit'); if(ex) ex.hidden=false;
+}
+function stopPlay(box){
+  const sv=box&&playSaved.get(box); if(!sv) return;
+  if(document.fullscreenElement && box.contains(document.fullscreenElement)) document.exitFullscreen().catch(()=>{});
+  const f=box.querySelector('iframe'); if(f){ f.src='about:blank'; f.replaceWith(sv.btn); }
+  box.style.backgroundImage=sv.bg; box.classList.remove('on'); playSaved.delete(box);
+  const ex=box.closest('.g-block').querySelector('.play-exit'); if(ex) ex.hidden=true;
+}
+const stopAllPlay=()=>document.querySelectorAll('.play.on').forEach(stopPlay);
 function trailer(it){
   if(!it.video) return '';
   const v=it.video;
@@ -1480,7 +1521,7 @@ function render(i){
     let sn=0;
     const H=(t)=>`<h4 class="g-h"><span>${t}</span><i></i><em>// ${n2(++sn)}</em></h4>`;
     // proyectos: sin «Mi rol» (son trabajos propios); los que no tienen proceso (modelos y similares) solo llevan el título y las capturas
-    const PJ=it.kind==='project', simple=PJ&&!it.process;
+    const PJ=it.kind==='project', simple=PJ&&!it.process&&!it.play;   // un proyecto jugable lleva su descripción completa
     const meta=PJ?[]:[['Estudio',it.studio],['Publisher',it.publisher],['Plataformas',it.platforms],['Género',it.genre]].filter(([,v])=>v);
     const kick=simple?'':[it.year,it.engine].filter(Boolean).join(' // ');
     panel.innerHTML = bar + `<article class="g-sheet" style="--cc:${it.cc||it.b}">
@@ -1490,6 +1531,7 @@ function render(i){
         <h3 id="scr-title">${it.title}</h3>
         ${meta.length?`<dl class="g-meta">${meta.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`:''}
       </header>
+      ${it.play?`<div class="g-block">${playHTML(it)}</div>`:''}
       ${it.video?`<div class="g-block">${trailer(it)}</div>`:''}
       ${it.blurb&&!simple?`<p class="g-lead">${xpHL(it.blurb)}</p>`:''}
       ${buy.length?`<div class="g-block g-buy">${linksHTML(buy)}</div>`:''}
@@ -1579,6 +1621,12 @@ panel.addEventListener('click',e=>{
     yt.replaceWith(f); return;
   }
   const b=e.target.closest('[data-act]'); if(!b) return; const a=b.dataset.act;
+  if(a==='play'){ startPlay(b); return; }
+  if(a==='playexit'){ stopPlay(b.closest('.g-block').querySelector('.play')); return; }
+  if(a==='playfs'){ const box=b.closest('.g-block').querySelector('.play'); let f=box.querySelector('iframe');
+    if(!f){ startPlay(box.querySelector('.play-start')); f=box.querySelector('iframe'); }
+    const el=f||box, rq=el.requestFullscreen||el.webkitRequestFullscreen;
+    if(rq) rq.call(el); else window.open(box.querySelector('iframe').src,'_blank'); return; }
   if(a==='back') closeItem(); else if(a==='prev') step(-1); else if(a==='next') step(1);
   else if(a==='view') openLB(b.dataset.src,b.dataset.t,b);
   else if(a==='copy'){ const done=()=>{b.textContent='Copiado';tone([1319,1760],.06)};
