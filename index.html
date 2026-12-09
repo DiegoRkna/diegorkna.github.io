@@ -319,6 +319,8 @@ a.ico{text-decoration:none;color:inherit}
 .role strong{font:700 19px/1.3 var(--f-display);color:var(--link)}
 .info p{margin:0;max-width:62ch}
 .sec{display:flex;flex-direction:column;gap:10px}
+.g-team{margin-top:18px}
+.g-team-n{font:800 17px var(--f-display);letter-spacing:.02em}
 .did{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .did li{display:grid;grid-template-columns:16px 1fr;gap:6px;align-items:baseline}
 .did li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sel);transform:translateY(-1px)}
@@ -904,7 +906,7 @@ function fromGame(g){
     bg: c.fondo ? P(c.fondo) : null, logo: c.logo ? P(c.logo) : null, full: c.completo ? P(c.completo) : null, manualImg: g.manual ? P(g.manual) : null,
     logoW: Number(c.tamanoLogo) || 80, shade: (Number(c.oscurecer) || 0) / 100, logoCss: LOGO_POS[c.posicionLogo] || '',
     video: vid ? {id: vid, label: esc(tr.titulo || 'Tráiler'), thumb: tr.miniatura ? P(tr.miniatura) : `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`} : null,
-    blurb: esc(g.descripcion), role: esc(g.papel), did: strs(g.queHice), tools: strs(g.herramientas),
+    blurb: esc(g.descripcion), role: esc(g.papel), did: strs(g.queHice), tools: strs(g.herramientas), team: (g.equipo && (g.equipo.estudio || list(g.equipo.integrantes).length)) ? {name: esc(g.equipo.estudio), people: (strs(g.equipo.integrantes) || [])} : null,
     process: pr.length ? pr : null, research: iv, sprites: sp.length ? sp : null,
     gallery: gal.length ? gal : null, awards: aw.length ? aw : null, scores: sc.length ? sc : null, links: ln
   };
@@ -1495,6 +1497,7 @@ function render(i){
         ${it.role?`<strong class="g-role${it.ccLight?' light':''}">${it.role}</strong>`:`<span class="tag todo">Por completar</span>`}
         ${it.did?`<ul class="did">${it.did.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}
         ${it.tools?`<div class="sec"><span class="lbl">Herramientas</span>${chips(it.tools)}</div>`:''}
+        ${it.team?`<div class="sec g-team"><span class="lbl">Equipo</span>${it.team.name?`<strong class="g-team-n">${it.team.name}</strong>`:''}${it.team.people.length?chips(it.team.people):''}</div>`:''}
       </section>`}
       ${(()=>{const Pr=()=>it.process?`<section class="g-block">${H('El proceso')}<div class="g-proc">${it.process.map((x,k)=>`<div class="g-step">
         ${x.im?`<button type="button" class="g-step-im" data-act="view" data-src="${x.im}" data-t="${(x.cap||x.t).replace(/"/g,'')}"><img src="${x.im}" alt="${x.cap||x.t}" loading="lazy" decoding="async"></button>`:''}

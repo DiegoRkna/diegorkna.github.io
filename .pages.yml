@@ -323,6 +323,18 @@ content:
         label: Herramientas
         type: string
         list: true
+      - name: equipo
+        label: Equipo
+        type: object
+        description: Estudio y personas que formaron el equipo. Déjalo vacío para no mostrar la sección.
+        fields:
+          - name: estudio
+            label: Nombre del estudio
+            type: string
+          - name: integrantes
+            label: Integrantes
+            type: string
+            list: true
       - name: enlaces
         label: Botones de enlace
         type: object

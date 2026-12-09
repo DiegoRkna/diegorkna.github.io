@@ -944,6 +944,15 @@
       "Blender",
       "Substance Painter"
     ],
+    "equipo": {
+      "estudio": "Beluga Games",
+      "integrantes": [
+        "Martí Barnils i Vilar",
+        "Ramón Matas Aleacar",
+        "Georgina Linuesa Gómez",
+        "Diego Requena Salmeron"
+      ]
+    },
     "enlaces": [
       {
         "texto": "Jugar en itch.io",
