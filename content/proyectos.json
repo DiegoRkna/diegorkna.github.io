@@ -139,10 +139,10 @@
     "bajarIcono": 8
   },
   {
-    "titulo": "Game Boy",
+    "titulo": "Handpainted Consoles",
     "anio": "2023",
     "motor": "Blender",
-    "genero": "Prueba de estilo 3D",
+    "genero": "Serie de consolas 3D pintadas a mano",
     "estudio": "Proyecto personal",
     "colorCaja": "#8a9440",
     "colores": {
@@ -150,12 +150,13 @@
       "secundario": "#8a9440"
     },
     "imagenDisco": "img/gb-1.jpg",
-    "descripcion": "Una Game Boy clásica modelada en Blender para probar el estilo de Teenage Mutant Ninja Turtles: Mutant Mayhem: texturas pintadas a mano con las pinceladas a la vista, contornos de tinta y sombras con rayado, para que el modelo 3D parezca un dibujo que se mueve.",
+    "descripcion": "Una serie de consolas clásicas modeladas en Blender con un acabado pintado a mano, inspirado en el estilo de Teenage Mutant Ninja Turtles: Mutant Mayhem. La primera es la Game Boy; iré añadiendo más consolas con la misma metodología.\n\nEl truco está en las normales: primero hago un modelo normal y saco su mapa de normales. Después lo repinto a mano con pinceladas, usando los mismos colores de las normales base, y al final sustituyo una textura por la otra. La luz se rompe siguiendo el trazo del pincel y el modelo 3D parece un dibujo que se mueve.",
     "papel": "Modelado 3D, texturizado y render",
     "queHice": [
       "Modelado de la consola en Blender",
-      "Texturas pintadas a mano con trazo visible",
-      "Contornos y rayado en las sombras para imitar una ilustración",
+      "Horneado del mapa de normales del modelo base",
+      "Repintado a mano de las normales con pinceladas",
+      "Texturas de color y rugosidad pintadas a mano",
       "Render en turntable"
     ],
     "herramientas": [
@@ -164,15 +165,47 @@
     "galeria": [
       {
         "archivo": "img/as-gameboy.jpg",
-        "titulo": "Render final",
+        "titulo": "Game Boy · Render final",
         "enlace": "https://www.artstation.com/artwork/rJ5Xkm"
+      },
+      {
+        "archivo": "img/gb-tex-123.jpg",
+        "titulo": "Normales pintadas de los botones",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/gb-tex-121.jpg",
+        "titulo": "Rugosidad pintada a mano",
+        "enlace": ""
       }
     ],
     "enlaces": [],
     "trailer": {
       "archivo": "img/gb-turntable.mp4",
-      "titulo": "Turnaround"
-    }
+      "titulo": "Game Boy · Turnaround"
+    },
+    "proceso": [
+      {
+        "titulo": "Un modelo normal y su mapa de normales",
+        "texto": "Primero modelo la consola en Blender como cualquier modelo: carcasa, botones, ranuras y relieves. De ahí saco el mapa de normales, que guarda hacia dónde mira cada punto de la superficie.",
+        "imagen": "img/gb-tex-114.jpg",
+        "pie": "Mapa de normales de la carcasa"
+      },
+      {
+        "titulo": "Pinceladas con los colores de las normales",
+        "texto": "Encima de las normales base pinto a mano con pinceladas, cogiendo los mismos colores que ya tienen. Cada color es una dirección, así que el volumen se mantiene, pero ahora está hecho de trazos.",
+        "imagen": "img/gb-tex-122.jpg",
+        "pie": "Normales repintadas a pincel"
+      },
+      {
+        "titulo": "Cambiar una textura por otra",
+        "texto": "Al final sustituyo el mapa de normales original por el pintado. Junto con el color y la rugosidad, también pintados a mano, la luz se rompe siguiendo el pincel y la consola parece una ilustración.",
+        "imagen": "img/gb-tex-111.jpg",
+        "pie": "Textura de color pintada a mano",
+        "enlace": "https://www.youtube.com/watch?v=s8N00rjil_4",
+        "textoEnlace": "Ver la técnica en YouTube"
+      }
+    ]
   },
   {
     "titulo": "Jelly Fruits",
