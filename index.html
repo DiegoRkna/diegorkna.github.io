@@ -504,21 +504,30 @@ html.poster .lid-back::before,html.poster .lid-back::after{background:#3a3d44;bo
 @keyframes crt-roll{from{transform:translateY(-20vh)}to{transform:translateY(105vh)}}
 @keyframes crt-flick{0%,100%{opacity:0}48%{opacity:1}50%{opacity:0}83%{opacity:.6}84%{opacity:0}}
 :root[data-mode="dark"] .crt .scan{background:repeating-linear-gradient(180deg,rgba(0,0,0,.14) 0 var(--sl,1px),transparent var(--sl,1px) var(--sp,3px))}
-/* ---------- encendido de la tele al abrir la web (estilo Wii) ---------- */
-.boot{position:fixed;inset:0;z-index:2147483646;pointer-events:none;background:#050506;display:grid;place-items:center;overflow:hidden;
-  filter:drop-shadow(0 0 12px rgba(140,225,255,.9));
-  animation:boot-bg 1.5s linear forwards}
-/* barrido en diagonal: una franja que cruza la pantalla de esquina a esquina (abajo-izquierda a arriba-derecha) y luego se abre */
-.boot i{display:block;position:absolute;inset:0;background:#fff;opacity:0;clip-path:polygon(48.75% 50.75%,50.75% 48.75%,51.25% 49.25%,49.25% 51.25%);
-  animation:boot-line 1.5s cubic-bezier(.6,0,.3,1) forwards}
-.boot b{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:#fff;opacity:0;
-  box-shadow:0 0 18px 6px rgba(140,225,255,.9);animation:boot-dot 1.5s ease-out forwards}
-@keyframes boot-dot{0%,8%{opacity:0;transform:scale(.2)}16%{opacity:1;transform:scale(1)}30%{opacity:0;transform:scale(1.6)}100%{opacity:0}}
-@keyframes boot-line{0%,16%{opacity:0;clip-path:polygon(48.75% 50.75%,50.75% 48.75%,51.25% 49.25%,49.25% 51.25%)}18%{opacity:1;clip-path:polygon(47.75% 51.75%,51.75% 47.75%,52.25% 48.25%,48.25% 52.25%)}40%{opacity:1;clip-path:polygon(-15.25% 114.75%,114.75% -15.25%,115.25% -14.75%,-14.75% 115.25%)}
-  58%{opacity:1;clip-path:polygon(-145.00% -15.00%,-15.00% -145.00%,245.00% 115.00%,115.00% 245.00%)}100%{opacity:0;clip-path:polygon(-145.00% -15.00%,-15.00% -145.00%,245.00% 115.00%,115.00% 245.00%)}}
-@keyframes boot-bg{0%,57%{background:#050506}58%,100%{background:transparent}}
-html.booting .wrap{animation:boot-in .8s .85s cubic-bezier(.2,.8,.2,1) both}
-@keyframes boot-in{from{transform:scale(1.035);filter:brightness(1.35) saturate(.7)}to{transform:none;filter:none}}
+/* ---------- entrada: wireframe -> caras -> elemento, y luego textos tecleados y líneas ---------- */
+html.intro .top:not(.iv-on),html.intro .tile:not(.iv-on){opacity:0}
+.iv-on{animation:iv-in .32s ease both}
+@keyframes iv-in{from{opacity:0;filter:brightness(1.6) saturate(.6)}to{opacity:1;filter:none}}
+.wf{position:absolute;left:0;top:0;pointer-events:none;z-index:50;overflow:visible}
+.wf path{fill:none;stroke:var(--wf);stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;animation:wf-draw var(--t,.45s) var(--d,0s) cubic-bezier(.5,0,.2,1) forwards}
+.wf .o{stroke-width:2}
+.wf .m{stroke-width:1;opacity:.55}
+.wf polygon{fill:var(--wf);stroke:none;opacity:0;animation:wf-face .18s var(--d,0s) ease-out forwards}
+.wf rect.v{fill:var(--wf);opacity:0;animation:wf-face .15s var(--d,0s) forwards;--a:1}
+.wf g.el{animation:wf-out .35s var(--d) ease forwards}
+@keyframes wf-draw{to{stroke-dashoffset:0}}
+@keyframes wf-face{to{opacity:var(--a,.6)}}
+@keyframes wf-out{to{opacity:0}}
+/* textos: lo que falta por escribir ocupa su sitio pero es invisible (así no se mueve nada) */
+.tw-r{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;position:relative}
+html.intro-type .tw-r::before{content:"";position:absolute;left:0;top:.06em;bottom:.06em;width:.52em;background:var(--twc,currentColor)}
+/* líneas y adornos: se dibujan al final */
+html.intro .bn-foot i,html.intro .group ~ .group::before{clip-path:inset(0 100% 0 0);transition:clip-path .75s cubic-bezier(.6,0,.2,1)}
+html.intro .bn-foot b::before,html.intro .group-label::before,html.intro .bn-kicker::before,html.intro .bn-kicker::after{transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+html.intro .group-label::after,html.intro .hints kbd{opacity:0;transition:opacity .45s ease}
+html.intro.intro-lines .bn-foot i,html.intro.intro-lines .group ~ .group::before{clip-path:inset(0)}
+html.intro.intro-lines .bn-foot b::before,html.intro.intro-lines .group-label::before,html.intro.intro-lines .bn-kicker::before,html.intro.intro-lines .bn-kicker::after{transform:none}
+html.intro.intro-lines .group-label::after,html.intro.intro-lines .hints kbd{opacity:1}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* ======================================================================
@@ -860,16 +869,10 @@ html.poster .bn-dot:focus-visible{outline:3px solid currentColor;outline-offset:
   document.documentElement.lang=l;
   /* la página no se enseña hasta tener el contenido (evita el frame vacío y el salto de textos); por si algo falla, se enseña igual a los 4 s */
   document.documentElement.classList.add('loading');
-  setTimeout(function(){ document.documentElement.classList.remove('loading'); }, 4000); })();
-</script>
-<div class="boot" id="boot" aria-hidden="true"><i></i><b></b></div>
-<script>
-/* la tele se enciende una vez por visita; si el sistema pide menos animaciones, no sale */
-(function(){ var el=document.getElementById('boot'), seen=false;
-  try{ seen=sessionStorage.getItem('encendido')==='1'; sessionStorage.setItem('encendido','1'); }catch(e){}
-  if(seen || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)){ el.remove(); return; }
-  document.documentElement.classList.add('booting');
-  setTimeout(function(){ el.remove(); document.documentElement.classList.remove('booting'); }, 1750); })();
+  /* la animación de entrada sale una vez por visita (no al recargar ni al cambiar de idioma, ni si se entra directo a una ficha) */
+  var seen=false; try{ seen=sessionStorage.getItem('encendido')==='1'; sessionStorage.setItem('encendido','1'); }catch(e){}
+  if(!seen && !location.hash && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) document.documentElement.classList.add('intro');
+  setTimeout(function(){ var h=document.documentElement; h.classList.remove('loading'); if(!window.__introRan) h.classList.remove('intro'); }, 4000); })();
 </script>
 <div class="deco" aria-hidden="true">
   <span class="dc-jp">ポートフォリオ</span>
@@ -1853,8 +1856,108 @@ document.addEventListener('keydown',e=>{
     await Promise.all([crispen(document), ...ITEMS.filter(it => it.kind === 'project').map(it => edgeColor(it.img))]);
   })();
   await Promise.race([ready, new Promise(r => setTimeout(r, 1800))]);
-  requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove('loading')));
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    if (document.documentElement.classList.contains('intro')) { try { runIntro(); } catch (e) { console.error(e); endIntro(); } }
+    document.documentElement.classList.remove('loading');
+  }));
 })();
+/* ---------- entrada tipo modelo 3D: primero el wireframe de cada forma, luego sus caras y por último el elemento;
+   después los textos se teclean todos a la vez y se dibujan las líneas ---------- */
+let introCleanup = [];
+function endIntro(){
+  const h = document.documentElement;
+  introCleanup.forEach(f => { try { f(); } catch (e) {} }); introCleanup = [];
+  h.classList.remove('intro', 'intro-type', 'intro-lines');
+  document.querySelectorAll('.iv-on').forEach(el => el.classList.remove('iv-on'));
+}
+function runIntro(){
+  window.__introRan = true;
+  const H = innerHeight, sx = scrollX, sy = scrollY;
+  const inView = r => r.width > 0 && r.height > 0 && r.top < H && r.bottom > 0;
+  const accent = getComputedStyle(document.documentElement).getPropertyValue('--poster').trim() || '#3b5bf0';
+  /* formas: el banner y cada cuadro/cartucho visible, en orden de lectura */
+  const blocks = [...document.querySelectorAll('.wrap .top, .wrap .tile')].map(el => ({el, r: el.getBoundingClientRect()}));
+  blocks.forEach(b => { if (!inView(b.r)) b.el.classList.add('iv-on'); });
+  const shown = blocks.filter(b => inView(b.r)).sort((a, b) => (a.r.top - b.r.top) || (a.r.left - b.r.left));
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg'); svg.classList.add('wf');
+  svg.setAttribute('width', document.documentElement.scrollWidth); svg.setAttribute('height', document.documentElement.scrollHeight);
+  svg.style.setProperty('--wf', accent);
+  const mk = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
+  const ms = v => (v / 1000).toFixed(3) + 's';
+  const STEP = 55, FILL = 640, SHOW = 860;
+  shown.forEach((b, i) => {
+    const t0 = i * STEP, {r} = b;
+    const x = r.left + sx, y = r.top + sy, w = r.width, h = r.height;
+    const fr = b.el.matches('.tile') ? (b.el.querySelector('.frame') || b.el) : b.el;
+    const rad = Math.min(parseFloat(getComputedStyle(fr).borderTopLeftRadius) || 0, w / 2, h / 2);
+    const g = mk('g', {class: 'el'}); g.style.setProperty('--d', ms(t0 + SHOW + 60));
+    const cid = 'wfc' + i, cp = mk('clipPath', {id: cid}); cp.append(mk('rect', {x, y, width: w, height: h, rx: rad})); g.append(cp);
+    const mesh = mk('g', {'clip-path': `url(#${cid})`}); g.append(mesh);
+    /* malla: rejilla de quads con su diagonal (como un modelo triangulado) */
+    const cols = Math.max(2, Math.round(w / 64)), rows = Math.max(2, Math.round(h / 64));
+    const X = c => x + w * c / cols, Y = q => y + h * q / rows;
+    const faces = [];
+    for (let q = 0; q < rows; q++) for (let c = 0; c < cols; c++) {
+      const A = [X(c), Y(q)], B = [X(c + 1), Y(q)], C = [X(c + 1), Y(q + 1)], D = [X(c), Y(q + 1)];
+      if ((c + q) % 2) { faces.push([A, B, C], [A, C, D]); } else { faces.push([A, B, D], [B, C, D]); }
+    }
+    faces.forEach((f, k) => {
+      const pg = mk('polygon', {points: f.map(p => p.join(',')).join(' ')});
+      pg.style.setProperty('--d', ms(t0 + FILL - 220 + Math.random() * 220));
+      pg.style.setProperty('--a', (.35 + ((k * 7) % 5) * .1).toFixed(2));   // sombreado plano: cada cara con su tono
+      mesh.append(pg);
+    });
+    const line = (d, cls, del, t) => { const pth = mk('path', {d, class: cls, pathLength: 1}); pth.style.setProperty('--d', ms(del)); if (t) pth.style.setProperty('--t', ms(t)); return pth; };
+    for (let c = 1; c < cols; c++) mesh.append(line(`M${X(c)} ${y}V${y + h}`, 'm', t0 + 120 + c * 20, 380));
+    for (let q = 1; q < rows; q++) mesh.append(line(`M${x} ${Y(q)}H${x + w}`, 'm', t0 + 120 + q * 30, 380));
+    for (let q = 0; q < rows; q++) for (let c = 0; c < cols; c++)
+      mesh.append((c + q) % 2 ? line(`M${X(c)} ${Y(q)}L${X(c + 1)} ${Y(q + 1)}`, 'm', t0 + 260 + (c + q) * 15, 260)
+                              : line(`M${X(c + 1)} ${Y(q)}L${X(c)} ${Y(q + 1)}`, 'm', t0 + 260 + (c + q) * 15, 260));
+    /* contorno redondeado y vértices de las esquinas */
+    const k = rad * .4477;   // curva de esquina
+    g.append(line(`M${x + rad} ${y}H${x + w - rad}C${x + w - k} ${y} ${x + w} ${y + k} ${x + w} ${y + rad}V${y + h - rad}C${x + w} ${y + h - k} ${x + w - k} ${y + h} ${x + w - rad} ${y + h}H${x + rad}C${x + k} ${y + h} ${x} ${y + h - k} ${x} ${y + h - rad}V${y + rad}C${x} ${y + k} ${x + k} ${y} ${x + rad} ${y}Z`, 'o', t0, 460));
+    [[x, y], [x + w, y], [x + w, y + h], [x, y + h]].forEach(([vx, vy], j) => {
+      const v = mk('rect', {class: 'v', x: vx - 3, y: vy - 3, width: 6, height: 6}); v.style.setProperty('--d', ms(t0 + j * 90)); g.append(v);
+    });
+    svg.append(g);
+    setTimeout(() => b.el.classList.add('iv-on'), t0 + SHOW);
+  });
+  document.body.append(svg);
+  /* textos: todo lo visible se prepara invisible (sin mover nada) y se teclea a la vez */
+  const typeAt = Math.max(0, shown.length - 1) * STEP + SHOW + 120;
+  const nodes = [];
+  const walker = document.createTreeWalker(document.querySelector('.wrap'), NodeFilter.SHOW_TEXT, {acceptNode: n => {
+    const p = n.parentElement;
+    if (!p || !n.nodeValue.trim() || p.closest('.clock, .tip, script, style, svg, [hidden]')) return NodeFilter.FILTER_REJECT;
+    return inView(p.getBoundingClientRect()) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+  }});
+  for (let n; (n = walker.nextNode());) nodes.push(n);
+  const tw = nodes.map(n => {
+    const txt = n.nodeValue, chars = Array.from(txt), sp = document.createElement('span');
+    sp.className = 'tw-r'; sp.textContent = txt; sp.style.setProperty('--twc', getComputedStyle(n.parentElement).color);
+    n.nodeValue = ''; n.after(sp);
+    return {n, sp, txt, chars, k: 0, per: Math.min(26, 760 / chars.length)};
+  });
+  const restore = () => tw.forEach(o => { o.sp.remove(); o.n.nodeValue = o.txt; });
+  introCleanup.push(restore, () => svg.remove());
+  setTimeout(() => {
+    const h = document.documentElement; h.classList.add('intro-type', 'intro-lines');
+    const start = performance.now();
+    const tick = now => {
+      let left = 0;
+      tw.forEach(o => {
+        if (o.k >= o.chars.length) return;
+        const k = Math.min(o.chars.length, Math.floor((now - start) / o.per) + 1);
+        if (k !== o.k) { o.k = k; o.n.nodeValue = o.chars.slice(0, k).join(''); o.sp.textContent = o.chars.slice(k).join(''); }
+        if (k < o.chars.length) left++; else o.sp.remove();
+      });
+      if (left && h.classList.contains('intro')) setTimeout(() => tick(performance.now()), 16); else setTimeout(endIntro, 450);
+    };
+    tick(start);
+  }, typeAt);
+  setTimeout(() => { if (document.documentElement.classList.contains('intro')) endIntro(); }, typeAt + 2500);   // por si acaso
+}
 function fromHash(){
   if(selfHash) return; const h=decodeURIComponent(location.hash.slice(1)); const i=ITEMS.findIndex(it=>it.id===h);
   if(i>=0 && screen.hidden){ if(tiles[i]) select(i,{sound:false}); openItem(i,false); }
