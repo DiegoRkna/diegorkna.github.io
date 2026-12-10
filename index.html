@@ -505,7 +505,7 @@ html.poster .lid-back::before,html.poster .lid-back::after{background:#3a3d44;bo
 @keyframes crt-flick{0%,100%{opacity:0}48%{opacity:1}50%{opacity:0}83%{opacity:.6}84%{opacity:0}}
 :root[data-mode="dark"] .crt .scan{background:repeating-linear-gradient(180deg,rgba(0,0,0,.14) 0 var(--sl,1px),transparent var(--sl,1px) var(--sp,3px))}
 /* ---------- entrada: wireframe -> caras -> elemento, y luego textos tecleados y líneas ---------- */
-html.intro .top:not(.iv-on),html.intro .tile:not(.iv-on){opacity:0}
+.iv-wait{opacity:0}
 .iv-on{animation:iv-in .32s ease both}
 @keyframes iv-in{from{opacity:0;filter:brightness(1.6) saturate(.6)}to{opacity:1;filter:none}}
 .wf{position:absolute;left:0;top:0;pointer-events:none;z-index:50;overflow:visible}
@@ -520,7 +520,7 @@ html.intro .top:not(.iv-on),html.intro .tile:not(.iv-on){opacity:0}
 @keyframes wf-out{to{opacity:0}}
 /* textos: lo que falta por escribir ocupa su sitio pero es invisible (así no se mueve nada) */
 .tw-r{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;position:relative}
-html.intro-type .tw-r::before{content:"";position:absolute;left:0;top:.06em;bottom:.06em;width:.52em;background:var(--twc,currentColor)}
+.tw-r.go::before{content:"";position:absolute;left:0;top:.06em;bottom:.06em;width:.52em;background:var(--twc,currentColor)}
 /* líneas y adornos: se dibujan al final */
 html.intro .bn-foot i,html.intro .group ~ .group::before{clip-path:inset(0 100% 0 0);transition:clip-path .75s cubic-bezier(.6,0,.2,1)}
 html.intro .bn-foot b::before,html.intro .group-label::before,html.intro .bn-kicker::before,html.intro .bn-kicker::after{transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
@@ -1857,106 +1857,129 @@ document.addEventListener('keydown',e=>{
   })();
   await Promise.race([ready, new Promise(r => setTimeout(r, 1800))]);
   requestAnimationFrame(() => requestAnimationFrame(() => {
-    if (document.documentElement.classList.contains('intro')) { try { runIntro(); } catch (e) { console.error(e); endIntro(); } }
+    if (document.documentElement.classList.contains('intro')) { try { runIntro(); } catch (e) { console.error(e); endIntro(); window.__introReveal && window.__introReveal(); document.querySelectorAll('.iv-wait').forEach(el => el.classList.remove('iv-wait')); } }
     document.documentElement.classList.remove('loading');
   }));
 })();
 /* ---------- entrada tipo modelo 3D: primero el wireframe de cada forma, luego sus caras y por último el elemento;
    después los textos se teclean todos a la vez y se dibujan las líneas ---------- */
+/* cada "pieza" (banner, cuadro, cartucho, cinta o bloque de texto) se anima cuando se ve: las de abajo, al bajar con el scroll */
 let introCleanup = [];
 function endIntro(){
-  const h = document.documentElement;
   introCleanup.forEach(f => { try { f(); } catch (e) {} }); introCleanup = [];
-  h.classList.remove('intro', 'intro-type', 'intro-lines');
-  document.querySelectorAll('.iv-on').forEach(el => el.classList.remove('iv-on'));
+  document.documentElement.classList.remove('intro', 'intro-type', 'intro-lines');
 }
 function runIntro(){
   window.__introRan = true;
-  const H = innerHeight, sx = scrollX, sy = scrollY;
-  const inView = r => r.width > 0 && r.height > 0 && r.top < H && r.bottom > 0;
-  const accent = getComputedStyle(document.documentElement).getPropertyValue('--poster').trim() || '#3b5bf0';
-  /* formas: el banner y cada cuadro/cartucho visible, en orden de lectura */
-  const blocks = [...document.querySelectorAll('.wrap .top, .wrap .tile')].map(el => ({el, r: el.getBoundingClientRect()}));
-  blocks.forEach(b => { if (!inView(b.r)) b.el.classList.add('iv-on'); });
-  const shown = blocks.filter(b => inView(b.r)).sort((a, b) => (a.r.top - b.r.top) || (a.r.left - b.r.left));
+  const root = document.documentElement, wrap = document.querySelector('.wrap');
+  const accent = getComputedStyle(root).getPropertyValue('--poster').trim() || '#3b5bf0';
   const NS = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(NS, 'svg'); svg.classList.add('wf');
-  svg.setAttribute('width', document.documentElement.scrollWidth); svg.setAttribute('height', document.documentElement.scrollHeight);
-  svg.style.setProperty('--wf', accent);
   const mk = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
   const ms = v => (v / 1000).toFixed(3) + 's';
   const STEP = 55, FILL = 640, SHOW = 860;
-  shown.forEach((b, i) => {
-    const t0 = i * STEP, {r} = b;
-    const x = r.left + sx, y = r.top + sy, w = r.width, h = r.height;
-    const fr = b.el.matches('.tile') ? (b.el.querySelector('.frame') || b.el) : b.el;
-    const rad = Math.min(parseFloat(getComputedStyle(fr).borderTopLeftRadius) || 0, w / 2, h / 2);
-    const g = mk('g', {class: 'el'}); g.style.setProperty('--d', ms(t0 + SHOW + 60));
-    const cid = 'wfc' + i, cp = mk('clipPath', {id: cid}); cp.append(mk('rect', {x, y, width: w, height: h, rx: rad})); g.append(cp);
-    const mesh = mk('g', {'clip-path': `url(#${cid})`}); g.append(mesh);
-    /* malla: rejilla de quads con su diagonal (como un modelo triangulado) */
-    const cols = Math.max(2, Math.round(w / 64)), rows = Math.max(2, Math.round(h / 64));
-    const X = c => x + w * c / cols, Y = q => y + h * q / rows;
-    const faces = [];
-    for (let q = 0; q < rows; q++) for (let c = 0; c < cols; c++) {
-      const A = [X(c), Y(q)], B = [X(c + 1), Y(q)], C = [X(c + 1), Y(q + 1)], D = [X(c), Y(q + 1)];
-      if ((c + q) % 2) { faces.push([A, B, C], [A, C, D]); } else { faces.push([A, B, D], [B, C, D]); }
-    }
-    faces.forEach((f, k) => {
-      const pg = mk('polygon', {points: f.map(p => p.join(',')).join(' ')});
-      pg.style.setProperty('--d', ms(t0 + FILL - 220 + Math.random() * 220));
-      pg.style.setProperty('--a', (.35 + ((k * 7) % 5) * .1).toFixed(2));   // sombreado plano: cada cara con su tono
-      mesh.append(pg);
-    });
-    const line = (d, cls, del, t) => { const pth = mk('path', {d, class: cls, pathLength: 1}); pth.style.setProperty('--d', ms(del)); if (t) pth.style.setProperty('--t', ms(t)); return pth; };
-    for (let c = 1; c < cols; c++) mesh.append(line(`M${X(c)} ${y}V${y + h}`, 'm', t0 + 120 + c * 20, 380));
-    for (let q = 1; q < rows; q++) mesh.append(line(`M${x} ${Y(q)}H${x + w}`, 'm', t0 + 120 + q * 30, 380));
-    for (let q = 0; q < rows; q++) for (let c = 0; c < cols; c++)
-      mesh.append((c + q) % 2 ? line(`M${X(c)} ${Y(q)}L${X(c + 1)} ${Y(q + 1)}`, 'm', t0 + 260 + (c + q) * 15, 260)
-                              : line(`M${X(c + 1)} ${Y(q)}L${X(c)} ${Y(q + 1)}`, 'm', t0 + 260 + (c + q) * 15, 260));
-    /* contorno redondeado y vértices de las esquinas */
-    const k = rad * .4477;   // curva de esquina
-    g.append(line(`M${x + rad} ${y}H${x + w - rad}C${x + w - k} ${y} ${x + w} ${y + k} ${x + w} ${y + rad}V${y + h - rad}C${x + w} ${y + h - k} ${x + w - k} ${y + h} ${x + w - rad} ${y + h}H${x + rad}C${x + k} ${y + h} ${x} ${y + h - k} ${x} ${y + h - rad}V${y + rad}C${x} ${y + k} ${x + k} ${y} ${x + rad} ${y}Z`, 'o', t0, 460));
-    [[x, y], [x + w, y], [x + w, y + h], [x, y + h]].forEach(([vx, vy], j) => {
-      const v = mk('rect', {class: 'v', x: vx - 3, y: vy - 3, width: 6, height: 6}); v.style.setProperty('--d', ms(t0 + j * 90)); g.append(v);
-    });
-    svg.append(g);
-    setTimeout(() => b.el.classList.add('iv-on'), t0 + SHOW);
-  });
-  document.body.append(svg);
-  /* textos: todo lo visible se prepara invisible (sin mover nada) y se teclea a la vez */
-  const typeAt = Math.max(0, shown.length - 1) * STEP + SHOW + 120;
-  const nodes = [];
-  const walker = document.createTreeWalker(document.querySelector('.wrap'), NodeFilter.SHOW_TEXT, {acceptNode: n => {
+  const units = [...wrap.querySelectorAll('.top, .tile, .now, .group-label, .hints')].filter(el => el.getClientRects().length);
+  /* textos: lo que falta por escribir se queda en su sitio pero invisible (así no se mueve nada) */
+  const texts = new Map(units.map(u => [u, []]));
+  const walker = document.createTreeWalker(wrap, NodeFilter.SHOW_TEXT, {acceptNode: n => {
     const p = n.parentElement;
-    if (!p || !n.nodeValue.trim() || p.closest('.clock, .tip, script, style, svg, [hidden]')) return NodeFilter.FILTER_REJECT;
-    return inView(p.getBoundingClientRect()) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+    return (!p || !n.nodeValue.trim() || p.closest('.clock, .tip, script, style, svg, [hidden]')) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
   }});
-  for (let n; (n = walker.nextNode());) nodes.push(n);
-  const tw = nodes.map(n => {
+  const tnodes = []; for (let n; (n = walker.nextNode());) tnodes.push(n);   // primero se recogen (al partirlos se crean nodos nuevos)
+  for (const n of tnodes) {
+    const u = units.find(u => u.contains(n)); if (!u) continue;
     const txt = n.nodeValue, chars = Array.from(txt), sp = document.createElement('span');
     sp.className = 'tw-r'; sp.textContent = txt; sp.style.setProperty('--twc', getComputedStyle(n.parentElement).color);
     n.nodeValue = ''; n.after(sp);
-    return {n, sp, txt, chars, k: 0, per: Math.min(26, 760 / chars.length)};
-  });
-  const restore = () => tw.forEach(o => { o.sp.remove(); o.n.nodeValue = o.txt; });
-  introCleanup.push(restore, () => svg.remove());
-  setTimeout(() => {
-    const h = document.documentElement; h.classList.add('intro-type', 'intro-lines');
+    texts.get(u).push({n, sp, txt, chars, per: Math.min(26, 760 / chars.length), done: false});
+  }
+  const finish = o => { if (o.done) return; o.done = true; o.sp.remove(); o.n.nodeValue = o.txt; };
+  const all = [...texts.values()].flat();
+  const blocks = units.filter(u => u.matches('.top, .tile'));
+  blocks.forEach(el => el.classList.add('iv-wait'));
+  const revealAll = () => { blocks.forEach(el => el.classList.remove('iv-wait')); all.forEach(finish); };
+  function type(list, onEnd){
+    if (!list.length) { onEnd && onEnd(); return; }
+    list.forEach(o => o.sp.classList.add('go'));
     const start = performance.now();
-    const tick = now => {
-      let left = 0;
-      tw.forEach(o => {
-        if (o.k >= o.chars.length) return;
+    const tick = () => {
+      const now = performance.now(); let left = 0;
+      list.forEach(o => {
+        if (o.done) return;
         const k = Math.min(o.chars.length, Math.floor((now - start) / o.per) + 1);
-        if (k !== o.k) { o.k = k; o.n.nodeValue = o.chars.slice(0, k).join(''); o.sp.textContent = o.chars.slice(k).join(''); }
-        if (k < o.chars.length) left++; else o.sp.remove();
+        if (k >= o.chars.length) { finish(o); return; }
+        o.n.nodeValue = o.chars.slice(0, k).join(''); o.sp.textContent = o.chars.slice(k).join(''); left++;
       });
-      if (left && h.classList.contains('intro')) setTimeout(() => tick(performance.now()), 16); else setTimeout(endIntro, 450);
+      if (left) setTimeout(tick, 16); else onEnd && onEnd();
     };
-    tick(start);
-  }, typeAt);
-  setTimeout(() => { if (document.documentElement.classList.contains('intro')) endIntro(); }, typeAt + 2500);   // por si acaso
+    tick();
+  }
+  /* un lote de piezas que acaban de verse: wireframe -> caras -> elemento, y luego sus textos */
+  function play(batch, first){
+    const sx = scrollX, sy = scrollY;
+    const shown = batch.map(el => ({el, r: el.getBoundingClientRect()})).sort((a, b) => (a.r.top - b.r.top) || (a.r.left - b.r.left));
+    const bl = shown.filter(b => b.el.classList.contains('iv-wait'));
+    let svg = null;
+    if (bl.length) {
+      svg = mk('svg', {class: 'wf', width: root.scrollWidth, height: root.scrollHeight}); svg.style.setProperty('--wf', accent);
+      bl.forEach((b, i) => {
+        const t0 = i * STEP, {r} = b, x = r.left + sx, y = r.top + sy, w = r.width, h = r.height;
+        const fr = b.el.matches('.tile') ? (b.el.querySelector('.frame') || b.el) : b.el;
+        const rad = Math.min(parseFloat(getComputedStyle(fr).borderTopLeftRadius) || 0, w / 2, h / 2);
+        const g = mk('g', {class: 'el'}); g.style.setProperty('--d', ms(t0 + SHOW + 60));
+        const cid = 'wfc' + Math.random().toString(36).slice(2), cp = mk('clipPath', {id: cid}); cp.append(mk('rect', {x, y, width: w, height: h, rx: rad})); g.append(cp);
+        const mesh = mk('g', {'clip-path': `url(#${cid})`}); g.append(mesh);
+        const cols = Math.max(2, Math.round(w / 64)), rows = Math.max(2, Math.round(h / 64));
+        const X = c => x + w * c / cols, Y = q => y + h * q / rows;
+        const faces = [];
+        for (let q = 0; q < rows; q++) for (let c = 0; c < cols; c++) {
+          const A = [X(c), Y(q)], B = [X(c + 1), Y(q)], C = [X(c + 1), Y(q + 1)], D = [X(c), Y(q + 1)];
+          if ((c + q) % 2) faces.push([A, B, C], [A, C, D]); else faces.push([A, B, D], [B, C, D]);
+        }
+        faces.forEach((f, k) => {
+          const pg = mk('polygon', {points: f.map(p => p.join(',')).join(' ')});
+          pg.style.setProperty('--d', ms(t0 + FILL - 220 + Math.random() * 220));
+          pg.style.setProperty('--a', (.35 + ((k * 7) % 5) * .1).toFixed(2));   // sombreado plano: cada cara con su tono
+          mesh.append(pg);
+        });
+        const line = (d, cls, del, t) => { const pth = mk('path', {d, class: cls, pathLength: 1}); pth.style.setProperty('--d', ms(del)); if (t) pth.style.setProperty('--t', ms(t)); return pth; };
+        for (let c = 1; c < cols; c++) mesh.append(line(`M${X(c)} ${y}V${y + h}`, 'm', t0 + 120 + c * 20, 380));
+        for (let q = 1; q < rows; q++) mesh.append(line(`M${x} ${Y(q)}H${x + w}`, 'm', t0 + 120 + q * 30, 380));
+        for (let q = 0; q < rows; q++) for (let c = 0; c < cols; c++)
+          mesh.append((c + q) % 2 ? line(`M${X(c)} ${Y(q)}L${X(c + 1)} ${Y(q + 1)}`, 'm', t0 + 260 + (c + q) * 15, 260)
+                                  : line(`M${X(c + 1)} ${Y(q)}L${X(c)} ${Y(q + 1)}`, 'm', t0 + 260 + (c + q) * 15, 260));
+        const k = rad * .4477;
+        g.append(line(`M${x + rad} ${y}H${x + w - rad}C${x + w - k} ${y} ${x + w} ${y + k} ${x + w} ${y + rad}V${y + h - rad}C${x + w} ${y + h - k} ${x + w - k} ${y + h} ${x + w - rad} ${y + h}H${x + rad}C${x + k} ${y + h} ${x} ${y + h - k} ${x} ${y + h - rad}V${y + rad}C${x} ${y + k} ${x + k} ${y} ${x + rad} ${y}Z`, 'o', t0, 460));
+        [[x, y], [x + w, y], [x + w, y + h], [x, y + h]].forEach(([vx, vy], j) => {
+          const v = mk('rect', {class: 'v', x: vx - 3, y: vy - 3, width: 6, height: 6}); v.style.setProperty('--d', ms(t0 + j * 90)); g.append(v);
+        });
+        svg.append(g);
+        setTimeout(() => { b.el.classList.remove('iv-wait'); b.el.classList.add('iv-on'); setTimeout(() => b.el.classList.remove('iv-on'), 400); }, t0 + SHOW);
+      });
+      document.body.append(svg);
+    }
+    const typeAt = bl.length ? (bl.length - 1) * STEP + SHOW + 120 : 0;
+    const list = shown.flatMap(b => texts.get(b.el) || []);
+    setTimeout(() => {
+      if (first) root.classList.add('intro-type', 'intro-lines');
+      type(list, () => setTimeout(() => { svg && svg.remove(); if (first) endIntro(); }, 450));
+    }, typeAt);
+  }
+  const H = innerHeight, inView = el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.top < H && r.bottom > 0; };
+  const now = units.filter(inView), later = units.filter(u => !now.includes(u));
+  play(now, true);
+  setTimeout(() => { if (root.classList.contains('intro')) endIntro(); }, 6000);   // por si acaso
+  /* las de abajo se animan cuando entran en pantalla al bajar */
+  let pend = later;
+  const check = () => {
+    const vh = innerHeight, vis = pend.filter(u => { const r = u.getBoundingClientRect(); return r.width > 0 && r.top < vh * .92 && r.bottom > 0; });
+    if (!vis.length) return;
+    pend = pend.filter(u => !vis.includes(u)); play(vis, false);
+    if (!pend.length) { removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); clearInterval(poll); }
+  };
+  let raf = 0; const onScroll = () => { if (!raf) raf = setTimeout(() => { raf = 0; check(); }, 60); };
+  const poll = pend.length ? setInterval(check, 300) : 0;   // por si el scroll llega sin evento (saltos con el teclado, anclas...)
+  if (pend.length) { addEventListener('scroll', onScroll, {passive: true}); addEventListener('resize', onScroll); }
+  window.__introReveal = revealAll;
 }
 function fromHash(){
   if(selfHash) return; const h=decodeURIComponent(location.hash.slice(1)); const i=ITEMS.findIndex(it=>it.id===h);
