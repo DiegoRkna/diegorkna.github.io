@@ -139,6 +139,375 @@
     "bajarIcono": 8
   },
   {
+    "titulo": "Physics",
+    "anio": "2022",
+    "motor": "Unreal Engine",
+    "genero": "Level design · Untitled Project, nivel 1",
+    "estudio": "Beluga Games",
+    "colorCaja": "#1f6f88",
+    "colores": {
+      "principal": "#4fd3ec",
+      "secundario": "#1f6f88"
+    },
+    "imagenDisco": "img/upld-physics-cover.jpg",
+    "trailer": {
+      "url": "https://www.youtube.com/watch?v=NTPMg3X-J_c",
+      "titulo": "Gameplay"
+    },
+    "descripcion": "Physics es el primer nivel de Untitled Project, un pequeño juego de puzles en el que tienes que escapar del propio juego con un arma que cambia las propiedades de los objetos. En este nivel el arma cambia sus físicas: con las físicas desactivadas el objeto no cae, y con ellas activadas se comporta con físicas reales.\n\nEs el primero de los cuatro niveles de onboarding, uno por mecánica.",
+    "papel": "Level designer",
+    "queHice": [
+      "Diseño del nivel y de sus puzles",
+      "Sketch del nivel y moodboard",
+      "Construcción del nivel en Unreal Engine",
+      "Puzles que usan partes del propio escenario como objetos",
+      "Verticalidad para aislar al jugador en cada puzle"
+    ],
+    "herramientas": [
+      "Unreal Engine"
+    ],
+    "proceso": [
+      {
+        "titulo": "Niveles por salas, como en Portal",
+        "texto": "El juego se estructura como otros juegos de puzles como Portal: hay que superar salas o niveles. Está pensado así para la parte de onboarding, para no confundir al jugador mientras entiende cada mecánica.",
+        "imagen": "img/upld-physics-1.jpg",
+        "pie": "Sketch del nivel"
+      },
+      {
+        "titulo": "Moodboard",
+        "texto": "Referencias del aspecto del nivel: formas simples, paredes abstractas, un lugar desgastado, vegetación y los niveles por salas de Portal.",
+        "imagen": "img/upld-physics-2.jpg",
+        "pie": "Moodboard"
+      },
+      {
+        "titulo": "Puzles con el propio escenario",
+        "texto": "En Physics los puzles aprovechan el entorno: partes del propio nivel son los «objetos» que hay que usar. También se aprovecha la verticalidad para aislar al jugador en cada puzle, y así no vuelve atrás buscando elementos para resolver el puzle en el que está.",
+        "imagen": "img/upld-physics-3.jpg",
+        "pie": "El nivel en el motor: wireframe, base y nivel final"
+      }
+    ],
+    "galeria": [
+      {
+        "archivo": "img/upld-physics-4.jpg",
+        "titulo": "Physics · Captura 1",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/upld-physics-5.jpg",
+        "titulo": "Physics · Captura 2",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/upld-physics-6.jpg",
+        "titulo": "Physics · Captura 3",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/upld-physics-7.jpg",
+        "titulo": "Physics · Captura 4",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/upld-physics-8.jpg",
+        "titulo": "Physics · Captura 5",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/upld-physics-9.jpg",
+        "titulo": "Physics · Captura 6",
+        "enlace": ""
+      }
+    ],
+    "enlaces": [
+      {
+        "texto": "Jugar Untitled Project en itch.io",
+        "url": "https://ramon-matas.itch.io/untitled-project"
+      }
+    ]
+  },
+  {
+    "titulo": "Collision",
+    "anio": "2022",
+    "motor": "Unreal Engine",
+    "genero": "Level design · Untitled Project, nivel 2",
+    "estudio": "Beluga Games",
+    "colorCaja": "#a8461b",
+    "colores": {
+      "principal": "#ff8a2a",
+      "secundario": "#a8461b"
+    },
+    "imagenDisco": "img/upld-collision-cover.jpg",
+    "trailer": {
+      "url": "https://www.youtube.com/watch?v=pkhD4d2Yv7g",
+      "titulo": "Gameplay"
+    },
+    "descripcion": "Collision es el segundo nivel de Untitled Project y la continuación de Physics. En el juego tienes que escapar del propio juego con un arma que cambia las propiedades de los objetos.\n\nEn este nivel se usa la habilidad de colisión: con las colisiones activadas no puedes atravesar un objeto, y con ellas desactivadas sí.",
+    "papel": "Level designer",
+    "queHice": [
+      "Diseño del nivel y de sus puzles",
+      "Sketch del nivel y moodboard",
+      "Feedback visual para paredes atravesables: textura con glitch y flechas",
+      "Testeo con jugadores e iteración",
+      "Construcción del nivel en Unreal Engine"
+    ],
+    "herramientas": [
+      "Unreal Engine"
+    ],
+    "proceso": [
+      {
+        "titulo": "Que el jugador entienda que puede atravesar paredes",
+        "texto": "Este era el gran reto del nivel. Al principio pensé que se entendería, pero en la primera iteración nadie lo entendió: todos pensaban que estaban rompiendo el juego. Es normal, es muy contraintuitivo pensar que puedes atravesar algo sin un feedback visual muy explícito.",
+        "imagen": "img/upld-collision-1.jpg",
+        "pie": "Sketch del nivel"
+      },
+      {
+        "titulo": "Moodboard",
+        "texto": "Las mismas referencias que en Physics, con una regla nueva: cada nivel tiene su color principal, el mismo con el que se identifica su mecánica.",
+        "imagen": "img/upld-collision-2.jpg",
+        "pie": "Moodboard"
+      },
+      {
+        "titulo": "Feedback para el jugador",
+        "texto": "Para indicar qué paredes se pueden atravesar hice un material con un color concreto y con glitch. En un juego donde las cosas se rompen, una textura con glitch es un feedback muy intuitivo para comunicar que tienes que ir a la parte rota del juego para escapar.\n\nComo en la segunda iteración del test eso no bastaba, añadí un elemento más directo: una flecha. Ya aparece en el primer nivel, donde quizá no hace tanta falta, pero en este entiendes que a donde apunta la flecha azul es a donde tienes que ir.",
+        "imagen": "img/upld-collision-3.jpg",
+        "pie": "Elementos de feedback para el jugador"
+      },
+      {
+        "titulo": "Un nivel más diegético",
+        "texto": "La combinación de físicas y colisiones da resultados muy interesantes, y quería que el nivel se sintiera más diegético que una serie de salas de puzles. Por eso hay sitios donde tienes que atravesar paredes, el suelo o el techo, para que el jugador sienta que está rompiendo el juego.",
+        "imagen": "img/upld-collision-4.jpg",
+        "pie": "El nivel en el motor: wireframe, base y nivel final"
+      }
+    ],
+    "galeria": [
+      {
+        "archivo": "img/upld-collision-5.jpg",
+        "titulo": "Collision · Captura 1",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/upld-collision-6.jpg",
+        "titulo": "Collision · Captura 2",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/upld-collision-7.jpg",
+        "titulo": "Collision · Captura 3",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/upld-collision-8.jpg",
+        "titulo": "Collision · Captura 4",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/upld-collision-9.jpg",
+        "titulo": "Collision · Captura 5",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/upld-collision-10.jpg",
+        "titulo": "Collision · Captura 6",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/upld-collision-11.jpg",
+        "titulo": "Collision · Captura 7",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/upld-collision-12.jpg",
+        "titulo": "Collision · Captura 8",
+        "enlace": ""
+      }
+    ],
+    "enlaces": [
+      {
+        "texto": "Jugar Untitled Project en itch.io",
+        "url": "https://ramon-matas.itch.io/untitled-project"
+      }
+    ]
+  },
+  {
+    "titulo": "Visibility",
+    "anio": "2022",
+    "motor": "Unreal Engine",
+    "genero": "Level design · Untitled Project, nivel 3",
+    "estudio": "Beluga Games",
+    "colorCaja": "#5f7a17",
+    "colores": {
+      "principal": "#d4ee3c",
+      "secundario": "#5f7a17"
+    },
+    "imagenDisco": "img/upld-visibility-cover.jpg",
+    "trailer": {
+      "url": "https://www.youtube.com/watch?v=JBSsI1McLEY",
+      "titulo": "Gameplay"
+    },
+    "descripcion": "Visibility es el tercer nivel de Untitled Project y la continuación de Collision. En el juego tienes que escapar del propio juego con un arma que cambia las propiedades de los objetos.\n\nEn este nivel se usa la habilidad de visibilidad: en vez de hacer que un objeto caiga o se quede quieto, puedes volverlo opaco o transparente, y cuando es transparente ves a través de él.",
+    "papel": "Level designer",
+    "queHice": [
+      "Diseño del nivel y de sus puzles",
+      "Sketch del nivel y moodboard",
+      "Suelos corruptos como penalización, coherentes con la narrativa",
+      "Color ambiente del nivel ligado a la mecánica",
+      "Construcción del nivel en Unreal Engine"
+    ],
+    "herramientas": [
+      "Unreal Engine"
+    ],
+    "proceso": [
+      {
+        "titulo": "Una mecánica que solo sirve para mirar",
+        "texto": "Combinada con físicas y colisiones, la visibilidad podía dar variedad a los niveles, pero crear puzles interesantes con ella fue todo un reto. A los jugadores no les costó entenderla, porque hay más juegos con mecánicas de visibilidad. El problema es que en los otros niveles usas las mecánicas para moverte con los objetos o a través de ellos, y una que solo sirve para ver a través de ellos hacía el gameplay más pausado.",
+        "imagen": "img/upld-visibility-1.jpg",
+        "pie": "Sketch del nivel"
+      },
+      {
+        "titulo": "Zonas de muerte y respawns",
+        "texto": "Para que no se sintiera lento la combiné en algunas partes con la colisión y añadí una penalización. En Physics y Collision no puedes morir: hay un botón para reiniciar el puzle y la posición del jugador, pero no es una penalización directa. Aquí añadimos suelos rojos corruptos a los que caes si no eliges el camino correcto.",
+        "imagen": "img/upld-visibility-2.jpg",
+        "pie": "Moodboard"
+      },
+      {
+        "titulo": "Un juego cada vez más corrupto",
+        "texto": "Los suelos tienen dos motivos: hacer el gameplay menos pausado y mantener la coherencia con la narrativa. Estás atrapado y escapando del juego, y el narrador dice al final de Physics que el juego se corrompe cada vez más. Si ya has escapado de dos niveles, añadir peligros y tensión al jugador y al entorno es una buena forma de mostrarlo.\n\nCada nivel tiene su propio color ambiente, el mismo con el que identificamos su mecánica, para que el jugador relacione colores y mecánicas. Visibility es todo verde, y para que contraste con el nuevo suelo de muerte lo hice rojo.",
+        "imagen": "img/upld-visibility-3.jpg",
+        "pie": "El nivel en el motor: wireframe, base y nivel final"
+      }
+    ],
+    "galeria": [
+      {
+        "archivo": "img/upld-visibility-4.jpg",
+        "titulo": "Visibility · Captura 1",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/upld-visibility-5.jpg",
+        "titulo": "Visibility · Captura 2",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/upld-visibility-6.jpg",
+        "titulo": "Visibility · Captura 3",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/upld-visibility-7.jpg",
+        "titulo": "Visibility · Captura 4",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/upld-visibility-8.jpg",
+        "titulo": "Visibility · Captura 5",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/upld-visibility-9.jpg",
+        "titulo": "Visibility · Captura 6",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/upld-visibility-10.jpg",
+        "titulo": "Visibility · Captura 7",
+        "enlace": ""
+      }
+    ],
+    "enlaces": [
+      {
+        "texto": "Jugar Untitled Project en itch.io",
+        "url": "https://ramon-matas.itch.io/untitled-project"
+      }
+    ]
+  },
+  {
+    "titulo": "Animation",
+    "anio": "2022",
+    "motor": "Unreal Engine",
+    "genero": "Level design · Untitled Project, nivel 4",
+    "estudio": "Beluga Games",
+    "colorCaja": "#6a2fb0",
+    "colores": {
+      "principal": "#c77dff",
+      "secundario": "#6a2fb0"
+    },
+    "imagenDisco": "img/upld-animation-cover.jpg",
+    "trailer": {
+      "url": "https://www.youtube.com/watch?v=jJPQUvQOA3A",
+      "titulo": "Gameplay"
+    },
+    "descripcion": "Animation es el cuarto nivel de Untitled Project y la continuación de Visibility. En el juego tienes que escapar del propio juego con un arma que cambia las propiedades de los objetos.\n\nEste nivel añade la habilidad de animación, que pausa o reproduce la animación de un objeto. Aquí se usa sobre todo en plataformas que se mueven: puedes pararlas o ponerlas en marcha para llegar a la siguiente parte.",
+    "papel": "Level designer",
+    "queHice": [
+      "Diseño del nivel y de sus puzles",
+      "Sketch del nivel y moodboard",
+      "Plataformas en movimiento, paradas y sincronizadas",
+      "Un final que rompe los clichés del videojuego",
+      "Construcción del nivel en Unreal Engine"
+    ],
+    "herramientas": [
+      "Unreal Engine"
+    ],
+    "proceso": [
+      {
+        "titulo": "El final del onboarding",
+        "texto": "Es el último nivel del onboarding. Es un onboarding largo, pero con cuatro mecánicas nuevas y abstractas quería darle tiempo al jugador para entenderlas y sentirse cómodo con todas antes de empezar con puzles que las combinan.",
+        "imagen": "img/upld-animation-1.jpg",
+        "pie": "Sketch del nivel"
+      },
+      {
+        "titulo": "Saltar sin red",
+        "texto": "Para mantener la coherencia con la narrativa, y para que no fuera solo saltar entre plataformas sin penalización si fallas, puse el suelo de muerte en casi todo el nivel. Hay plataformas que se mueven, otras paradas y otras sincronizadas: solo con la habilidad de animación el nivel se completa fácil, pero pensando un poco.",
+        "imagen": "img/upld-animation-2.jpg",
+        "pie": "Moodboard"
+      },
+      {
+        "titulo": "«Don't trust text, follow the gizmos»",
+        "texto": "Para la última parte quería un desenlace curioso. En la última plataforma ves una flecha que apunta a una parte del suelo de muerte, y otro camino con un texto que dice «Exit». El camino de Exit te mata, porque ya en el primer nivel se le dice al jugador que no se fíe del texto y siga los gizmos. Si sigues el gizmo y saltas al suelo de muerte, no mueres: caes al final del nivel. La idea es romper con los clichés de videojuego que se le han presentado y que el jugador sienta que de verdad está rompiendo el juego.\n\nEl nivel usa un color ambiente morado, con partes verdes que guían al jugador por contraste.",
+        "imagen": "img/upld-animation-3.jpg",
+        "pie": "El nivel en el motor: wireframe, base y nivel final"
+      }
+    ],
+    "galeria": [
+      {
+        "archivo": "img/upld-animation-4.jpg",
+        "titulo": "Animation · Captura 1",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/upld-animation-5.jpg",
+        "titulo": "Animation · Captura 2",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/upld-animation-6.jpg",
+        "titulo": "Animation · Captura 3",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/upld-animation-7.jpg",
+        "titulo": "Animation · Captura 4",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/upld-animation-8.jpg",
+        "titulo": "Animation · Captura 5",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/upld-animation-9.jpg",
+        "titulo": "Animation · Captura 6",
+        "enlace": ""
+      }
+    ],
+    "enlaces": [
+      {
+        "texto": "Jugar Untitled Project en itch.io",
+        "url": "https://ramon-matas.itch.io/untitled-project"
+      }
+    ]
+  },
+  {
     "titulo": "Handpainted Consoles",
     "anio": "2023",
     "motor": "Blender",
