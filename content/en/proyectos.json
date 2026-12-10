@@ -184,7 +184,7 @@
       "principal": "#f2c230",
       "secundario": "#3f86ad"
     },
-    "imagenDisco": "img/ld-cover.jpg",
+    "imagenDisco": "img/ld-disc.jpg",
     "descripcion": "A level for the Portal 2 editor that brings The Stanley Parable's philosophy to portal puzzles: rooms that look the same, a line of lights that guides the player (or doesn't) and a trap path that sends them back to the start. The goal was to follow an industry-style level design pipeline: research, sketch, building in the editor, playtesting and iteration.",
     "papel": "Level designer",
     "queHice": [
@@ -324,7 +324,7 @@
       "principal": "#4fd3ec",
       "secundario": "#1f6f88"
     },
-    "imagenDisco": "img/upld-physics-cover.jpg",
+    "imagenDisco": "img/upld-physics-disc.jpg",
     "trailer": {
       "url": "https://www.youtube.com/watch?v=NTPMg3X-J_c",
       "titulo": "Gameplay"
@@ -412,7 +412,7 @@
       "principal": "#ff8a2a",
       "secundario": "#a8461b"
     },
-    "imagenDisco": "img/upld-collision-cover.jpg",
+    "imagenDisco": "img/upld-collision-disc.jpg",
     "trailer": {
       "url": "https://www.youtube.com/watch?v=pkhD4d2Yv7g",
       "titulo": "Gameplay"
@@ -516,7 +516,7 @@
       "principal": "#d4ee3c",
       "secundario": "#5f7a17"
     },
-    "imagenDisco": "img/upld-visibility-cover.jpg",
+    "imagenDisco": "img/upld-visibility-disc.jpg",
     "trailer": {
       "url": "https://www.youtube.com/watch?v=JBSsI1McLEY",
       "titulo": "Gameplay"
@@ -609,7 +609,7 @@
       "principal": "#c77dff",
       "secundario": "#6a2fb0"
     },
-    "imagenDisco": "img/upld-animation-cover.jpg",
+    "imagenDisco": "img/upld-animation-disc.jpg",
     "trailer": {
       "url": "https://www.youtube.com/watch?v=jJPQUvQOA3A",
       "titulo": "Gameplay"
