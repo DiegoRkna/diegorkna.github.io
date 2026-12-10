@@ -1236,6 +1236,7 @@
     },
     "imagenDisco": "img/jf-cart.jpg",
     "disco": "img/disco-jellyfruits.webp",
+    "manual": "img/manual-jellyfruits.webp",
     "jugable": {
       "url": "juegos/jelly-fruits/index.html",
       "titulo": "Jugar aquí",
