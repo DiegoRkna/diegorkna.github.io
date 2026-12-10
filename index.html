@@ -557,7 +557,7 @@ html.poster .clock{color:#fff;font:400 32px/1 var(--f-px);letter-spacing:0;min-w
 @media (min-width:761px){
   html.poster .mode-wrap{position:absolute;top:clamp(16px,2.2vw,24px);right:clamp(18px,3vw,34px);flex-direction:row;align-items:center;gap:14px;margin:0}
   html.poster .top{padding-top:clamp(30px,3.4vw,40px)}
-  html.poster .icons{align-self:flex-end;margin-top:34px}
+  html.poster .icons{align-self:flex-end;margin-top:58px}
   /* el punto y su aro van al hueco libre entre el nombre y el reloj */
   html.poster .bn-ring{left:calc(70% - var(--rs) / 2)}
 }
@@ -834,7 +834,10 @@ html.poster[lang="en"] .lng .l-es{color:rgba(255,255,255,.7)}
 html.poster[data-mode="dark"] .lng{background:rgba(0,0,0,.16);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25);color:rgba(0,0,0,.55)}
 html.poster[data-mode="dark"][lang="en"] .lng .l-es{color:rgba(0,0,0,.55)}
 @media (min-width:761px){ html.poster .mode-wrap{align-items:flex-start} html.poster .clock{line-height:30px} }
-html.lang-out body{opacity:0;transition:opacity .25s ease}
+html.lang-out .wrap{opacity:0;transition:opacity .22s ease}
+/* entrada: oculto mientras carga y fundido al aparecer (el fondo se queda quieto, solo aparecen el banner y los cuadros) */
+.wrap{transition:opacity .35s ease}
+html.loading .wrap{opacity:0;transition:none}
 /* punto del banner: se puede pulsar para cambiar de modo */
 .bn-dot{display:none}
 html.poster .bn-dot{display:block;position:absolute;z-index:2;width:34px;height:34px;left:calc(50% - 17px);top:7px;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer}
@@ -854,7 +857,10 @@ html.poster .bn-dot:focus-visible{outline:3px solid currentColor;outline-offset:
   var l=null, q=location.search.match(/[?&](?:lang|idioma)=(es|en)\b/); try{ l=localStorage.getItem('idioma'); }catch(e){}
   if(q) l=q[1];
   if(l!=='es' && l!=='en'){ var n=(navigator.languages && navigator.languages[0]) || navigator.language || 'es'; l=/^(es|ca|gl|eu)\b/i.test(n) ? 'es' : 'en'; }
-  document.documentElement.lang=l; })();
+  document.documentElement.lang=l;
+  /* la página no se enseña hasta tener el contenido (evita el frame vacío y el salto de textos); por si algo falla, se enseña igual a los 4 s */
+  document.documentElement.classList.add('loading');
+  setTimeout(function(){ document.documentElement.classList.remove('loading'); }, 4000); })();
 </script>
 <div class="boot" id="boot" aria-hidden="true"><i></i><b></b></div>
 <script>
@@ -996,7 +1002,7 @@ try {
 } catch (err) {
   document.getElementById('sel-title').textContent = T('No se ha podido cargar el contenido', "The content couldn't be loaded");
   document.getElementById('sel-meta').textContent = T('Revisa que los archivos de la carpeta content estén bien escritos.', 'Check that the files in the content folder are well formed.');
-  console.error(err); return;
+  console.error(err); document.documentElement.classList.remove('loading'); return;
 }
 const pc = PERFIL.colores || {};
 document.documentElement.classList.toggle('poster', PERFIL.estilo !== 'clasico' && !/[?&]estilo=clasico/.test(location.search));   // estilo póster; 'clasico' vuelve al de antes
@@ -1128,6 +1134,12 @@ ITEMS.forEach((it,i)=>{
   document.getElementById('grid-'+it.kind).appendChild(b); tiles[i]=b;
 });
 const order = Object.keys(tiles).map(Number);
+/* se enseña todo de golpe con un fundido cuando las fuentes y las portadas están listas (como mucho, 0,8 s de espera) */
+(() => {
+  const imgs = [...document.querySelectorAll('.wrap img')].filter(im => !im.complete).map(im => im.decode ? im.decode().catch(() => {}) : null);
+  Promise.race([Promise.all([document.fonts.ready, ...imgs]), new Promise(r => setTimeout(r, 800))])
+    .then(() => requestAnimationFrame(() => document.documentElement.classList.remove('loading')));
+})();
 
 const selTitle=document.getElementById('sel-title'), selMeta=document.getElementById('sel-meta');
 /* mismo desplazamiento que los títulos largos de las cintas, medido cada vez que cambia el texto o el ancho */
