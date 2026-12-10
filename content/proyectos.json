@@ -163,37 +163,16 @@
     ],
     "galeria": [
       {
-        "archivo": "img/gb-turntable.mp4",
-        "titulo": "Turntable",
-        "enlace": ""
-      },
-      {
-        "archivo": "img/gb-1.jpg",
-        "titulo": "Vista frontal",
-        "enlace": ""
-      },
-      {
-        "archivo": "img/gb-2.jpg",
-        "titulo": "Con la luz de lado",
-        "enlace": ""
-      },
-      {
-        "archivo": "img/gb-3.jpg",
-        "titulo": "Parte trasera",
-        "enlace": ""
-      },
-      {
-        "archivo": "img/gb-4.jpg",
-        "titulo": "Tres cuartos",
-        "enlace": ""
-      },
-      {
         "archivo": "img/as-gameboy.jpg",
         "titulo": "Render final",
         "enlace": "https://www.artstation.com/artwork/rJ5Xkm"
       }
     ],
-    "enlaces": []
+    "enlaces": [],
+    "trailer": {
+      "archivo": "img/gb-turntable.mp4",
+      "titulo": "Turnaround"
+    }
   },
   {
     "titulo": "Jelly Fruits",

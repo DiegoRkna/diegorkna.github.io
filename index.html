@@ -682,6 +682,7 @@ html.poster .lid-front.case.cs-light .cs-top{color:#1d1e22}
 .g-meta dt{font:700 10px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-bottom:6px}
 .g-meta dd{margin:0;font:700 15px/1.25 var(--f-tech)}
 .g-block{display:flex;flex-direction:column;gap:16px;min-width:0}
+.g-clip{display:block;width:100%;max-height:min(74vh,720px);object-fit:contain;border-radius:14px;background:var(--cc);box-shadow:0 0 0 2px var(--cc),0 18px 34px -24px rgba(0,0,0,.6)}
 .g-block .yt{border-radius:14px;box-shadow:0 0 0 2px var(--cc),0 18px 34px -24px rgba(0,0,0,.6)}
 .g-buy .actions{padding-top:0}
 .g-h{display:flex;align-items:center;gap:10px;margin:0;font:800 13px var(--f-title);font-stretch:125%;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
@@ -978,6 +979,7 @@ function fromGame(g){
     logoW: Number(c.tamanoLogo) || 80, shade: (Number(c.oscurecer) || 0) / 100, logoCss: LOGO_POS[c.posicionLogo] || '',
     play: g.jugable && g.jugable.url ? {src: P(g.jugable.url), label: esc(g.jugable.titulo || T('Jugar aquí','Play here')), ratio: esc(g.jugable.proporcion || '16/9'),
       poster: g.jugable.portada ? P(g.jugable.portada) : P(c.fondo), fill: P(g.jugable.fondo || c.fondo || g.imagenDisco)} : null,
+    clip: tr.archivo ? {src: P(tr.archivo), poster: tr.miniatura ? P(tr.miniatura) : '', label: esc(tr.titulo || 'Turnaround')} : null,
     video: vid ? {id: vid, label: esc(tr.titulo || T('Tráiler','Trailer')), thumb: tr.miniatura ? P(tr.miniatura) : `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`} : null,
     blurb: esc(g.descripcion), role: esc(g.papel), did: strs(g.queHice), tools: strs(g.herramientas), team: (g.equipo && (g.equipo.estudio || list(g.equipo.integrantes).length)) ? {name: esc(g.equipo.estudio), people: (strs(g.equipo.integrantes) || [])} : null,
     process: pr.length ? pr : null, research: iv, sprites: sp.length ? sp : null,
@@ -1633,6 +1635,7 @@ function render(i){
         ${meta.length?`<dl class="g-meta">${meta.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`:''}
       </header>
       ${it.play?`<div class="g-block">${playHTML(it)}</div>`:''}
+      ${it.clip?`<div class="g-block"><video class="g-clip" src="${it.clip.src}"${it.clip.poster?` poster="${it.clip.poster}"`:''} autoplay muted loop playsinline preload="auto" aria-label="${it.clip.label}"></video></div>`:''}
       ${it.video?`<div class="g-block">${trailer(it)}</div>`:''}
       ${it.blurb&&!simple?`<p class="g-lead">${xpHL(it.blurb)}</p>`:''}
       ${buy.length?`<div class="g-block g-buy">${linksHTML(buy)}</div>`:''}
