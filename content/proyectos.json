@@ -131,7 +131,7 @@
     "modelos": [
       {
         "titulo": "Cofre del tesoro",
-        "metodo": "Low poly + high poly · Esculpido",
+        "metodo": "Modelado inorgánico",
         "video": "img/u3d-cofre.mp4",
         "miniatura": "img/u3d-cofre-poster.jpg",
         "texto": "Un prop estilizado con dos procesos en uno. El cofre está modelado en low poly y en high poly, y las texturas del high poly se bakean sobre el low poly.\n\nLa calavera es modelado orgánico: se esculpió en ZBrush, después se hizo la retopología y se bakearon sus texturas sobre el modelo low poly.",

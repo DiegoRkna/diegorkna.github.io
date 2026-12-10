@@ -691,7 +691,7 @@ html.poster .lid-front.case.cs-light .cs-top{color:#1d1e22}
   -webkit-mask:linear-gradient(100deg,transparent 40%,#000 85%);mask:linear-gradient(100deg,transparent 40%,#000 85%)}
 .g-ban.light{color:#1d1e22}
 .g-model > * + *{margin-top:14px}
-.g-model .g-mk{display:inline-block;font:700 11px/1 var(--f-mono,monospace);letter-spacing:.12em;text-transform:uppercase;padding:6px 9px;border-radius:6px;background:var(--cc);color:#fff}
+.g-model .g-mk{display:block;width:fit-content;font:700 11px/1 var(--f-mono,monospace);letter-spacing:.12em;text-transform:uppercase;padding:6px 9px;border-radius:6px;background:var(--cc);color:#fff}
 .g-ban:not(:has(> .g-meta)){padding-bottom:clamp(20px,3vw,30px)}   /* sin la franja de estudio/género el recuadro se quedaba sin aire abajo */
 .g-ban.light::before{background-image:radial-gradient(rgba(0,0,0,.16) 1.2px,transparent 1.6px)}
 .g-str{position:absolute;right:clamp(20px,3vw,34px);top:clamp(20px,3vw,30px);width:112px;height:18px;background:currentColor;opacity:.85;
@@ -770,6 +770,8 @@ html.poster .lid-front.case.cs-light .cs-top{color:#1d1e22}
 .g-step p,.g-tfg p{margin:0;line-height:1.55}
 .g-step small,.g-tfg small{color:var(--muted);font-size:13px}
 .g-step-a{margin-top:4px}
+.btn.g-as{background:#3d63f2;border-color:#3d63f2;color:#fff;font-weight:700}
+.btn.g-as:hover{background:#2f53dc;border-color:#2f53dc;color:#fff}
 .g-tfg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(16px,2.6vw,28px);align-items:center;padding:clamp(16px,2.4vw,24px);border-radius:18px;border:2px dashed color-mix(in srgb,var(--cc) 60%,transparent);background:color-mix(in srgb,var(--cc) 8%,transparent)}
 .g-tfg-im{border-radius:12px;overflow:hidden;background:#f1ece2}
 .g-tfg-im img{display:block;width:100%;height:auto}
@@ -1730,7 +1732,7 @@ function render(i){
           ${m.txt?m.txt.split(/\n\s*\n/).map(p=>`<p class="g-lead">${p}</p>`).join(''):''}
           ${m.tools?`<div class="sec"><span class="lbl">${T('Herramientas','Tools')}</span>${chips(m.tools)}</div>`:''}
           ${m.gal.length?gallery(m.gal):''}
-          ${m.url?`<div class="actions"><a class="btn g-step-a" href="${m.url}" target="_blank" rel="noopener">${m.lbl} ↗</a></div>`:''}</section>`).join(''):'';
+          ${m.url?`<div class="actions"><a class="btn g-step-a g-as" href="${m.url}" target="_blank" rel="noopener">${m.lbl} ↗</a></div>`:''}</section>`).join(''):'';
         return it.sprites ? S()+G()+Pr()+R() : Pr()+Mo()+R()+G(); })()}
       ${it.awards||it.scores?`<section class="g-block">${H(T('Premios y críticas','Awards and reviews'))}${reception(it)}</section>`:''}
       ${rest.length?`<section class="g-block">${H(T('Enlaces','Links'))}${linksHTML(rest,false)}</section>`:''}

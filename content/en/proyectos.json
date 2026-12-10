@@ -131,7 +131,7 @@
     "modelos": [
       {
         "titulo": "Treasure chest",
-        "metodo": "Low poly + high poly · Sculpting",
+        "metodo": "Inorganic modelling",
         "video": "img/u3d-cofre.mp4",
         "miniatura": "img/u3d-cofre-poster.jpg",
         "texto": "A stylized prop with two processes in one. The chest was modelled in low poly and high poly, and the high poly textures were baked onto the low poly.\n\nThe skull is organic modelling: it was sculpted in ZBrush, then retopologized, and its textures were baked onto the low poly model.",
