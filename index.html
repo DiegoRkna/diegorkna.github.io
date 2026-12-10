@@ -1194,7 +1194,7 @@ ITEMS.forEach((it,i)=>{
     if (per >= 3 && n > per) for (let k = (per - n % per) % per; k > 0; k--) { const g = document.createElement('div'); g.className = 'g-ghost'; g.setAttribute('aria-hidden', 'true'); row.appendChild(g); }
   };
   const upd = () => { const max = row.scrollWidth - row.clientWidth; prev.hidden = row.scrollLeft < 4; next.hidden = row.scrollLeft > max - 4 || max < 4; };
-  const go = d => { const {step, per} = geo(); row.scrollBy({left: d * step * per, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); };
+  const go = d => { navClick(d); const {step, per} = geo(); row.scrollBy({left: d * step * per, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); };
   prev.addEventListener('click', () => go(-1)); next.addEventListener('click', () => go(1));
   row.addEventListener('scroll', upd, {passive: true});
   addEventListener('resize', () => { fill(); upd(); }); addEventListener('load', () => { fill(); upd(); }); fill(); upd();
@@ -1340,6 +1340,21 @@ function tone(freqs,dur=.08,vol=.05){ if(!soundOn) return; try{
   const t0=AC.currentTime+.01; freqs.forEach((f,k)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;
     const s=t0+k*dur*.8; g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(vol,s+.008);g.gain.exponentialRampToValueAtTime(.0001,s+dur*1.6);
     o.connect(g).connect(AC.destination);o.start(s);o.stop(s+dur*1.7)});}catch(e){} }
+
+/* «tic» de menú tipo consola: golpe corto que baja de tono + chasquido de ruido filtrado */
+function navClick(d=1){ if(!soundOn) return; try{
+  AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume();
+  const t=AC.currentTime+.005, f=d>0?1900:1500;
+  const o=AC.createOscillator(), g=AC.createGain(); o.type='triangle';
+  o.frequency.setValueAtTime(f,t); o.frequency.exponentialRampToValueAtTime(f*.45,t+.035);
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.09,t+.002); g.gain.exponentialRampToValueAtTime(.0001,t+.06);
+  o.connect(g).connect(AC.destination); o.start(t); o.stop(t+.07);
+  const n=Math.floor(AC.sampleRate*.02), buf=AC.createBuffer(1,n,AC.sampleRate), ch=buf.getChannelData(0);
+  for(let i=0;i<n;i++) ch[i]=(Math.random()*2-1)*Math.pow(1-i/n,4);
+  const src=AC.createBufferSource(), bp=AC.createBiquadFilter(), ng=AC.createGain(); src.buffer=buf;
+  bp.type='bandpass'; bp.frequency.value=4200; bp.Q.value=1.2; ng.gain.value=.12;
+  src.connect(bp).connect(ng).connect(AC.destination); src.start(t);
+}catch(e){} }
 
 /* ---------- estuche 3D ---------- */
 const stage=document.getElementById('stage'), fly=document.getElementById('fly'), box=document.getElementById('box'), lid=document.getElementById('f-lid');
