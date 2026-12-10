@@ -138,6 +138,19 @@ a.ico{text-decoration:none;color:inherit}
 .tv-bar div{display:flex;gap:8px}
 .group-label{margin:0;font:700 13px var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:clamp(14px,2vw,24px)}
+/* juegos: una sola fila; si no caben todos se desplaza en horizontal con flechas */
+.g-scroll{position:relative}
+.grid.game-row{--gg:clamp(14px,2vw,24px);gap:var(--gg);grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:max(140px,calc((100% - 6 * var(--gg)) / 7));
+  overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;padding:12px 6px 18px;margin:-12px -6px -18px;scroll-padding-inline:6px}
+.grid.game-row::-webkit-scrollbar{display:none}
+.grid.game-row > .tile{scroll-snap-align:start}
+.g-arr{position:absolute;top:calc(50% - 30px);z-index:4;width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:50%;cursor:pointer;
+  background:var(--white,#fff);color:var(--ink,#1d1e22);box-shadow:0 0 0 2px var(--ink,#1d1e22),0 8px 18px -8px rgba(0,0,0,.45);transition:transform .15s,opacity .2s}
+.g-arr[hidden]{display:none}
+.g-arr:hover{transform:scale(1.08)}
+.g-arr svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.g-arr.prev{left:-14px}.g-arr.next{right:-14px}
+@media (max-width:760px){.grid.game-row{grid-template-columns:none;grid-auto-columns:calc((100% - 1.3 * var(--gg)) / 2.3)} .g-arr{width:34px;height:34px}.g-arr.prev{left:-8px}.g-arr.next{right:-8px}}
 .tile{position:relative;border:0;padding:0;background:none;cursor:pointer;display:flex;flex-direction:column;gap:10px;text-align:left;min-width:0}
 .tile .frame{position:relative;aspect-ratio:1;width:100%;padding:9px;border-radius:14px;background:var(--tile);
   box-shadow:inset 0 2px 0 var(--hl),0 0 0 1px var(--edge),0 6px 14px -8px rgba(0,0,0,.28);transition:transform .2s cubic-bezier(.2,.8,.2,1)}
@@ -912,7 +925,7 @@ html.poster .bn-dot:focus-visible{outline:3px solid currentColor;outline-offset:
 
   <div class="now" aria-live="polite"><h2 id="sel-title" class="vt"><span class="vt-in" data-en="Choose a game">Elige un juego</span></h2><p id="sel-meta" data-en="Open it to see what I did">Ábrelo para ver qué hice en él</p></div>
 
-  <section class="group" aria-labelledby="g-games"><p class="group-label" id="g-games" data-code="// 01" data-en="Games">Juegos</p><div class="grid" id="grid-game"></div></section>
+  <section class="group" aria-labelledby="g-games"><p class="group-label" id="g-games" data-code="// 01" data-en="Games">Juegos</p><div class="g-scroll"><button type="button" class="g-arr prev" aria-label="Juegos anteriores" data-en-aria="Previous games" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="grid game-row" id="grid-game"></div><button type="button" class="g-arr next" aria-label="Más juegos" data-en-aria="More games" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></section>
   <section class="group" id="sec-proj" aria-labelledby="g-proj" hidden><p class="group-label" id="g-proj" data-code="// 02" data-en="Projects">Proyectos</p><div class="proj-rows" id="grid-project"></div></section>
   <section class="group" id="sec-art" aria-labelledby="g-art"><p class="group-label" id="g-art" data-code="// 04" data-en="Art">Arte</p><div class="grid" id="grid-art"></div></section>
   <section class="group" id="sec-vid" aria-labelledby="g-vid" hidden><p class="group-label" id="g-vid" data-code="// 03">YouTube</p><div class="grid vhs-grid" id="grid-vid"></div></section>
@@ -1166,6 +1179,14 @@ ITEMS.forEach((it,i)=>{
   b.innerHTML=`<span class="frame case${light?' cs-light':''}" style="${vars(it)};--cc:${cc}">${it.caseInner}</span><span class="caption">${it.title}</span>`;
   document.getElementById('grid-'+it.kind).appendChild(b); tiles[i]=b;
 });
+/* flechas de la fila de juegos: solo salen cuando hay más juegos a ese lado */
+{
+  const row = document.getElementById('grid-game'), box = row.parentElement, prev = box.querySelector('.prev'), next = box.querySelector('.next');
+  const upd = () => { const max = row.scrollWidth - row.clientWidth; prev.hidden = row.scrollLeft < 4; next.hidden = row.scrollLeft > max - 4 || max < 4; };
+  const go = d => row.scrollBy({left: d * row.clientWidth * .8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  prev.addEventListener('click', () => go(-1)); next.addEventListener('click', () => go(1));
+  row.addEventListener('scroll', upd, {passive: true}); addEventListener('resize', upd); addEventListener('load', upd); upd();
+}
 const order = Object.keys(tiles).map(Number);
 /* logo del cartucho («PROJECT ▢▢ RK») centrado en la pegatina: se mide cuando las fuentes ya están */
 function layoutDS(){

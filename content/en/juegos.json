@@ -1218,6 +1218,87 @@
     ]
   },
   {
+    "titulo": "Jelly Fruits",
+    "anio": "2026",
+    "genero": "Casual puzzle · Drop and merge",
+    "motor": "JavaScript + Claude Code",
+    "estudio": "Personal project",
+    "publisher": "",
+    "plataformas": "Web",
+    "colores": {
+      "principal": "#ff6fa0",
+      "secundario": "#5fc8b4"
+    },
+    "colorCaja": "#ff6fa0",
+    "desarrollador": "Diego Requena",
+    "cuadro": {
+      "completo": "img/jf-box.jpg"
+    },
+    "imagenDisco": "img/jf-cart.jpg",
+    "jugable": {
+      "url": "juegos/jelly-fruits/index.html",
+      "titulo": "Play here",
+      "proporcion": "711/1104",
+      "portada": "img/jf-ss-1.jpg",
+      "fondo": "img/jf-fondo.jpg"
+    },
+    "descripcion": "Jelly Fruits is a playable game I made to reuse the assets from an abandoned project: a casual game where I was the main asset artist.\n\nIt's a drop-and-merge puzzle with jelly fruits: two identical fruits merge into a bigger one, all the way up to the watermelon, and chaining merges raises the combo multiplier. The fruits are squishy, they blink, get startled when they're hit and let out little squeals.\n\nI'm not a programmer: the game was coded with AI (Claude Code), based on my assets and my directions.",
+    "papel": "2D art, design and direction",
+    "queHice": [
+      "All the 2D assets: fruits, background, logo and UI",
+      "Game design: merges, combos and the fruits' reactions",
+      "Directing the AI-assisted programming (Claude Code)"
+    ],
+    "galeria": [
+      {
+        "archivo": "img/jf-partida.webp",
+        "titulo": "Gameplay",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/jf-concept-ui.jpg",
+        "titulo": "UI concept art (original project)",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/jf-ss-1.jpg",
+        "titulo": "Main menu",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/jf-ss-2.jpg",
+        "titulo": "Combo x10",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/jf-ss-3.jpg",
+        "titulo": "Watermelon and x8 combo",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/jf-ss-4.jpg",
+        "titulo": "Jar almost full",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/jf-ss-5.jpg",
+        "titulo": "Game over",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/jf-evolucion.webp",
+        "titulo": "Fruit evolution chain",
+        "enlace": ""
+      }
+    ],
+    "herramientas": [
+      "JavaScript",
+      "HTML5 Canvas",
+      "Claude Code"
+    ],
+    "enlaces": []
+  },
+  {
     "titulo": "Light on Time",
     "anio": "2023",
     "genero": "Platformer · 48-hour game jam",
