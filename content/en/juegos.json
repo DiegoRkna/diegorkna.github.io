@@ -1,0 +1,1352 @@
+[
+  {
+    "titulo": "Denshattack!",
+    "anio": "2026",
+    "genero": "3D platformer with trains",
+    "motor": "Unreal Engine 5",
+    "estudio": "Undercoders",
+    "publisher": "Fireshine Games",
+    "plataformas": "PC, PS5, Xbox Series X|S, Nintendo Switch 2",
+    "colores": {
+      "principal": "#ff7a45",
+      "secundario": "#e8414f"
+    },
+    "colorCaja": "#fbe21c",
+    "desarrollador": "Undercoders",
+    "cuadro": {
+      "fondo": "img/t-dn-bg3.jpg",
+      "logo": "img/t-dn-logo.png",
+      "tamanoLogo": 82,
+      "posicionLogo": "centro",
+      "oscurecer": 18
+    },
+    "imagenDisco": "img/dn-keyart.jpg",
+    "disco": "img/disco-denshattack.webp",
+    "manual": "img/manual-denshattack.webp",
+    "trailer": {
+      "url": "https://www.youtube.com/watch?v=1MUuSW4g0Bc",
+      "titulo": "Release Date Trailer",
+      "miniatura": "img/yt-1MUuSW4g0Bc.jpg"
+    },
+    "descripcion": "Pull off tricks, flips and grinds with your train, take down rival gangs and stand up to a shady megacorporation through skill, speed and style. Reclaim the rails on a breakneck, out-of-control ride through a colorful Japanese dystopia.",
+    "papel": "3D Artist and Environment Artist",
+    "queHice": [
+      "Level blockout",
+      "Environment dressing",
+      "3D modeling of level elements"
+    ],
+    "galeria": [
+      {
+        "archivo": "img/dn-ss-1.jpg",
+        "titulo": "Game screenshot (Steam)",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/dn-ss-2.jpg",
+        "titulo": "Game screenshot (Steam)",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/dn-ss-3.jpg",
+        "titulo": "Game screenshot (Steam)",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/dn-ss-4.jpg",
+        "titulo": "Game screenshot (Steam)",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/dn-ss-5.jpg",
+        "titulo": "Game screenshot (Steam)",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/dn-ss-6.jpg",
+        "titulo": "Game screenshot (Steam)",
+        "enlace": ""
+      }
+    ],
+    "premios": [
+      {
+        "resultado": "Winner",
+        "evento": "PANAX Indie Game Awards 2026",
+        "categoria": "Best Sound and Music",
+        "icono": "img/aw-panax.png"
+      },
+      {
+        "resultado": "Winner",
+        "evento": "Areajugones Awards 2026",
+        "categoria": "Best Spanish Game",
+        "icono": "img/aw-areajugones.png"
+      },
+      {
+        "resultado": "Winner",
+        "evento": "3DJuegos Awards 2026",
+        "categoria": "Best Spanish Game",
+        "icono": "img/aw-3djuegos.png"
+      },
+      {
+        "resultado": "Winner",
+        "evento": "NaviGOTYs 2026 · NaviGames",
+        "categoria": "GOTY · Indie section",
+        "icono": "img/aw-navigames.png"
+      },
+      {
+        "resultado": "Nominee",
+        "evento": "The Game Awards 2026",
+        "categoria": "Best Independent Game",
+        "icono": "img/aw-tga.png"
+      },
+      {
+        "resultado": "Nominee",
+        "evento": "Golden Joystick Awards 2026",
+        "categoria": "Best Indie Game",
+        "icono": "img/aw-gj.png"
+      },
+      {
+        "resultado": "4 nominations",
+        "evento": "gamescom award 2026",
+        "categoria": "Best Audio · Best Gameplay · Most Entertaining · Best Nintendo Switch 2 Game",
+        "icono": "img/aw-gamescom.png"
+      },
+      {
+        "resultado": "Nominee",
+        "evento": "PANAX Indie Game Awards 2026",
+        "categoria": "Game of the Year · Best Visual Style",
+        "icono": "img/aw-panax.png"
+      }
+    ],
+    "notas": [
+      {
+        "fuente": "Metacritic",
+        "tipo": "metacritic",
+        "valor": "88",
+        "detalle": "48 critic reviews · \"Generally Favorable\"",
+        "enlace": "https://www.metacritic.com/game/denshattack/"
+      },
+      {
+        "fuente": "Metacritic · users",
+        "tipo": "metacritic-usuarios",
+        "valor": "8.4",
+        "detalle": "223 ratings",
+        "enlace": "https://www.metacritic.com/game/denshattack/"
+      },
+      {
+        "fuente": "OpenCritic",
+        "tipo": "opencritic",
+        "valor": "87",
+        "detalle": "96% of critics recommend it · 143 reviews",
+        "enlace": "https://opencritic.com/game/20193/denshattack-"
+      },
+      {
+        "fuente": "Steam",
+        "tipo": "steam",
+        "valor": "98 %",
+        "detalle": "Overwhelmingly Positive · 4,736 reviews in total",
+        "enlace": "https://store.steampowered.com/app/2524850/Denshattack/"
+      }
+    ],
+    "herramientas": [],
+    "enlaces": [
+      {
+        "texto": "Buy on Steam",
+        "url": "https://store.steampowered.com/app/2524850/Denshattack/?l=spanish"
+      },
+      {
+        "texto": "Nintendo Switch 2",
+        "url": "https://www.nintendo.com/es-es/Juegos/Juegos-de-Nintendo-Switch-2/Denshattack--3037822.html"
+      },
+      {
+        "texto": "PlayStation",
+        "url": "https://www.playstation.com/es-es/games/denshattack/"
+      },
+      {
+        "texto": "Xbox",
+        "url": "https://www.xbox.com/es-ES/games/store/denshattack/9n18l56xhk8z"
+      },
+      {
+        "texto": "Undercoders page",
+        "url": "https://www.undercoders.com/game/denshattack/"
+      },
+      {
+        "texto": "Fireshine page",
+        "url": "https://fireshinegames.co.uk/featured/denshattack/"
+      }
+    ]
+  },
+  {
+    "titulo": "Catography",
+    "anio": "2023",
+    "genero": "3D collectathon platformer",
+    "motor": "Unity",
+    "estudio": "Koala in a Box",
+    "publisher": "",
+    "plataformas": "",
+    "colores": {
+      "principal": "#7fd3f2",
+      "secundario": "#3aa4dc"
+    },
+    "colorCaja": "#5b9df8",
+    "desarrollador": "Koala in a Box",
+    "cuadro": {
+      "fondo": "img/t-cat-bg3.jpg",
+      "logo": "img/t-cat-logo2.png",
+      "tamanoLogo": 84,
+      "posicionLogo": "arriba",
+      "oscurecer": 0
+    },
+    "imagenDisco": "img/itch-catography.png",
+    "disco": "img/disco-catography.webp",
+    "manual": "img/manual-catography.webp",
+    "trailer": {
+      "url": "https://www.youtube.com/watch?v=eafZiLuyh6w",
+      "titulo": "Game trailer",
+      "miniatura": "img/yt-eafZiLuyh6w.jpg"
+    },
+    "descripcion": "Catography is a cute, cozy 3D collectathon platformer full of kittens! Your main goal is to explore and map the island you've just discovered. Collect purple and golden balls of yarn and help the inhabitants of Arcadia Island.",
+    "papel": "Generalist artist: Concept, 3D Modeling, Texturing, Rigging and Animation",
+    "queHice": [
+      "Defined the cozy visual style: pastel palette, outline and toon shader in Unity",
+      "Concept, modeling, texturing, rigging and animation of Tofu, the protagonist",
+      "The 6 Belly siblings (NPCs): design, modeling, rigging and personality animations",
+      "Modular environments, terrain textures and set dressing for the island's 5 zones",
+      "Cutting and editing the game's trailer"
+    ],
+    "galeria": [
+      {
+        "archivo": "img/as-tofuconcept.jpg",
+        "titulo": "Tofu concept",
+        "enlace": "https://www.artstation.com/artwork/g093KZ"
+      },
+      {
+        "archivo": "img/as-tofu3d.jpg",
+        "titulo": "Tofu in 3D",
+        "enlace": "https://www.artstation.com/artwork/39wQEA"
+      },
+      {
+        "archivo": "img/as-npcs.jpg",
+        "titulo": "NPC animations",
+        "enlace": "https://www.artstation.com/artwork/5vRdJO"
+      },
+      {
+        "archivo": "img/cat-g-poses.jpg",
+        "titulo": "Tofu's poses (Art Bible)",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/cat-g-siluetas.jpg",
+        "titulo": "Silhouettes and thumbnails",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/cat-g-caras.jpg",
+        "titulo": "Tofu's expressions",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/cat-g-texturas.jpg",
+        "titulo": "Terrain texture tests",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/cat-g-zona1.jpg",
+        "titulo": "Zone 1 · Beach",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/cat-g-zona3.jpg",
+        "titulo": "Zone 3",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/cat-g-zona4.jpg",
+        "titulo": "Zone 4",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/cat-g-zona5.jpg",
+        "titulo": "Zone 5",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/cat-g-poster.jpg",
+        "titulo": "Poster",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/cat-g-stand.jpg",
+        "titulo": "Event booth",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/cat-g-stickers.jpg",
+        "titulo": "Stickers",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/cat-g-recortable.jpg",
+        "titulo": "Tofu cutout",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/cat-g-thanks.jpg",
+        "titulo": "Social media illustration",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/cat-g-navidad.jpg",
+        "titulo": "Christmas card",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/cat-g-itch.jpg",
+        "titulo": "In itch.io's Fresh Games",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/cat-g-iba.jpg",
+        "titulo": "Indie Burger Awards nomination",
+        "enlace": ""
+      }
+    ],
+    "premios": [
+      {
+        "resultado": "Winner",
+        "evento": "ENTI-UB Demoday '23",
+        "categoria": "Audience Award 22-23",
+        "icono": "img/aw-enti.png"
+      },
+      {
+        "resultado": "Nominee",
+        "evento": "ENTI-UB Demoday '23",
+        "categoria": "Best Final Degree Project Game",
+        "icono": "img/aw-enti.png"
+      },
+      {
+        "resultado": "Nominee",
+        "evento": "ENTI-UB Demoday '23",
+        "categoria": "GOTY",
+        "icono": "img/aw-enti.png"
+      },
+      {
+        "resultado": "Nominee",
+        "evento": "Indie Dev Day Awards 2023",
+        "categoria": "Coziest Game",
+        "icono": "img/aw-idd.png"
+      },
+      {
+        "resultado": "Nominee",
+        "evento": "Titanium Awards 2023 · Bilbao",
+        "categoria": "Best Student Game",
+        "icono": "img/aw-big.png"
+      },
+      {
+        "resultado": "Nominee",
+        "evento": "Indie Burger Awards 2023",
+        "categoria": "Hidden Gem Award",
+        "icono": "img/aw-burger.png"
+      }
+    ],
+    "notas": [
+      {
+        "fuente": "itch.io",
+        "tipo": "itch",
+        "valor": "4,9 ★",
+        "detalle": "14 ratings",
+        "enlace": "https://koalainabox.itch.io/catography"
+      }
+    ],
+    "herramientas": [
+      "Blender",
+      "Maya",
+      "Substance Painter",
+      "Photoshop",
+      "Unity"
+    ],
+    "equipo": {
+      "estudio": "Koala in a Box",
+      "integrantes": [
+        "Diego Requena Salmeron",
+        "Francesc Ausió i Navarro",
+        "Ian Dorado Rivillas",
+        "Joan Mesalles Campos",
+        "Josep Albareda Solans",
+        "Sara Yang"
+      ]
+    },
+    "enlaces": [
+      {
+        "texto": "Play on itch.io",
+        "url": "https://koalainabox.itch.io/catography"
+      }
+    ],
+    "proceso": [
+      {
+        "titulo": "A cozy style",
+        "texto": "Catography is the vertical slice of a collectathon with a cozy look: a pastel palette, an outline slightly darker than each model, a stylized lit shader in Unity and post-processing with bluish shadows and warm lights. When we pivoted from a slow-paced game to a 3D platformer, we pushed the saturation up so everything read better.",
+        "imagen": "img/cat-p-estilo.jpg",
+        "pie": "Final in-game screenshot"
+      },
+      {
+        "titulo": "From Maw to Tofu",
+        "texto": "The first version of the protagonist, Maw, was an earth-toned Siamese cat with huge eyes that put people off in the playtests. We redesigned him as Tofu: a pillow-shaped silhouette, round ears, symmetry and little round paws. His calico palette (white, brown and orange) came out of votes within the team and outside it.",
+        "imagen": "img/cat-p-concept.jpg",
+        "pie": "Annotated concept of the second iteration",
+        "enlace": "https://www.artstation.com/artwork/g093KZ",
+        "textoEnlace": "Concept on ArtStation"
+      },
+      {
+        "titulo": "Modeling, rigging and animation",
+        "texto": "Tofu was modeled in Blender in pieces, with a face made of planes to swap between 6 expressions drawn in Photoshop, and flat color in Substance Painter. The rig was built in Maya with smooth skin, and the animations (run, jump, double jump, climb, swim and glide) were done pose to pose with squash & stretch. The climb went through 3 iterations.",
+        "imagen": "img/cat-p-rig.jpg",
+        "pie": "Tofu's rig in Maya",
+        "enlace": "https://www.youtube.com/watch?v=BkzC6UosIaY",
+        "textoEnlace": "See the animations"
+      },
+      {
+        "titulo": "The Belly siblings",
+        "texto": "Six NPC cats built on Tofu's base, each with a personality you can read from props and animation alone: Waffle (beach), Panini (gardener), Tamale (climber), Taco (cook), Nugget (sleepyhead) and Cheddar (monk). In the playtests, almost every player identified each personality correctly.",
+        "imagen": "img/cat-p-belly.png",
+        "pie": "The island's cats",
+        "enlace": "https://www.artstation.com/artwork/5vRdJO",
+        "textoEnlace": "NPCs on ArtStation"
+      },
+      {
+        "titulo": "A mood for each zone",
+        "texto": "Before building the island, we sketched each zone with its own mood and palette: Waffle Beach (colorful, with sand and plasticky colors), Tamale Mountains (imposing, dark green), Nugget Dreamland (calm, pink and light grey), Cheddar Pawtuary (mystical and autumnal, orange), Panini Gardens (elegant, flowers and light green) and the Yarn Lobby, bursting with color.",
+        "imagen": "img/cat-p-ambientes.jpg",
+        "pie": "Mood and palette thumbnails for each zone"
+      },
+      {
+        "titulo": "Modular environments",
+        "texto": "Together with the gameplay designers, we moved from Unity's terrain to a modular system of 1, 2, 5 and 10 m pieces with beveled, rounded edges, because hard edges clashed with such round characters. We tested 6 terrain textures and split the island into 5 zones, each with its own palette and set dressing: trees, a fountain, houses…",
+        "imagen": "img/cat-p-zonas.jpg",
+        "pie": "Map of the island's zones"
+      },
+      {
+        "titulo": "The trailer and its impact",
+        "texto": "I also made the game's trailer. We released it in May 2023 and Wholesome Games shared it on their own, without us ever contacting them, which gave us a lot more visibility on social media. That same year we were nominated for the Hidden Gem Award at the Indie Burger Awards and for Best Student Game at the Titanium Awards at BIG Conference in Bilbao.",
+        "imagen": "img/cat-g-iba.jpg",
+        "pie": "Thank-you post for the Indie Burger Awards nomination",
+        "enlace": "https://www.youtube.com/watch?v=eafZiLuyh6w",
+        "textoEnlace": "Watch the trailer"
+      },
+      {
+        "titulo": "Promotion at events",
+        "texto": "To take Catography to events like Indie Dev Day, we prepared a poster, a booth, stickers and a Tofu cutout, plus illustrations for social media. The game even made it into the Fresh Games section of the itch.io front page.",
+        "imagen": "img/cat-p-merch.jpg",
+        "pie": "Promotional material"
+      },
+      {
+        "titulo": "After ENTI",
+        "texto": "After finishing the degree we wanted to keep working on Catography to release the full game, and spent almost another year on it: we redid the level blockouts with new structures and cat-shaped houses.",
+        "imagen": "img/cat-p-postenti.jpg",
+        "pie": "Blockout of the new levels"
+      },
+      {
+        "titulo": "Props that never left the drawer",
+        "texto": "That post-ENTI stage also produced a set of props to dress the new levels: arches, fences, pedestals, a workbench, a sign, floor slabs and a fountain with a cat head. As we all found jobs and left university, we decided to drop the idea of releasing the full game and stick with the demo, so these props were never used.",
+        "imagen": "img/cat-p-props.jpg",
+        "pie": "Props cut from the post-ENTI development"
+      }
+    ],
+    "investigacion": {
+      "titulo": "Cozy art for a 3D collectathon",
+      "subtitulo": "Final Degree Project · ENTI-UB · 2022-2023",
+      "paginas": "Individual section",
+      "imagen": "img/cat-tfg.jpg",
+      "pdf": "docs/tfg-catography.pdf",
+      "texto": "My final degree project documents Catography's entire art process: references, character iterations, the modeling and animation pipeline, environments, and a validation with 55 players to check whether the art conveyed what we were going for.",
+      "puntos": [
+        "Cozy style: 4.73 / 5",
+        "Adorable Tofu: 4.78 / 5",
+        "Smooth animations: 4.2 / 5",
+        "55 players in the playtests"
+      ]
+    }
+  },
+  {
+    "titulo": "Chrono Fish",
+    "anio": "2024",
+    "genero": "Top-down pixel art action",
+    "motor": "Unity",
+    "estudio": "Olympia Studio",
+    "publisher": "",
+    "plataformas": "",
+    "colores": {
+      "principal": "#ffc94a",
+      "secundario": "#f08a24"
+    },
+    "colorCaja": "#5ef3df",
+    "desarrollador": "Olympia Studio",
+    "cuadro": {
+      "completo": "img/cuadro-chronofish.webp",
+      "fondo": "img/t-cf-bg.jpg",
+      "logo": "img/t-cf-logo.png",
+      "tamanoLogo": 70,
+      "posicionLogo": "centro",
+      "oscurecer": 0
+    },
+    "imagenDisco": "img/itch-chronofish.png",
+    "disco": "img/disco-chronofish.webp",
+    "manual": "img/manual-chronofish.webp",
+    "trailer": {
+      "url": "https://www.youtube.com/watch?v=g6t-Ix3g1V0",
+      "titulo": "Release Trailer",
+      "miniatura": "img/yt-g6t-Ix3g1V0.jpg"
+    },
+    "descripcion": "Chrono Fish is a top-down pixel art action game. In this demo you go on your first mission, travelling back in time to an Aztec temple full of traps and dangerous enemies. Your main goal is to defeat the temple's final boss: \"Kukulkán, the Feathered Serpent\".",
+    "papel": "Generalist artist: Pixel artist, Concept art",
+    "queHice": [
+      "General game art",
+      "Pixel art for characters, enemies and environment",
+      "Sprite animation"
+    ],
+    "galeria": [
+      {
+        "archivo": "img/cf-g-menu.jpg",
+        "titulo": "Main menu",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/cf-g-sala.jpg",
+        "titulo": "Gameplay",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/cf-g-checkpoint.jpg",
+        "titulo": "Gameplay",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/cf-g-jefe.jpg",
+        "titulo": "Gameplay",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/cf-g-keyart.jpg",
+        "titulo": "itch.io key art",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/cf-g-ilustracion.jpg",
+        "titulo": "Flyer illustration",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/cf-g-kuku.jpg",
+        "titulo": "Kukulkán illustration",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/cf-g-flyer-frontal.jpg",
+        "titulo": "Flyer · front",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/cf-g-flyer-trasero.jpg",
+        "titulo": "Flyer · back",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/cf-g-trailer1.jpg",
+        "titulo": "Trailer cinematic · shot 1",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/cf-g-trailer2.jpg",
+        "titulo": "Trailer cinematic · shot 2",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/cf-g-trailer3.jpg",
+        "titulo": "Trailer cinematic · shot 3",
+        "enlace": ""
+      }
+    ],
+    "premios": [],
+    "notas": [
+      {
+        "fuente": "itch.io",
+        "tipo": "itch",
+        "valor": "3,5 ★",
+        "detalle": "2 ratings",
+        "enlace": "https://franky-style.itch.io/chrono-fish"
+      }
+    ],
+    "herramientas": [
+      "Unity",
+      "Aseprite",
+      "Photoshop"
+    ],
+    "equipo": {
+      "estudio": "Olympia Studio",
+      "integrantes": [
+        "Aarón Deza Zapata",
+        "Diego Requena Salmeron",
+        "Francesc Borras Lleida",
+        "Jordi Planas Martínez"
+      ]
+    },
+    "enlaces": [
+      {
+        "texto": "Play on itch.io",
+        "url": "https://franky-style.itch.io/chrono-fish"
+      }
+    ],
+    "sprites": [
+      {
+        "grupo": "Chrono Fish, the protagonist",
+        "texto": "A time-travelling fish. 36×36 px sprites with idle, run, dash and parry animations to send bullets back.",
+        "piezas": [
+          {
+            "archivo": "img/cf-s-fish-static.png",
+            "titulo": "Static",
+            "fila": "Chrono Fish"
+          },
+          {
+            "archivo": "img/cf-s-fish-idle.gif",
+            "titulo": "Idle",
+            "fila": "Chrono Fish"
+          },
+          {
+            "archivo": "img/cf-s-fish-talk.gif",
+            "titulo": "Talking",
+            "fila": "Chrono Fish"
+          },
+          {
+            "archivo": "img/cf-s-fish-run.gif",
+            "titulo": "Run",
+            "fila": "Chrono Fish"
+          },
+          {
+            "archivo": "img/cf-s-fish-dash.gif",
+            "titulo": "Dash",
+            "fila": "Chrono Fish"
+          },
+          {
+            "archivo": "img/cf-s-fish-parry.gif",
+            "titulo": "Parry",
+            "fila": "Chrono Fish"
+          },
+          {
+            "archivo": "img/cf-s-fish-parryrun.gif",
+            "titulo": "Running parry",
+            "fila": "Chrono Fish"
+          },
+          {
+            "archivo": "img/cf-s-fish-hurt.gif",
+            "titulo": "Hurt",
+            "fila": "Chrono Fish"
+          },
+          {
+            "archivo": "img/cf-s-fish-death.gif",
+            "titulo": "Death effect",
+            "fila": "Chrono Fish"
+          }
+        ]
+      },
+      {
+        "grupo": "Temple enemies",
+        "texto": "Masks and totems inspired by Aztec art, each with its own attack pattern.",
+        "piezas": [
+          {
+            "archivo": "img/cf-s-e1-static.png",
+            "titulo": "Static",
+            "fila": "Tiki warrior"
+          },
+          {
+            "archivo": "img/cf-s-e1-idle.gif",
+            "titulo": "Idle",
+            "fila": "Tiki warrior"
+          },
+          {
+            "archivo": "img/cf-s-e1-run.gif",
+            "titulo": "Run",
+            "fila": "Tiki warrior"
+          },
+          {
+            "archivo": "img/cf-s-e1-attack.gif",
+            "titulo": "Attack",
+            "fila": "Tiki warrior"
+          },
+          {
+            "archivo": "img/cf-s-fire-static.png",
+            "titulo": "Static",
+            "fila": "Fire tiki"
+          },
+          {
+            "archivo": "img/cf-s-fire-run.gif",
+            "titulo": "Run",
+            "fila": "Fire tiki"
+          },
+          {
+            "archivo": "img/cf-s-fire-attack.gif",
+            "titulo": "Attack",
+            "fila": "Fire tiki"
+          },
+          {
+            "archivo": "img/cf-s-e2-static.png",
+            "titulo": "Static",
+            "fila": "Totem mask"
+          },
+          {
+            "archivo": "img/cf-s-e2-idle.gif",
+            "titulo": "Idle",
+            "fila": "Totem mask"
+          },
+          {
+            "archivo": "img/cf-s-e2-attack.gif",
+            "titulo": "Attack",
+            "fila": "Totem mask"
+          },
+          {
+            "archivo": "img/cf-s-mask-static.png",
+            "titulo": "Static",
+            "fila": "Flying mask"
+          },
+          {
+            "archivo": "img/cf-s-mask-attack.gif",
+            "titulo": "Attack",
+            "fila": "Flying mask"
+          },
+          {
+            "archivo": "img/cf-s-spider-static.png",
+            "titulo": "Static",
+            "fila": "Spider"
+          },
+          {
+            "archivo": "img/cf-s-spider-idle.gif",
+            "titulo": "Idle",
+            "fila": "Spider"
+          },
+          {
+            "archivo": "img/cf-s-spider-walk.gif",
+            "titulo": "Walk",
+            "fila": "Spider"
+          },
+          {
+            "archivo": "img/cf-s-spider-attack.gif",
+            "titulo": "Attack",
+            "fila": "Spider"
+          },
+          {
+            "archivo": "img/cf-s-trap-static.png",
+            "titulo": "Static",
+            "fila": "Trapper"
+          },
+          {
+            "archivo": "img/cf-s-trap-idle.gif",
+            "titulo": "Idle",
+            "fila": "Trapper"
+          },
+          {
+            "archivo": "img/cf-s-trap-attack.gif",
+            "titulo": "Attack",
+            "fila": "Trapper"
+          },
+          {
+            "archivo": "img/cf-s-trap-spikes.gif",
+            "titulo": "Spikes",
+            "fila": "Trapper",
+            "fondoClaro": true
+          },
+          {
+            "archivo": "img/cf-s-triple-static.png",
+            "titulo": "Static",
+            "fila": "Walking totem"
+          },
+          {
+            "archivo": "img/cf-s-triple-walk.gif",
+            "titulo": "Walk",
+            "fila": "Walking totem"
+          },
+          {
+            "archivo": "img/cf-s-triple-shoot.gif",
+            "titulo": "Shoot",
+            "fila": "Walking totem"
+          },
+          {
+            "archivo": "img/cf-s-triple-bullet.png",
+            "titulo": "Bullet",
+            "fila": "Walking totem"
+          },
+          {
+            "archivo": "img/cf-s-turret-static.png",
+            "titulo": "Static",
+            "fila": "Stone turret"
+          },
+          {
+            "archivo": "img/cf-s-turret.gif",
+            "titulo": "Shoot",
+            "fila": "Stone turret"
+          },
+          {
+            "archivo": "img/cf-s-zz-static.png",
+            "titulo": "Static",
+            "fila": "Serpent"
+          },
+          {
+            "archivo": "img/cf-s-zz-walk.gif",
+            "titulo": "Walk",
+            "fila": "Serpent"
+          },
+          {
+            "archivo": "img/cf-s-zz-shoot.gif",
+            "titulo": "Shoot",
+            "fila": "Serpent"
+          },
+          {
+            "archivo": "img/cf-s-zz-bullet.png",
+            "titulo": "Bullet",
+            "fila": "Serpent"
+          }
+        ]
+      },
+      {
+        "grupo": "Kukulkán, the final boss",
+        "texto": "The Feathered Serpent: 144×168 px head sprites, with shooting, charging, stunned and defeat phases, plus the body and tail pieces.",
+        "ancho": true,
+        "piezas": [
+          {
+            "archivo": "img/cf-s-boss-static.png",
+            "titulo": "Static",
+            "fila": "Kukulkán"
+          },
+          {
+            "archivo": "img/cf-s-boss-idle.gif",
+            "titulo": "Idle",
+            "fila": "Kukulkán"
+          },
+          {
+            "archivo": "img/cf-s-boss-shoot.gif",
+            "titulo": "Shoot",
+            "fila": "Kukulkán"
+          },
+          {
+            "archivo": "img/cf-s-boss-tackle.gif",
+            "titulo": "Charge",
+            "fila": "Kukulkán"
+          },
+          {
+            "archivo": "img/cf-s-boss-weaken.gif",
+            "titulo": "Stunned",
+            "fila": "Kukulkán"
+          },
+          {
+            "archivo": "img/cf-s-boss-death.gif",
+            "titulo": "Defeat",
+            "fila": "Kukulkán"
+          },
+          {
+            "archivo": "img/cf-s-boss-tail.gif",
+            "titulo": "Tail",
+            "fila": "Kukulkán"
+          },
+          {
+            "archivo": "img/cf-s-boss-body.png",
+            "titulo": "Body",
+            "fila": "Kukulkán"
+          },
+          {
+            "archivo": "img/cf-s-boss-body2.png",
+            "titulo": "Body · piece 2",
+            "fila": "Kukulkán"
+          },
+          {
+            "archivo": "img/cf-s-boss-bullet.png",
+            "titulo": "Bullet",
+            "fila": "Kukulkán"
+          }
+        ]
+      },
+      {
+        "grupo": "Bullets and impacts",
+        "texto": "Enemy bullets in several colors, and their impact when they break.",
+        "piezas": [
+          {
+            "archivo": "img/cf-s-bullets.gif",
+            "titulo": "Bullets"
+          },
+          {
+            "archivo": "img/cf-s-bullet-red.gif",
+            "titulo": "Fireball"
+          },
+          {
+            "archivo": "img/cf-s-bullet-hit.gif",
+            "titulo": "Bullet impact"
+          }
+        ]
+      },
+      {
+        "grupo": "Environment and objects",
+        "texto": "Temple tileset and interactive objects: doors, explosive barrels, rocks, torches and checkpoints.",
+        "piezas": [
+          {
+            "archivo": "img/cf-s-tileset.png",
+            "titulo": "Temple tileset"
+          },
+          {
+            "archivo": "img/cf-s-door.gif",
+            "titulo": "Door"
+          },
+          {
+            "archivo": "img/cf-s-door-side.gif",
+            "titulo": "Side door"
+          },
+          {
+            "archivo": "img/cf-s-barrel-idle.gif",
+            "titulo": "TNT barrel"
+          },
+          {
+            "archivo": "img/cf-s-barrel-roll.gif",
+            "titulo": "Rolling barrel"
+          },
+          {
+            "archivo": "img/cf-s-barrel-boom.gif",
+            "titulo": "Explosion"
+          },
+          {
+            "archivo": "img/cf-s-rock.gif",
+            "titulo": "Breakable rock"
+          },
+          {
+            "archivo": "img/cf-s-fire.gif",
+            "titulo": "Fire"
+          },
+          {
+            "archivo": "img/cf-s-checkpoint.gif",
+            "titulo": "Checkpoint"
+          }
+        ]
+      }
+    ],
+    "proceso": [
+      {
+        "titulo": "From sketch to illustration",
+        "texto": "Before moving on to pixel art, the characters were sketched in line art to lock in shapes and proportions. The Kukulkán sketch ended up becoming the flyer illustration.",
+        "imagen": "img/cf-p-boceto2.jpg",
+        "pie": "Sketch and final flyer illustration"
+      },
+      {
+        "titulo": "From spritesheet to animation",
+        "texto": "Each animation was drawn frame by frame in Aseprite on a 36×36 px grid and exported as a horizontal spritesheet to slice in Unity. That's how the protagonist ended up with 12 frames just for breathing while idle.",
+        "imagen": "img/cf-p-sheet.jpg",
+        "pie": "Protagonist's idle spritesheet"
+      },
+      {
+        "titulo": "Tileset and rooms",
+        "texto": "The temple is built with a single tileset of floors, walls and edges. We used it to put the rooms together in Unity, with just enough contrast for enemies and bullets to read clearly.",
+        "imagen": "img/cf-p-tileset.jpg",
+        "pie": "Tileset and final room"
+      },
+      {
+        "titulo": "Promotional flyer",
+        "texto": "The flyer is double-sided, styled after 90s cartridge covers: a big illustration on the front, and screenshots and text on the back.",
+        "imagen": "img/cf-p-flyer.jpg",
+        "pie": "Front and back of the flyer"
+      },
+      {
+        "titulo": "Trailer cinematic",
+        "texto": "For the trailer intro, the shots were illustrated in separate layers (background, rocks, sand, character and bubbles) so they could be animated with parallax to give the scene depth.",
+        "imagen": "img/cf-p-capas.jpg",
+        "pie": "Foreground layers of the cinematic"
+      }
+    ]
+  },
+  {
+    "titulo": "Untitled Project",
+    "anio": "2022",
+    "genero": "First-person puzzles",
+    "motor": "Unreal Engine",
+    "estudio": "Beluga Games",
+    "publisher": "",
+    "plataformas": "",
+    "colores": {
+      "principal": "#ff9a3c",
+      "secundario": "#f2661f"
+    },
+    "colorCaja": "#7f4f9f",
+    "desarrollador": "Beluga Games",
+    "cuadro": {
+      "completo": "img/cuadro-untitled.webp",
+      "fondo": "img/t-up-bg.jpg",
+      "logo": "img/t-up-logo.png",
+      "tamanoLogo": 66,
+      "posicionLogo": "centro",
+      "oscurecer": 45
+    },
+    "imagenDisco": "img/itch-untitled.png",
+    "disco": "img/disco-untitled.webp",
+    "manual": "img/manual-untitled2.webp",
+    "trailer": {
+      "url": "https://www.youtube.com/watch?v=8kLaOsb12aU",
+      "titulo": "Teaser Trailer",
+      "miniatura": "img/yt-8kLaOsb12aU.jpg"
+    },
+    "descripcion": "Untitled Project is a first-person puzzle game set inside an unfinished video game. Its creator abandoned it, broken and full of bugs, and to make your way through a world that doesn't work you have a badly programmed gun that selects objects and changes their attributes. The idea is to use a video game's own logic (physics, collisions, animations…) as the mechanic: you progress by exploiting it.\n\n/Physics/ — turns object physics on or off.\n/Collisions/ — turns object collisions on or off so you can walk through them.\n/Visibility/ — turns object visibility on or off so you can see through them.\n/Animation/ — turns object animation on or off to stop them or set them moving.",
+    "papel": "3D Artist, VFX, Tech Art and level design",
+    "queHice": [
+      "3D art for some props",
+      "General VFX for the gun and the environment",
+      "General tech art: materials, environment shaders and post-processing",
+      "Redesigned the pitch characters to give them a story and a meta look"
+    ],
+    "galeria": [
+      {
+        "archivo": "img/up-g-physics.jpg",
+        "titulo": "Exploit /Physics/",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/up-g-collisions.jpg",
+        "titulo": "Exploit /Collisions/",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/up-g-visibility.jpg",
+        "titulo": "Exploit /Visibility/",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/up-g-animation.jpg",
+        "titulo": "Exploit /Animation/",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/up-g-sala.jpg",
+        "titulo": "Puzzle room",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/up-g-tired.jpg",
+        "titulo": "Don't you get tired of this?",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/up-g-wish.jpg",
+        "titulo": "As you wish",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/up-g-radio.jpg",
+        "titulo": "Radio room",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/up-g-robot.jpg",
+        "titulo": "The guide robot",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/up-g-pasillo.jpg",
+        "titulo": "First level corridor",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/up-g-codigo.jpg",
+        "titulo": "The source code room",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/up-g-bsod.jpg",
+        "titulo": "Final blue screen",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/up-g-menu.jpg",
+        "titulo": "Main menu",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/up-g-arma2.jpg",
+        "titulo": "Final gun",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/up-g-arma1.jpg",
+        "titulo": "First gun",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/up-proto-2.jpg",
+        "titulo": "Prototype: floating platform",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/up-proto-3.jpg",
+        "titulo": "Prototype: first room",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/as-doodles.jpg",
+        "titulo": "Concept sketches",
+        "enlace": "https://www.artstation.com/artwork/OGBX28"
+      },
+      {
+        "archivo": "img/up-doodle2.jpg",
+        "titulo": "Concepts: abandoned characters",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/up-doodle.jpg",
+        "titulo": "Concepts: the game's guardians",
+        "enlace": ""
+      }
+    ],
+    "premios": [
+      {
+        "resultado": "Winner",
+        "evento": "ENTI-UB Demoday '22",
+        "categoria": "Best of 2nd year CAVJA · best second-year game",
+        "icono": "img/aw-enti.png"
+      },
+      {
+        "resultado": "Winner",
+        "evento": "ENTI-UB Demoday '23 · 10th anniversary",
+        "categoria": "Best of CAVJA · best game from the degree's first 10 years",
+        "icono": "img/aw-enti.png"
+      }
+    ],
+    "notas": [
+      {
+        "fuente": "itch.io",
+        "tipo": "itch",
+        "valor": "4,5 ★",
+        "detalle": "4 ratings",
+        "enlace": "https://ramon-matas.itch.io/untitled-project"
+      }
+    ],
+    "herramientas": [
+      "Unreal Engine",
+      "Blender",
+      "Substance Painter"
+    ],
+    "equipo": {
+      "estudio": "Beluga Games",
+      "integrantes": [
+        "Diego Requena Salmeron",
+        "Georgina Linuesa Gómez",
+        "Martí Barnils i Vilar",
+        "Ramón Matas Aleacar"
+      ]
+    },
+    "enlaces": [
+      {
+        "texto": "Play on itch.io",
+        "url": "https://ramon-matas.itch.io/untitled-project"
+      },
+      {
+        "texto": "Read the GDD (PDF)",
+        "url": "docs/GDD_UntitledProject.pdf"
+      }
+    ],
+    "proceso": [
+      {
+        "titulo": "The pitch",
+        "texto": "It all started with a Game Vision Statement: a first-person puzzle game inside a game abandoned by its creator, unfinished and broken. The key differentiator was using a video game's own logic (physics, colliders…) in a meta way to create emergent mechanics and puzzles. There were two pillars: intriguing puzzles with underused mechanics, and a narrative that told the creative process behind a video game. The loop was simple: you face an obstacle, analyze the situation and pick the right tool.",
+        "imagen": "img/up-proto-1.jpg",
+        "pie": "Pitch prototype: blockout and first gun"
+      },
+      {
+        "titulo": "An unfinished game",
+        "texto": "The idea of a puzzle game set inside an unfinished video game was there from the start, hence the name. What changed most was the visuals. At first the player was going to explore an abandoned city full of nods to game development: buildings with blockout grid textures, gizmos scattered around… It was more of an exploration game than a level-based puzzle game, but it was very hard to design, so we switched to puzzles in open \"rooms\" that worked as closed ones in gameplay.",
+        "imagen": "img/up-p-ciudad.jpg",
+        "pie": "Blockout of the first abandoned city"
+      },
+      {
+        "titulo": "First prototype",
+        "texto": "From the pitch we built a prototype in Unreal: a white blockout, a sunset sky and the gun to test the exploits on loose blocks. Back then the story was about identity: you didn't know who you were or what role you played in the game, hero or villain, and you found out as you moved through the world and interacted with NPCs in the same situation as you.",
+        "imagen": "img/up-p-alpha.jpg",
+        "pie": "Prototype screenshots: mechanic tests in the city"
+      },
+      {
+        "titulo": "Redesign: abandoned characters",
+        "texto": "These four are a redesign of the first characters from the pitch: characters forgotten in an empty game, with jokes about game development. There's a guy who wanted a hat, but the developer was so lazy he just stuck a cube and a cone on his head; another one with a broken rig, stuck in a T-pose as he walks around the city; a skater scrapper whose textures keep failing; and an adventurer whose arm rig scale broke, so now his arms are far too heavy.",
+        "imagen": "img/up-doodle2.jpg",
+        "pie": "Character redesign with a meta twist"
+      },
+      {
+        "titulo": "The game's guardians",
+        "texto": "For the game's core zones I designed a bearded man who guards them so you can't change them, and a robot who used to be a final boss: he got tired of waiting for a player to show up, left his post and now looks after a little girl who painted a smile on him. An urban scrapper rounded out the cast.",
+        "imagen": "img/up-doodle.jpg",
+        "pie": "Concepts of the guardian, the robot with the girl and the scrapper",
+        "enlace": "https://www.artstation.com/artwork/OGBX28",
+        "textoEnlace": "Sketches on ArtStation"
+      },
+      {
+        "titulo": "The alpha didn't work",
+        "texto": "The mechanics and the idea were cool, but the execution wasn't, neither visually nor in design, and we failed the alpha milestone. We had to highlight the objects the gun could interact with in yellow, and even then it didn't feel like you were using a tool that rewrites the game's code to get ahead. It felt generic."
+      },
+      {
+        "titulo": "Back to square one",
+        "texto": "After failing, we changed the whole look and design. In playtests we saw players getting distracted by buildings, streetlights and barrels, so we went for something much more minimalist. We looked at Portal and other puzzle games: an abstract look that leans into the meta side of the unfinished game, and closed rooms so the gameplay is easier to understand and more immersive. We adopted a brutalist style with tileable pieces in several sizes (6×6×1, 3×3×1…) that fit together to build levels quickly. The UVs unwrapped almost on their own with DreamUV in Blender, and all the pieces shared the same texture map and material. At last, the player felt they were changing things in the game to progress. We cut the characters and everything else except the mechanics.",
+        "imagen": "img/up-p-brutal.jpg",
+        "pie": "Automatic UV tests and final result"
+      },
+      {
+        "titulo": "One color per mechanic",
+        "texto": "The rooms have no natural light, only big, very intense artificial light panels with strong chiaroscuro. That way we controlled the lighting and used it to teach: each level takes on the color of the mechanic you're learning. The same colors show up in the code panel that appears over each interactable object, mimicking Visual Studio: blue for physics, orange for collisions, yellow for visibility and purple for animations.",
+        "imagen": "img/up-g-pasillo.jpg",
+        "pie": "First level corridor"
+      },
+      {
+        "titulo": "Two guns",
+        "texto": "The gun went through two versions. The first was a kind of screen; for the final version we made a gun inspired by the Portal Gun and the weapon from Control. At this stage the puzzle design, the rooms and the game's new overall structure took center stage, along with the VFX for the gun and the environment, the materials and the post-processing.",
+        "imagen": "img/up-p-armas.jpg",
+        "pie": "First gun and final gun"
+      },
+      {
+        "titulo": "An interface made of code",
+        "texto": "The whole interface mimics a code editor inspired by Visual Studio: the main menu, the options and the credits are functions with their brackets and line numbers, and the buttons look like lines of code. In game, the interactable object menu is diegetic: it floats over whatever you aim the gun at and only shows the properties you can change.",
+        "imagen": "img/up-g-menu.jpg",
+        "pie": "Main menu with a code look"
+      },
+      {
+        "titulo": "The developer's voice",
+        "texto": "We added a recorder to the gun that talks to you as you move through the rooms. The voice belongs to the game's developer, speaking from the outside: he wants to help you escape the corrupted game he never managed to finish, while the game itself tries to lock you in. As in Portal, the game is your enemy, and you have to \"break\" it or trick it to get out. We never quite matched the polish of our references, but it turned into a curious demo that caught people's attention at Indie Dev Day 2022 and at the university's open days.",
+        "imagen": "img/up-g-radio.jpg",
+        "pie": "Radio room"
+      },
+      {
+        "titulo": "Breaking the game",
+        "texto": "The game has five linear levels: the first four each teach one mechanic, and the last one combines them all. A small robot greets you at the start of each level and explains the new mechanic, and the world itself is another character that talks to you through text to throw you off and keep you from reaching the end. The further you go, the more unfinished and glitchy everything gets: the robot ends up losing its head, contact with the creator is cut off, and you end up in a room that represents the game's source code. When you break it, the game crashes with a Windows blue screen.",
+        "imagen": "img/up-g-codigo.jpg",
+        "pie": "The source code room"
+      }
+    ]
+  },
+  {
+    "titulo": "Light on Time",
+    "anio": "2023",
+    "genero": "Platformer · 48-hour game jam",
+    "motor": "Unity",
+    "estudio": "3-person team",
+    "publisher": "",
+    "plataformas": "",
+    "colores": {
+      "principal": "#5aa8ff",
+      "secundario": "#2f5fd8"
+    },
+    "colorCaja": "#f4455c",
+    "desarrollador": "Patè Ibiza",
+    "cuadro": {
+      "completo": "img/cuadro-lightontime.webp",
+      "fondo": "img/t-lot-bg.jpg",
+      "logo": "img/t-lot-logo.png",
+      "tamanoLogo": 62,
+      "posicionLogo": "centro",
+      "oscurecer": 0
+    },
+    "imagenDisco": "img/itch-lightontime.png",
+    "disco": "img/disco-lightontime.webp",
+    "manual": "img/manual-lightontime.webp",
+    "trailer": {
+      "url": "https://www.youtube.com/watch?v=GyDNhcqSBAo",
+      "titulo": "Community gameplay",
+      "miniatura": "img/lot-thumb.jpg"
+    },
+    "descripcion": "A project made for a 48-hour game jam. The theme was \"Island\", and we made a game about a lighthouse character who has to get to work on time, because everything stays dark until he reaches his post and lights up the islands.",
+    "papel": "Rigger and 3D animator",
+    "queHice": [
+      "Rig of the lighthouse character",
+      "Protagonist animations"
+    ],
+    "galeria": [],
+    "premios": [],
+    "notas": [
+      {
+        "fuente": "itch.io",
+        "tipo": "itch",
+        "valor": "5,0 ★",
+        "detalle": "1 rating",
+        "enlace": "https://rkna.itch.io/light-on-time"
+      }
+    ],
+    "herramientas": [
+      "Maya",
+      "Unity"
+    ],
+    "equipo": {
+      "estudio": "Patè Ibiza",
+      "integrantes": [
+        "Aitor Garrido",
+        "Diego Requena Salmeron",
+        "Joan Mesalles Campos"
+      ]
+    },
+    "enlaces": [
+      {
+        "texto": "Play on itch.io",
+        "url": "https://rkna.itch.io/light-on-time"
+      }
+    ]
+  },
+  {
+    "titulo": "Platform",
+    "anio": "",
+    "genero": "Puzzles · One-week project",
+    "motor": "Unreal Engine",
+    "estudio": "University project",
+    "publisher": "",
+    "plataformas": "",
+    "colores": {
+      "principal": "#c58cff",
+      "secundario": "#8a4fe0"
+    },
+    "colorCaja": "#e9703f",
+    "desarrollador": "Diego Requena",
+    "cuadro": {
+      "fondo": "img/t-pl-bg.jpg",
+      "logo": "img/t-pl-logo.png",
+      "tamanoLogo": 80,
+      "posicionLogo": "centro",
+      "oscurecer": 0
+    },
+    "imagenDisco": "img/itch-platform.png",
+    "disco": "img/disco-platform.webp",
+    "manual": "img/manual-platform.webp",
+    "trailer": {
+      "url": "https://www.youtube.com/watch?v=9TattgFDxZM",
+      "titulo": "Gameplay",
+      "miniatura": "img/pl-menu.jpg"
+    },
+    "descripcion": "Platform is a short puzzle game made in one week for a university project. The player has a remote that changes the properties of the platforms, inspired by the \"Q.U.B.E.\" series from Toxic Games.",
+    "papel": "Solo project",
+    "queHice": [
+      "Full game made in one week"
+    ],
+    "galeria": [
+      {
+        "archivo": "img/pl-m-1.jpg",
+        "titulo": "Cube mode · Pink platform",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/pl-m-2.jpg",
+        "titulo": "Extend mode · Yellow platform",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/pl-m-5.jpg",
+        "titulo": "Lift mode · Cyan platform",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/pl-m-4.jpg",
+        "titulo": "Portal room",
+        "enlace": ""
+      }
+    ],
+    "premios": [],
+    "notas": [],
+    "herramientas": [],
+    "enlaces": [
+      {
+        "texto": "Play on itch.io",
+        "url": "https://rkna.itch.io/platform"
+      }
+    ]
+  }
+]

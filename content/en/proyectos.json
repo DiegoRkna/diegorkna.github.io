@@ -1,0 +1,269 @@
+[
+  {
+    "titulo": "Stanley Parable meets Portal",
+    "anio": "2023",
+    "motor": "Portal 2 · BEEMod",
+    "genero": "Level design · Puzzles",
+    "estudio": "University project",
+    "colorCaja": "#3f86ad",
+    "colores": {
+      "principal": "#f2c230",
+      "secundario": "#3f86ad"
+    },
+    "imagenDisco": "img/ld-cover.jpg",
+    "descripcion": "A level for the Portal 2 editor that brings The Stanley Parable's philosophy to portal puzzles: rooms that look the same, a line of lights that guides the player (or doesn't) and a trap path that sends them back to the start. The goal was to follow an industry-style level design pipeline: research, sketch, building in the editor, playtesting and iteration.",
+    "papel": "Level designer",
+    "queHice": [
+      "Analysis of The Stanley Parable and the Portal 2 editor tools",
+      "Bubble diagram and top-down level sketch split by height",
+      "Built the level with BEEMod: Aperture 1970 style, Wheatley's voice and music",
+      "Level metrics: room sizes, jumps and field of view",
+      "Playtesting and iterations to close off unintended paths",
+      "Documented the whole process"
+    ],
+    "herramientas": [
+      "Portal 2",
+      "BEEMod"
+    ],
+    "proceso": [
+      {
+        "titulo": "What to take from Stanley Parable",
+        "texto": "Portal 2 has no narrator, so the game had to be translated into what the editor allows. Three ideas were chosen: identical rooms that make you feel stuck in a loop, the yellow \"Adventure Line\" turned into a line of lights marking the way, and the element of surprise with trapdoors and drops that take the player where they didn't expect.",
+        "imagen": "img/ld-cover.jpg",
+        "pie": "Cover of the project document"
+      },
+      {
+        "titulo": "A portal level, not just a puzzle level",
+        "texto": "Stanley Parable is a walking simulator and Portal 2 is a puzzle game, but both are about escaping a place where someone wants to keep you. Instead of building the challenge around the Major Elements (lasers, gels, light bridges), the level relies almost entirely on Minor Elements: switches, doors, cubes and folding walls. The main challenge is finding the right path.",
+        "imagen": "img/ld-ingame.jpg",
+        "pie": "The level's first room: button, cube and door"
+      },
+      {
+        "titulo": "Bubble diagram and level sketch",
+        "texto": "The bubble diagram marks two paths from the first room: one leads straight to the locked exit, and the other goes through several rooms with micro puzzles. The identical rooms alternate with different areas so the repetition doesn't get boring, and the last one hides a \"troll path\" that sends you back to the start. Then the level was drawn in plan view, by height, with a legend and side sections where there's verticality.",
+        "imagen": "img/ld-sketch2.jpg",
+        "pie": "Level sketch with the legend and the bubble diagram"
+      },
+      {
+        "titulo": "From paper to the editor",
+        "texto": "The level was built with the Portal 2 editor and BEEMod, a community mod that adds invisible triggers to open trapdoors and other elements. BEEMod also made it possible to switch the visual style to \"Aperture 1970\", closer to Stanley Parable, add Wheatley's voice at the start and the end, and choose background music that sets the mood without being distracting.",
+        "imagen": "img/ld-layout.jpg",
+        "pie": "Top, front and side views of the level"
+      },
+      {
+        "titulo": "One macro challenge and three micro challenges",
+        "texto": "In the first room the player sees the locked exit with a laser receiver next to it: that's the goal. To get the laser, you have to clear three micro challenges: a room identical to the starting one where the door won't open, a tall room with a cube behind a grate that forces you to place portals on the ceiling, and the laser room with the reflector cube. If the player takes the wrong trapdoor, the troll path sends them back to the start, like when the narrator sends you back.",
+        "imagen": "img/ld-map.jpg",
+        "pie": "Level map with each challenge marked"
+      },
+      {
+        "titulo": "Metrics",
+        "texto": "Taking an editor cube as the unit (1u): the vertical jump is 0.5u and the horizontal one is 1u. The repeated rooms all measure 3u × 5u × 4u so they look identical. The exit room is small so your attention goes to the door and the receiver, and the micro challenge 2 room is taller so looking at the ceiling takes less mouse movement.",
+        "imagen": "img/ld-g-sala-alta.jpg",
+        "pie": "The tall room in micro challenge 2"
+      },
+      {
+        "titulo": "Playtesting and iteration",
+        "texto": "The first tester solved almost everything in unintended ways: he went straight for the alternative path and placed portals on the walls of the pit in the first micro challenge. From then on, those walls were made non-portalable, a button with a cube dispenser was added to micro challenge 2 so you can't get stuck, and the last switch was replaced with a trigger to avoid another softlock.",
+        "imagen": "img/ld-v-3.jpg",
+        "pie": "Top-down view of the final level"
+      }
+    ],
+    "galeria": [
+      {
+        "archivo": "img/ld-g-inicio.jpg",
+        "titulo": "Starting room",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/ld-g-sala-alta.jpg",
+        "titulo": "Tall room",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/ld-g-laser.jpg",
+        "titulo": "The laser",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/ld-g-portales.jpg",
+        "titulo": "Portals",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/ld-g-redirector.jpg",
+        "titulo": "Redirection cube",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/ld-g-receptor.jpg",
+        "titulo": "Laser on the receiver",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/ld-g-bucle.jpg",
+        "titulo": "A room that repeats",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/ld-v-1.jpg",
+        "titulo": "Level view · 1",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/ld-v-2.jpg",
+        "titulo": "Level view · 2",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/ld-v-3.jpg",
+        "titulo": "Top-down view of the level",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/ld-v-4.jpg",
+        "titulo": "Level view · 4",
+        "enlace": ""
+      }
+    ],
+    "enlaces": [
+      {
+        "texto": "Play on Steam Workshop",
+        "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2951464118"
+      },
+      {
+        "texto": "Read the design document (PDF)",
+        "url": "docs/LD-Stanley-Portal.pdf"
+      }
+    ],
+    "bajarIcono": 8
+  },
+  {
+    "titulo": "Game Boy",
+    "anio": "2023",
+    "motor": "Blender",
+    "genero": "3D style test",
+    "estudio": "Personal project",
+    "colorCaja": "#8a9440",
+    "colores": {
+      "principal": "#c9cf8f",
+      "secundario": "#8a9440"
+    },
+    "imagenDisco": "img/gb-1.jpg",
+    "descripcion": "A classic Game Boy modeled in Blender to try out the style of Teenage Mutant Ninja Turtles: Mutant Mayhem: hand-painted textures with visible brushstrokes, ink outlines and hatched shadows, so the 3D model looks like a moving drawing.",
+    "papel": "3D modeling, texturing and rendering",
+    "queHice": [
+      "Modeled the console in Blender",
+      "Hand-painted textures with visible strokes",
+      "Outlines and hatched shadows to mimic an illustration",
+      "Turntable render"
+    ],
+    "herramientas": [
+      "Blender"
+    ],
+    "galeria": [
+      {
+        "archivo": "img/gb-turntable.mp4",
+        "titulo": "Turntable",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/gb-1.jpg",
+        "titulo": "Front view",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/gb-2.jpg",
+        "titulo": "With side lighting",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/gb-3.jpg",
+        "titulo": "Back",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/gb-4.jpg",
+        "titulo": "Three-quarter view",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/as-gameboy.jpg",
+        "titulo": "Final render",
+        "enlace": "https://www.artstation.com/artwork/rJ5Xkm"
+      }
+    ],
+    "enlaces": []
+  },
+  {
+    "titulo": "Jelly Fruits",
+    "anio": "2026",
+    "motor": "JavaScript + Claude Code",
+    "genero": "Casual puzzle · Drop and merge",
+    "estudio": "Personal project",
+    "colorCaja": "#ff6fa0",
+    "colores": {
+      "principal": "#ff6fa0",
+      "secundario": "#5fc8b4"
+    },
+    "imagenDisco": "img/jf-cart.jpg",
+    "jugable": {
+      "url": "juegos/jelly-fruits/index.html",
+      "titulo": "Play here",
+      "proporcion": "711/1104",
+      "portada": "img/jf-ss-1.jpg",
+      "fondo": "img/jf-fondo.jpg"
+    },
+    "descripcion": "Jelly Fruits is a playable game I made to reuse the assets from an abandoned project: a casual game where I was the main asset artist.\n\nIt's a drop-and-merge puzzle with jelly fruits: two identical fruits merge into a bigger one, all the way up to the watermelon, and chaining merges raises the combo multiplier. The fruits are squishy, they blink, get startled when they're hit and let out little squeals.\n\nI'm not a programmer: the game was coded with AI (Claude Code), based on my assets and my directions.",
+    "papel": "",
+    "queHice": [],
+    "herramientas": [
+      "JavaScript",
+      "HTML5 Canvas",
+      "Claude Code"
+    ],
+    "galeria": [
+      {
+        "archivo": "img/jf-partida.webp",
+        "titulo": "Gameplay",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/jf-concept-ui.jpg",
+        "titulo": "UI concept art (original project)",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/jf-ss-1.jpg",
+        "titulo": "Main menu",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/jf-ss-2.jpg",
+        "titulo": "Combo x10",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/jf-ss-3.jpg",
+        "titulo": "Watermelon and x8 combo",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/jf-ss-4.jpg",
+        "titulo": "Jar almost full",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/jf-ss-5.jpg",
+        "titulo": "Game over",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/jf-evolucion.webp",
+        "titulo": "Fruit evolution chain",
+        "enlace": ""
+      }
+    ],
+    "enlaces": []
+  }
+]

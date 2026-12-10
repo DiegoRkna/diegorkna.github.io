@@ -1,0 +1,76 @@
+{
+  "nombre": "Diego Requena Salmeron",
+  "profesion": "2D/3D Artist",
+  "ciudad": "Barcelona",
+  "avatar": "img/avatar.png",
+  "foto": "img/foto-diego.jpg",
+  "cv": "docs/cv-2026-12.pdf",
+  "mostrarArte": false,
+  "filtroCRT": true,
+  "colores": {
+    "principal": "#f0a070",
+    "secundario": "#e97f45"
+  },
+  "bio": "Hi! I'm Diego Requena, a 3D artist at Undercoders since April 2024. I work with the team creating assets and environments for video games, from modeling to texturing and integrating them into the scene.\n\nI'm interested in digital art in general, not just 3D. My goal is to keep growing as an artist and broaden my profile across different game-related disciplines to be as versatile as possible.\n\nIn my free time I also enjoy making YouTube videos that analyze video games and the industry behind them.",
+  "idiomas": [
+    "Spanish",
+    "Catalan",
+    "English B2"
+  ],
+  "especialidades": [
+    "3D Modeling",
+    "Texturing",
+    "Environment Blockout & Dressing",
+    "Level Design",
+    "Concept Art",
+    "Graphic Design"
+  ],
+  "habilidadesBasicas": [
+    "Rigging",
+    "3D Animation",
+    "2D Animation",
+    "Tech Art",
+    "VFX",
+    "Pixel Art"
+  ],
+  "software": [
+    "Photoshop",
+    "Illustrator",
+    "Substance Painter",
+    "Substance Designer",
+    "Maya",
+    "3ds Max",
+    "Blender",
+    "ZBrush",
+    "Unreal Engine 5",
+    "Unity",
+    "Spine",
+    "Aseprite"
+  ],
+  "equipo": [
+    "Jira",
+    "Confluence",
+    "Bitbucket",
+    "Sourcetree",
+    "GitKraken",
+    "GitHub",
+    "Fork"
+  ],
+  "disponibilidad": "",
+  "mensajeContacto": "Want to talk about my projects or the channel? Send me a message and I'll get back to you as soon as I can.",
+  "email": "rknaoficial@gmail.com",
+  "redes": [
+    {
+      "texto": "ArtStation",
+      "url": "https://www.artstation.com/rkna"
+    },
+    {
+      "texto": "itch.io",
+      "url": "https://rkna.itch.io/"
+    },
+    {
+      "texto": "X · @RknaTV",
+      "url": "https://x.com/RknaTV"
+    }
+  ]
+}

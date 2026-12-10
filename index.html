@@ -816,13 +816,45 @@ html.poster .deco{--gr:round(down,100vw - 16px,50px);--gb:round(down,100vh,50px)
 }
 @keyframes str-move{from{-webkit-mask-position:0 0;mask-position:0 0}to{-webkit-mask-position:var(--sx) 0;mask-position:var(--sx) 0}}
 @keyframes x-tick{0%,18%{transform:rotate(0)}25%,43%{transform:rotate(90deg)}50%,68%{transform:rotate(180deg)}75%,93%{transform:rotate(270deg)}100%{transform:rotate(360deg)}}
+/* ---------- interruptor de idioma (debajo del de modo) ---------- */
+.sw-col{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.lng{position:relative;display:inline-flex;align-items:center;justify-content:space-between;width:58px;height:30px;padding:0 5px;border:0;border-radius:999px;cursor:pointer;
+  background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line);color:var(--muted);font:700 10px/1 'Space Mono',ui-monospace,monospace;letter-spacing:0}
+.lng span{position:relative;z-index:1;width:22px;text-align:center;transition:color .2s}
+.lng::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--white);
+  box-shadow:0 1px 3px rgba(0,0,0,.25),0 0 0 1px var(--line);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+html[lang="en"] .lng::after,html .lng.knob-en::after{transform:translateX(28px)}
+html .lng.knob-es::after{transform:none}
+.lng .l-es,html[lang="en"] .lng .l-en{color:var(--sel)}
+html[lang="en"] .lng .l-es{color:inherit}
+.lng:focus-visible{outline:none;box-shadow:inset 0 0 0 1px var(--line),0 0 0 3px var(--bg),0 0 0 6px var(--sel)}
+html.poster .lng{background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);color:rgba(255,255,255,.7)}
+html.poster .lng .l-es,html.poster[lang="en"] .lng .l-en{color:var(--poster)}
+html.poster[lang="en"] .lng .l-es{color:rgba(255,255,255,.7)}
+html.poster[data-mode="dark"] .lng{background:rgba(0,0,0,.16);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25);color:rgba(0,0,0,.55)}
+html.poster[data-mode="dark"][lang="en"] .lng .l-es{color:rgba(0,0,0,.55)}
+@media (min-width:761px){ html.poster .mode-wrap{align-items:flex-start} html.poster .clock{line-height:30px} }
+html.lang-out body{opacity:0;transition:opacity .25s ease}
+/* punto del banner: se puede pulsar para cambiar de modo */
+.bn-dot{display:none}
+html.poster .bn-dot{display:block;position:absolute;z-index:2;width:34px;height:34px;left:calc(50% - 17px);top:7px;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer}
+@media (min-width:761px){ html.poster .bn-dot{left:calc(70% - 17px)} }
+@media (max-width:760px){ html.poster .bn-dot{top:-17px} }
+html.poster .bn-ring::after{transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+html.poster .top:has(.bn-dot:hover) .bn-ring::after{transform:scale(1.25)}
+html.poster .bn-dot:focus-visible{outline:3px solid currentColor;outline-offset:2px}
 </style>
 
 <script>
 (function(){ var m=null; try{ m=localStorage.getItem('modo'); }catch(e){}
   if(m!=='dark' && m!=='light') m = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
   document.documentElement.setAttribute('data-mode', m);
-  if(!/[?&]estilo=clasico/.test(location.search)) document.documentElement.classList.add('poster'); })();
+  if(!/[?&]estilo=clasico/.test(location.search)) document.documentElement.classList.add('poster');
+  /* idioma: el que eligió el visitante; si no, el del navegador (español/catalán → español, el resto → inglés). ?lang=en o ?lang=es lo fuerza */
+  var l=null, q=location.search.match(/[?&](?:lang|idioma)=(es|en)\b/); try{ l=localStorage.getItem('idioma'); }catch(e){}
+  if(q) l=q[1];
+  if(l!=='es' && l!=='en'){ var n=(navigator.languages && navigator.languages[0]) || navigator.language || 'es'; l=/^(es|ca|gl|eu)\b/i.test(n) ? 'es' : 'en'; }
+  document.documentElement.lang=l; })();
 </script>
 <div class="boot" id="boot" aria-hidden="true"><i></i><b></b></div>
 <script>
@@ -842,32 +874,35 @@ html.poster .deco{--gr:round(down,100vw - 16px,50px);--gb:round(down,100vh,50px)
 </div>
 <div class="wrap">
   <header class="top">
-    <span class="bn-jp" aria-hidden="true">ディエゴ・レケナ</span><span class="bn-ring" aria-hidden="true"></span>
-    <div class="me"><img class="avatar" src="img/avatar.png" alt="Avatar de Diego Requena"><div><span class="bn-kicker">Portfolio // Game Art</span><h1>Diego Requena</h1><p>Artista 2D / 3D · Barcelona</p></div></div>
-    <nav class="icons" aria-label="Secciones">
-      <button type="button" class="ico" data-open="about" aria-label="Sobre mí"><svg viewBox="0 0 32 32"><path d="M2 6h28v20H2z" fill="#3cb54a"/><path d="M6 11h8v10H6z" fill="#fff"/><path d="M18 12h8M18 16h8M18 20h5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="square"/></svg><span class="tip">Sobre mí</span></button>
-      <a class="ico" id="cv-link" href="docs/cv-2026-12.pdf" target="_blank" rel="noopener" aria-label="Ver CV"><svg viewBox="0 0 32 32"><path d="M5 2h15l7 7v21H5z" fill="#2f8fe8"/><path d="M16 11v10M11 16.5l5 5 5-5M10 25.5h12" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="square"/></svg><span class="tip">Ver CV</span></a>
-      <button type="button" class="ico" data-open="contact" aria-label="Contacto"><svg viewBox="0 0 32 32"><path d="M2 6h28v20H2z" fill="#f0553a"/><path d="M3 8l13 9.5L29 8" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="square"/></svg><span class="tip">Contacto</span></button>
-      <button type="button" class="ico" id="snd" aria-pressed="true" aria-label="Sonido"><svg viewBox="0 0 32 32"><path d="M2 11h7l9-7v24l-9-7H2z" fill="#8b8e93"/><path d="M22 12l3 4-3 4M26.5 8.5l4 7.5-4 7.5" stroke="#8b8e93" stroke-width="2.6" fill="none" stroke-linecap="square"/></svg><span class="tip">Sonido</span></button>
+    <span class="bn-jp" aria-hidden="true">ディエゴ・レケナ</span><span class="bn-ring" aria-hidden="true"></span><button type="button" class="bn-dot" id="bn-dot" aria-label="Cambiar a modo oscuro / claro" data-en-aria="Switch dark / light mode" title="Modo claro / oscuro" data-en-title="Light / dark mode"></button>
+    <div class="me"><img class="avatar" src="img/avatar.png" alt="Avatar de Diego Requena" data-en-alt="Diego Requena's avatar"><div><span class="bn-kicker">Portfolio // Game Art</span><h1>Diego Requena</h1><p>Artista 2D / 3D · Barcelona</p></div></div>
+    <nav class="icons" aria-label="Secciones" data-en-aria="Sections">
+      <button type="button" class="ico" data-open="about" aria-label="Sobre mí" data-en-aria="About me"><svg viewBox="0 0 32 32"><path d="M2 6h28v20H2z" fill="#3cb54a"/><path d="M6 11h8v10H6z" fill="#fff"/><path d="M18 12h8M18 16h8M18 20h5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="square"/></svg><span class="tip" data-en="About me">Sobre mí</span></button>
+      <a class="ico" id="cv-link" href="docs/cv-2026-12.pdf" target="_blank" rel="noopener" aria-label="Ver CV" data-en-aria="View CV"><svg viewBox="0 0 32 32"><path d="M5 2h15l7 7v21H5z" fill="#2f8fe8"/><path d="M16 11v10M11 16.5l5 5 5-5M10 25.5h12" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="square"/></svg><span class="tip" data-en="View CV">Ver CV</span></a>
+      <button type="button" class="ico" data-open="contact" aria-label="Contacto" data-en-aria="Contact"><svg viewBox="0 0 32 32"><path d="M2 6h28v20H2z" fill="#f0553a"/><path d="M3 8l13 9.5L29 8" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="square"/></svg><span class="tip" data-en="Contact">Contacto</span></button>
+      <button type="button" class="ico" id="snd" aria-pressed="true" aria-label="Sonido" data-en-aria="Sound"><svg viewBox="0 0 32 32"><path d="M2 11h7l9-7v24l-9-7H2z" fill="#8b8e93"/><path d="M22 12l3 4-3 4M26.5 8.5l4 7.5-4 7.5" stroke="#8b8e93" stroke-width="2.6" fill="none" stroke-linecap="square"/></svg><span class="tip" data-en="Sound">Sonido</span></button>
     </nav>
     <div class="mode-wrap">
       <div class="clock" id="clock" aria-hidden="true">--:--</div>
-      <button type="button" class="mode" id="mode" role="switch" aria-checked="false" aria-label="Modo oscuro" title="Modo claro / oscuro">
+      <div class="sw-col">
+      <button type="button" class="mode" id="mode" role="switch" aria-checked="false" aria-label="Modo oscuro" title="Modo claro / oscuro" data-en-aria="Dark mode" data-en-title="Light / dark mode">
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>
         <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
       </button>
+      <button type="button" class="lng" id="lng" role="switch" aria-checked="false" aria-label="English" title="Español / English" data-en-title="Español / English"><span class="l-es">ES</span><span class="l-en">EN</span></button>
+      </div>
     </div>
-    <div class="bn-foot" aria-hidden="true"><b>RK-1611</b><i></i><span class="opt">Modelado · Texturizado · Environment · Concept</span><i class="opt"></i><svg class="jp-px" viewBox="0 -2 44 7" width="88" height="14" shape-rendering="crispEdges" aria-label="ディエゴ・レケナ" role="img"><path fill="currentColor" d="M2 -2h1v1h-1zM4 -2h1v1h-1zM0 0h5v1h-5zM0 2h5v1h-5zM2 3h1v1h-1zM0 4h3v1h-3zM9 1h1v1h-1zM8 2h1v1h-1zM7 3h2v1h-2zM8 4h1v1h-1zM11 0h5v1h-5zM13 1h1v1h-1zM13 2h1v1h-1zM13 3h1v1h-1zM11 4h5v1h-5zM19 -2h1v1h-1zM21 -2h1v1h-1zM17 0h5v1h-5zM21 1h1v1h-1zM21 2h1v1h-1zM21 3h1v1h-1zM17 4h5v1h-5zM24 2h1v1h-1zM27 0h1v1h-1zM27 1h1v1h-1zM27 2h1v1h-1zM31 2h1v1h-1zM27 3h1v1h-1zM30 3h1v1h-1zM27 4h3v1h-3zM34 0h1v1h-1zM33 1h5v1h-5zM33 2h1v1h-1zM36 2h1v1h-1zM36 3h1v1h-1zM35 4h1v1h-1zM41 0h1v1h-1zM39 1h5v1h-5zM41 2h1v1h-1zM41 3h1v1h-1zM40 4h1v1h-1z"/></svg></div>
+    <div class="bn-foot" aria-hidden="true"><b>RK-1611</b><i></i><span class="opt" data-en="Modeling · Texturing · Environment · Concept">Modelado · Texturizado · Environment · Concept</span><i class="opt"></i><svg class="jp-px" viewBox="0 -2 44 7" width="88" height="14" shape-rendering="crispEdges" aria-label="ディエゴ・レケナ" role="img"><path fill="currentColor" d="M2 -2h1v1h-1zM4 -2h1v1h-1zM0 0h5v1h-5zM0 2h5v1h-5zM2 3h1v1h-1zM0 4h3v1h-3zM9 1h1v1h-1zM8 2h1v1h-1zM7 3h2v1h-2zM8 4h1v1h-1zM11 0h5v1h-5zM13 1h1v1h-1zM13 2h1v1h-1zM13 3h1v1h-1zM11 4h5v1h-5zM19 -2h1v1h-1zM21 -2h1v1h-1zM17 0h5v1h-5zM21 1h1v1h-1zM21 2h1v1h-1zM21 3h1v1h-1zM17 4h5v1h-5zM24 2h1v1h-1zM27 0h1v1h-1zM27 1h1v1h-1zM27 2h1v1h-1zM31 2h1v1h-1zM27 3h1v1h-1zM30 3h1v1h-1zM27 4h3v1h-3zM34 0h1v1h-1zM33 1h5v1h-5zM33 2h1v1h-1zM36 2h1v1h-1zM36 3h1v1h-1zM35 4h1v1h-1zM41 0h1v1h-1zM39 1h5v1h-5zM41 2h1v1h-1zM41 3h1v1h-1zM40 4h1v1h-1z"/></svg></div>
   </header>
 
-  <div class="now" aria-live="polite"><h2 id="sel-title" class="vt"><span class="vt-in">Elige un juego</span></h2><p id="sel-meta">Ábrelo para ver qué hice en él</p></div>
+  <div class="now" aria-live="polite"><h2 id="sel-title" class="vt"><span class="vt-in" data-en="Choose a game">Elige un juego</span></h2><p id="sel-meta" data-en="Open it to see what I did">Ábrelo para ver qué hice en él</p></div>
 
-  <section class="group" aria-labelledby="g-games"><p class="group-label" id="g-games" data-code="// 01">Juegos</p><div class="grid" id="grid-game"></div></section>
-  <section class="group" id="sec-proj" aria-labelledby="g-proj" hidden><p class="group-label" id="g-proj" data-code="// 02">Proyectos</p><div class="grid proj-grid" id="grid-project"></div></section>
-  <section class="group" id="sec-art" aria-labelledby="g-art"><p class="group-label" id="g-art" data-code="// 04">Arte</p><div class="grid" id="grid-art"></div></section>
+  <section class="group" aria-labelledby="g-games"><p class="group-label" id="g-games" data-code="// 01" data-en="Games">Juegos</p><div class="grid" id="grid-game"></div></section>
+  <section class="group" id="sec-proj" aria-labelledby="g-proj" hidden><p class="group-label" id="g-proj" data-code="// 02" data-en="Projects">Proyectos</p><div class="grid proj-grid" id="grid-project"></div></section>
+  <section class="group" id="sec-art" aria-labelledby="g-art"><p class="group-label" id="g-art" data-code="// 04" data-en="Art">Arte</p><div class="grid" id="grid-art"></div></section>
   <section class="group" id="sec-vid" aria-labelledby="g-vid" hidden><p class="group-label" id="g-vid" data-code="// 03">YouTube</p><div class="grid vhs-grid" id="grid-vid"></div></section>
 
-  <p class="hints"><span><kbd class="kbd-arr"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></kbd>Elegir</span><span><kbd>Enter</kbd>Abrir</span><span><kbd>Esc</kbd>Volver</span></p>
+  <p class="hints"><span><kbd class="kbd-arr"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></kbd><span data-en="Select">Elegir</span></span><span><kbd>Enter</kbd><span data-en="Open">Abrir</span></span><span><kbd>Esc</kbd><span data-en="Back">Volver</span></span></p>
 </div>
 
 <div class="stage" id="stage" hidden>
@@ -882,14 +917,24 @@ html.poster .deco{--gr:round(down,100vw - 16px,50px);--gb:round(down,100vh,50px)
 
 <div class="tv" id="tv" hidden role="dialog" aria-modal="true" aria-labelledby="tv-title">
   <div class="tv-box"><div class="tv-screen" id="tv-screen"></div>
-    <div class="tv-bar"><strong id="tv-title"></strong><div><a class="btn primary" id="tv-yt" href="#" target="_blank" rel="noopener">Ver en YouTube ↗</a><button type="button" class="btn" id="tv-close">Cerrar ✕</button></div></div></div>
+    <div class="tv-bar"><strong id="tv-title"></strong><div><a class="btn primary" id="tv-yt" href="#" target="_blank" rel="noopener" data-en="Watch on YouTube ↗">Ver en YouTube ↗</a><button type="button" class="btn" id="tv-close" data-en="Close ✕">Cerrar ✕</button></div></div></div>
 </div>
-<div class="lightbox" id="lb" hidden role="dialog" aria-modal="true" aria-label="Imagen ampliada"><button type="button" class="btn" id="lb-close">Cerrar ✕</button><div class="lb-media" id="lb-media"></div><p id="lb-cap"></p></div>
+<div class="lightbox" id="lb" hidden role="dialog" aria-modal="true" aria-label="Imagen ampliada" data-en-aria="Enlarged image"><button type="button" class="btn" id="lb-close" data-en="Close ✕">Cerrar ✕</button><div class="lb-media" id="lb-media"></div><p id="lb-cap"></p></div>
 <div class="crt" aria-hidden="true"><i class="scan"></i><i class="flick"></i><i class="roll"></i><i class="glass"></i></div>
 <div class="screen" id="screen" hidden role="dialog" aria-modal="true" aria-labelledby="scr-title"><div class="panel" id="panel"></div></div>
 
 <script>
 (async () => {
+/* ---------- idioma: español (content/) o inglés (content/en/); los textos fijos llevan su inglés en data-en ---------- */
+const EN = document.documentElement.lang === 'en';
+const T = (es, en) => EN ? en : es;
+const WIN = r => /^(Ganador|Winner)$/i.test(r || '');
+if (EN) {
+  document.querySelectorAll('[data-en]').forEach(el => el.textContent = el.dataset.en);
+  document.querySelectorAll('[data-en-aria]').forEach(el => el.setAttribute('aria-label', el.dataset.enAria));
+  document.querySelectorAll('[data-en-title]').forEach(el => el.title = el.dataset.enTitle);
+  document.querySelectorAll('[data-en-alt]').forEach(el => el.alt = el.dataset.enAlt);
+}
 /* ---------- contenido: se edita en content/juegos.json, content/arte.json y content/perfil.json ---------- */
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const P = v => esc(String(v || '').replace(/^\/+/, ''));            // rutas relativas a la web
@@ -906,25 +951,25 @@ function fromGame(g){
   const c = g.cuadro || {}, col = g.colores || {}, tr = g.trailer || {};
   const vid = ytId(tr.url);
   const gal = list(g.galeria).filter(x => x.archivo).map(x => [P(x.archivo), esc(x.titulo), esc(x.enlace)]);
-  const aw = list(g.premios).filter(x => x.evento).map(x => ({res:esc(x.resultado || 'Nominado'), ev:esc(x.evento), cat:esc(x.categoria), icon:P(x.icono)}));
+  const aw = list(g.premios).filter(x => x.evento).map(x => ({res:esc(x.resultado || T('Nominado','Nominee')), ev:esc(x.evento), cat:esc(x.categoria), icon:P(x.icono)}));
   const sc = list(g.notas).filter(x => x.valor).map(x => ({src:esc(x.fuente), kind:SCORE_KIND[x.tipo] || '', val:esc(x.valor), sub:esc(x.detalle), url:esc(x.enlace)}));
   const ln = list(g.enlaces).filter(x => x.url).map(x => [esc(x.texto || x.url), esc(x.url)]);
-  const pr = list(g.proceso).filter(x => x.titulo || x.texto).map(x => ({t:esc(x.titulo), txt:esc(x.texto), im:x.imagen ? P(x.imagen) : '', cap:esc(x.pie), url:esc(x.enlace), lbl:esc(x.textoEnlace || 'Ver más')}));
+  const pr = list(g.proceso).filter(x => x.titulo || x.texto).map(x => ({t:esc(x.titulo), txt:esc(x.texto), im:x.imagen ? P(x.imagen) : '', cap:esc(x.pie), url:esc(x.enlace), lbl:esc(x.textoEnlace || T('Ver más','See more'))}));
   const iv = g.investigacion && (g.investigacion.titulo || g.investigacion.pdf) ? {t:esc(g.investigacion.titulo), sub:esc(g.investigacion.subtitulo), txt:esc(g.investigacion.texto),
     pts:strs(g.investigacion.puntos) || [], pdf:g.investigacion.pdf ? P(g.investigacion.pdf) : '', im:g.investigacion.imagen ? P(g.investigacion.imagen) : '', pages:esc(g.investigacion.paginas)} : null;
   const sp = list(g.sprites).filter(x => x.grupo && list(x.piezas).length).map(x => ({t:esc(x.grupo), txt:esc(x.texto), wide:!!x.ancho,
     items:list(x.piezas).filter(y => y.archivo).map(y => ({im:P(y.archivo), t:esc(y.titulo), light:!!y.fondoClaro, row:esc(y.fila)}))}));
   return {
-    id: uniqueId(g.titulo), kind:'game', title: esc(g.titulo), year: esc(g.anio), genre: esc(g.genero),
+    id: uniqueId(g.id || g.titulo), kind:'game', title: esc(g.titulo), year: esc(g.anio), genre: esc(g.genero),
     caseColor: /^#[0-9a-f]{6}$/i.test(g.colorCaja||'') ? g.colorCaja : '', dev: esc(g.desarrollador || g.estudio),
     engine: esc(g.motor), studio: esc(g.estudio), publisher: esc(g.publisher), platforms: esc(g.plataformas),
     a: esc(col.principal || '#9aa3ad'), b: esc(col.secundario || '#6b7480'),
     img: P(g.imagenDisco || c.fondo), discFull: g.disco ? P(g.disco) : null,
     bg: c.fondo ? P(c.fondo) : null, logo: c.logo ? P(c.logo) : null, full: c.completo ? P(c.completo) : null, manualImg: g.manual ? P(g.manual) : null,
     logoW: Number(c.tamanoLogo) || 80, shade: (Number(c.oscurecer) || 0) / 100, logoCss: LOGO_POS[c.posicionLogo] || '',
-    play: g.jugable && g.jugable.url ? {src: P(g.jugable.url), label: esc(g.jugable.titulo || 'Jugar aquí'), ratio: esc(g.jugable.proporcion || '16/9'),
+    play: g.jugable && g.jugable.url ? {src: P(g.jugable.url), label: esc(g.jugable.titulo || T('Jugar aquí','Play here')), ratio: esc(g.jugable.proporcion || '16/9'),
       poster: g.jugable.portada ? P(g.jugable.portada) : P(c.fondo), fill: P(g.jugable.fondo || c.fondo || g.imagenDisco)} : null,
-    video: vid ? {id: vid, label: esc(tr.titulo || 'Tráiler'), thumb: tr.miniatura ? P(tr.miniatura) : `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`} : null,
+    video: vid ? {id: vid, label: esc(tr.titulo || T('Tráiler','Trailer')), thumb: tr.miniatura ? P(tr.miniatura) : `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`} : null,
     blurb: esc(g.descripcion), role: esc(g.papel), did: strs(g.queHice), tools: strs(g.herramientas), team: (g.equipo && (g.equipo.estudio || list(g.equipo.integrantes).length)) ? {name: esc(g.equipo.estudio), people: (strs(g.equipo.integrantes) || [])} : null,
     process: pr.length ? pr : null, research: iv, sprites: sp.length ? sp : null,
     gallery: gal.length ? gal : null, awards: aw.length ? aw : null, scores: sc.length ? sc : null, links: ln
@@ -934,7 +979,7 @@ function fromArt(a){
   const col = a.colores || {};
   const pcs = list(a.piezas).filter(x => x.archivo).map(x => [esc(x.titulo), esc(x.subtitulo), esc(x.enlace), P(x.archivo)]);
   return {
-    id: uniqueId(a.titulo), kind:'art', title: esc(a.titulo), genre: esc(a.genero), blurb: esc(a.descripcion),
+    id: uniqueId(a.id || a.titulo), kind:'art', title: esc(a.titulo), genre: esc(a.genero), blurb: esc(a.descripcion),
     a: esc(col.principal || '#9aa3ad'), b: esc(col.secundario || '#6b7480'), img: P(a.portada),
     pos: {arriba:'center 22%', abajo:'center 80%'}[a.encuadre] || null,
     fit: a.ajustePortada === 'contener' ? 'contain' : null, bgc: '#ffffff', pieces: pcs
@@ -944,11 +989,13 @@ function fromArt(a){
 async function getJSON(url){ const r = await fetch(url + '?t=' + Date.now(), {cache:'no-store'}); if(!r.ok) throw new Error(url + ' ' + r.status); return r.json(); }
 let juegos = [], arte = [], PERFIL = {}, videos = [], proyectos = [];
 try {
-  [juegos, arte, PERFIL, videos, proyectos] = await Promise.all([getJSON('content/juegos.json'), getJSON('content/arte.json'), getJSON('content/perfil.json'), getJSON('content/videos.json').catch(() => []), getJSON('content/proyectos.json').catch(() => [])]);
+  // en inglés se lee content/en/; si falta algún archivo traducido, se usa el español
+  const get = f => EN ? getJSON('content/en/' + f).catch(() => getJSON('content/' + f)) : getJSON('content/' + f);
+  [juegos, arte, PERFIL, videos, proyectos] = await Promise.all([get('juegos.json'), get('arte.json'), get('perfil.json'), get('videos.json').catch(() => []), get('proyectos.json').catch(() => [])]);
   if (Array.isArray(PERFIL)) PERFIL = PERFIL[0] || {};
 } catch (err) {
-  document.getElementById('sel-title').textContent = 'No se ha podido cargar el contenido';
-  document.getElementById('sel-meta').textContent = 'Revisa que los archivos de la carpeta content estén bien escritos.';
+  document.getElementById('sel-title').textContent = T('No se ha podido cargar el contenido', "The content couldn't be loaded");
+  document.getElementById('sel-meta').textContent = T('Revisa que los archivos de la carpeta content estén bien escritos.', 'Check that the files in the content folder are well formed.');
   console.error(err); return;
 }
 const pc = PERFIL.colores || {};
@@ -967,19 +1014,19 @@ const ITEMS = [
   ...list(juegos).map(fromGame),
   ...list(proyectos).map(g => ({...fromGame(g), kind:'project', iconY:+g.bajarIcono || 0})),   // proyectos: misma ficha que los juegos, en disquete
   ...(PERFIL.mostrarArte === false ? [] : list(arte).map(fromArt)),   // la sección Arte se puede ocultar desde el panel
-  {id:'sobre-mi', key:'about', kind:'about', title:'Sobre mí', genre:'Ficha', a: esc(pc.principal || '#f0a070'), b: esc(pc.secundario || '#e97f45'), img: P(PERFIL.foto || PERFIL.avatar)},
-  {id:'contacto', key:'contact', kind:'contact', title:'Contacto', genre:'Hablemos', a:'#ffd06b', b:'#f5a524'}
+  {id:'sobre-mi', key:'about', kind:'about', title:T('Sobre mí','About me'), genre:T('Ficha','Profile'), a: esc(pc.principal || '#f0a070'), b: esc(pc.secundario || '#e97f45'), img: P(PERFIL.foto || PERFIL.avatar)},
+  {id:'contacto', key:'contact', kind:'contact', title:T('Contacto','Contact'), genre:T('Hablemos',"Let's talk"), a:'#ffd06b', b:'#f5a524'}
 ];
 const GAMES = ITEMS.filter(i=>i.kind==='game');
 if (!ITEMS.some(i=>i.kind==='art')) document.getElementById('sec-art').hidden = true;
 if (ITEMS.some(i=>i.kind==='project')) document.getElementById('sec-proj').hidden = false;
 
 /* cabecera desde el perfil */
-const CV = String(PERFIL.cv || 'docs/cv-2026-12.pdf').replace(/^\/+/, '');
+const CV = String(PERFIL.cv || T('docs/cv-es-2026-12.pdf','docs/cv-2026-12.pdf')).replace(/^\/+/, '');
 document.querySelector('.me h1').textContent = PERFIL.nombre || '';
 if (PERFIL.nombre) document.title = PERFIL.nombre + ' Portfolio';   // el nombre de la pestaña sigue al del panel
 document.querySelector('.me p').textContent = [PERFIL.profesion, PERFIL.ciudad].filter(Boolean).join(' · ');
-if (PERFIL.avatar) { const av = document.querySelector('.avatar'); av.src = String(PERFIL.avatar).replace(/^\/+/, ''); av.alt = 'Avatar de ' + (PERFIL.nombre || ''); }
+if (PERFIL.avatar) { const av = document.querySelector('.avatar'); av.src = String(PERFIL.avatar).replace(/^\/+/, ''); av.alt = T('Avatar de ', 'Avatar of ') + (PERFIL.nombre || ''); }
 const cvA = document.getElementById('cv-link'); cvA.href = CV;
 
 const _edgeC={};
@@ -999,9 +1046,9 @@ function ribbon(a){
   const tip=`${a.res} · ${a.ev} · ${a.cat}`.replace(/"/g,'');
   if(a.img) return `<img class="rib-img" src="${a.img}" alt="${tip}" title="${tip}">`;
   const [l1,l2]=a.lines||[a.ev,''];
-  return `<div class="rib${a.res==='Ganador'?' win':''}" title="${tip}" role="img" aria-label="${tip}">
+  return `<div class="rib${WIN(a.res)?' win':''}" title="${tip}" role="img" aria-label="${tip}">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v4a5 5 0 0 1-10 0z M5 5H3v1.5A3.5 3.5 0 0 0 6.5 10M19 5h2v1.5A3.5 3.5 0 0 1 17.5 10M12 13v4M8.5 20h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <span class="stars">★★★</span><b>${l1}</b><b>${l2}</b><i></i><em>${a.res==='Ganador'?'Ganador':'Nominado'}</em><small>2026</small></div>`;
+    <span class="stars">★★★</span><b>${l1}</b><b>${l2}</b><i></i><em>${WIN(a.res)?T('Ganador','Winner'):T('Nominado','Nominee')}</em><small>2026</small></div>`;
 }
 const artHTML = it => {
   if(it.full) return `<div class="art-wrap"><div class="art" style="${vars(it)};background-image:url(${it.full})"></div></div>`;   // cuadro hecho con la plantilla
@@ -1055,7 +1102,7 @@ const tiles = {};
 ITEMS.forEach((it,i)=>{
   if(!KINDS.includes(it.kind)) return;
   const b=document.createElement('button');b.type='button';b.className='tile';b.dataset.i=i;
-  b.setAttribute('aria-label',`Abrir ${it.title}`);
+  b.setAttribute('aria-label',`${T('Abrir','Open')} ${it.title}`);
   // caja de juego: el título va en la franja de color (la del CD) y el estudio en el pie
   const cc=it.caseColor||it.b, rgb=cc.match(/\w\w/g).map(h=>parseInt(h,16)), light=(.299*rgb[0]+.587*rgb[1]+.114*rgb[2])>170;
   it.cc=cc; it.ccLight=light;
@@ -1103,7 +1150,7 @@ let sel=-1;
 function markSel(el){ document.querySelectorAll('.tile.is-sel').forEach(t=>{ if(t!==el) t.classList.remove('is-sel'); }); el.classList.add('is-sel'); }
 function metaOf(it){
   if(it.kind==='game'||it.kind==='project') return [it.year,it.genre,it.role].filter(Boolean).join(' · ');
-  if(it.kind==='art') return `${it.genre} · ${it.pieces.length} piezas`;
+  if(it.kind==='art') return `${it.genre} · ${it.pieces.length} ${T('piezas','pieces')}`;
   return '';
 }
 function select(i,{focus=false,sound=true}={}){
@@ -1164,6 +1211,22 @@ modeBtn.addEventListener('click',()=>{
   },140);
 });
 
+/* el punto del banner (amarillo en modo claro, azul en oscuro) también cambia el modo */
+document.getElementById('bn-dot').addEventListener('click',()=>modeBtn.click());
+
+/* ---------- idioma: se guarda la elección y se recarga la página con los textos del otro idioma ---------- */
+const lngBtn=document.getElementById('lng');
+lngBtn.setAttribute('aria-checked', EN);
+lngBtn.addEventListener('click',()=>{
+  const next = EN ? 'es' : 'en';
+  try{ localStorage.setItem('idioma', next); }catch(e){}
+  tone(next==='en'?[784,988]:[988,784],.06);
+  lngBtn.classList.add('knob-'+next);
+  document.documentElement.classList.add('lang-out');
+  const u=new URL(location.href); u.searchParams.delete('lang'); u.searchParams.delete('idioma');
+  setTimeout(()=>{ history.replaceState(null,'',u.href); location.reload(); }, reduce ? 0 : 260);
+});
+
 /* ---------- esfera de alambre del fondo: los paralelos bajan sin parar ---------- */
 (() => {
   const g = document.getElementById('sph-lat'); if (!g) return;
@@ -1183,7 +1246,7 @@ modeBtn.addEventListener('click',()=>{
 
 /* ---------- reloj ---------- */
 const clock=document.getElementById('clock');
-const tick=()=>{clock.textContent=new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})};
+const tick=()=>{clock.textContent=new Date().toLocaleTimeString(T('es-ES','en-GB'),{hour:'2-digit',minute:'2-digit'})};
 tick(); setInterval(tick,15000);
 
 /* ---------- sonido ---------- */
@@ -1227,7 +1290,7 @@ const PAD = `<svg viewBox="0 0 60 36" aria-hidden="true"><rect x="1.5" y="4" wid
   <circle cx="43" cy="14" r="3" fill="var(--b)"/><circle cx="49" cy="19" r="3" fill="#c9cbcf"/><circle cx="37" cy="19" r="3" fill="#c9cbcf"/><circle cx="43" cy="24" r="3" fill="var(--b)"/></svg>`;
 const manualHTML = it => { if(it.manualImg) return `<div class="manual custom" style="background-image:url(${it.manualImg})"></div>`;   // manual hecho con la plantilla
   const pic=manualPic(it);
-  return `<div class="manual"><div class="m-head"><span>MANUAL</span><span>ES</span></div>
+  return `<div class="manual"><div class="m-head"><span>MANUAL</span><span>${T('ES','EN')}</span></div>
     <div class="m-pic" style="${pic?`background-image:url(${pic})`:''}"></div>
     <div class="m-title">${it.title}</div>
     <div class="m-row">${PAD}<div class="m-lines"><i></i><i></i><i></i></div></div>
@@ -1465,16 +1528,16 @@ const isPx = f => /(cf-[abc]|an-run|an-jump)\.gif$|cf-s-/.test(f);
 const media = (im,t,cls='') => isVid(im) ? `<video src="${im}" muted loop autoplay playsinline preload="metadata"${cls?` class="${cls}"`:''}></video>` : `<img src="${im}" alt="${t.replace(/"/g,'')}" loading="lazy"${cls?` class="${cls}"`:''}>`;
 const gallery = g => `<div class="pieces">${g.map(([im,t,u,s])=>{
   const px=isPx(im)?'px':'';
-  return u ? `<a class="piece" href="${u}" target="_blank" rel="noopener">${media(im,t,px)}<strong>${t}</strong><span>${s?s+' · ':''}Ver en ${u.includes('itch.io')?'itch.io':/youtu/.test(u)?'YouTube':'ArtStation'} ↗</span></a>`
-           : `<button type="button" class="piece" data-act="view" data-src="${im}" data-t="${t.replace(/"/g,'')}">${media(im,t,px)}<strong>${t}</strong><span>${s?s+' · ':''}Ampliar</span></button>`;}).join('')}</div>`;
+  return u ? `<a class="piece" href="${u}" target="_blank" rel="noopener">${media(im,t,px)}<strong>${t}</strong><span>${s?s+' · ':''}${T('Ver en','View on')} ${u.includes('itch.io')?'itch.io':/youtu/.test(u)?'YouTube':'ArtStation'} ↗</span></a>`
+           : `<button type="button" class="piece" data-act="view" data-src="${im}" data-t="${t.replace(/"/g,'')}">${media(im,t,px)}<strong>${t}</strong><span>${s?s+' · ':''}${T('Ampliar','Enlarge')}</span></button>`;}).join('')}</div>`;
 function playHTML(it){
   if(!it.play) return '';
   const p=it.play;
   return `<div class="play" style="--ar:${p.ratio};background-image:url(${p.poster}),url(${p.fill})">
     <button type="button" class="play-start" data-act="play" data-src="${p.src}" aria-label="${p.label}: ${it.title}">
       <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
-      <span class="yt-label">${p.label}<small>Juego web · también en móvil</small></span></button></div>
-    <div class="play-act"><button type="button" class="btn play-exit" data-act="playexit" hidden>Salir del juego ✕</button><button type="button" class="btn" data-act="playfs">Pantalla completa ⛶</button><a class="btn" href="${p.src}" target="_blank" rel="noopener">Abrir en otra pestaña ↗</a></div>`;
+      <span class="yt-label">${p.label}<small>${T('Juego web · también en móvil','Web game · also on mobile')}</small></span></button></div>
+    <div class="play-act"><button type="button" class="btn play-exit" data-act="playexit" hidden>${T('Salir del juego','Exit game')} ✕</button><button type="button" class="btn" data-act="playfs">${T('Pantalla completa','Fullscreen')} ⛶</button><a class="btn" href="${p.src}" target="_blank" rel="noopener">${T('Abrir en otra pestaña','Open in a new tab')} ↗</a></div>`;
 }
 /* el juego web solo existe mientras se juega: al salir se borra el iframe (y con él la música y los sonidos) */
 const playSaved=new WeakMap();
@@ -1497,25 +1560,25 @@ const stopAllPlay=()=>document.querySelectorAll('.play.on').forEach(stopPlay);
 function trailer(it){
   if(!it.video) return '';
   const v=it.video;
-  return `<a class="yt" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener" data-yt="${v.id}" aria-label="Ver ${v.label} de ${it.title}" style="background-image:url(${v.thumb})">
+  return `<a class="yt" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener" data-yt="${v.id}" aria-label="${T(`Ver ${v.label} de ${it.title}`,`Watch the ${it.title} ${v.label}`)}" style="background-image:url(${v.thumb})">
     <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
     <span class="yt-label">${v.label}<small>YouTube</small></span></a>`;
 }
 function reception(it){
   if(!it.awards && !it.scores) return '';
-  const aw = it.awards ? `<div class="rc-block"><span class="lbl">Premios y nominaciones</span><ul class="awards">${it.awards.map(a=>
-      `<li class="${a.res==='Ganador'?'is-win':''}"><span class="trophy ${a.res==='Ganador'?'win':''}" aria-hidden="true">${a.icon?`<img src="${a.icon}" alt="">`:`<svg viewBox="0 0 24 24"><path d="M7 4h10v4a5 5 0 0 1-10 0z M5 5H3v1.5A3.5 3.5 0 0 0 6.5 10M19 5h2v1.5A3.5 3.5 0 0 1 17.5 10M12 13v4M8.5 20h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`}</span>
-       <span class="aw-txt"><span class="res ${a.res==='Ganador'?'win':''}">${a.res}</span><strong>${a.ev}</strong><span>${a.cat}</span></span></li>`).join('')}</ul></div>` : '';
-  const sc = it.scores ? `<div class="rc-block"><span class="lbl">Crítica y jugadores</span><div class="scores">${it.scores.map(x=>
+  const aw = it.awards ? `<div class="rc-block"><span class="lbl">${T('Premios y nominaciones','Awards and nominations')}</span><ul class="awards">${it.awards.map(a=>
+      `<li class="${WIN(a.res)?'is-win':''}"><span class="trophy ${WIN(a.res)?'win':''}" aria-hidden="true">${a.icon?`<img src="${a.icon}" alt="">`:`<svg viewBox="0 0 24 24"><path d="M7 4h10v4a5 5 0 0 1-10 0z M5 5H3v1.5A3.5 3.5 0 0 0 6.5 10M19 5h2v1.5A3.5 3.5 0 0 1 17.5 10M12 13v4M8.5 20h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`}</span>
+       <span class="aw-txt"><span class="res ${WIN(a.res)?'win':''}">${a.res}</span><strong>${a.ev}</strong><span>${a.cat}</span></span></li>`).join('')}</ul></div>` : '';
+  const sc = it.scores ? `<div class="rc-block"><span class="lbl">${T('Crítica y jugadores','Critics and players')}</span><div class="scores">${it.scores.map(x=>
       `<a class="score" href="${x.url}" target="_blank" rel="noopener"><span class="badge ${x.kind}">${x.val}</span><span class="sc-txt"><strong>${x.src} ↗</strong><span>${x.sub}</span></span></a>`).join('')}</div></div>` : '';
-  return `<section class="reception" aria-label="Premios y críticas">${aw}${sc}</section>`;
+  return `<section class="reception" aria-label="${T('Premios y críticas','Awards and reviews')}">${aw}${sc}</section>`;
 }
 function render(i){
   const it=ITEMS[i];
   const bar=`<div class="scr-bar">
-    <button type="button" class="btn" data-act="back"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Volver al menú</button>
-    <div class="dots" aria-label="${i+1} de ${ITEMS.length}">${ITEMS.map((_,k)=>`<span class="${k===i?'on':''}"></span>`).join('')}</div>
-    <div class="pager"><button type="button" class="btn round" data-act="prev" aria-label="Anterior"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="btn round" data-act="next" aria-label="Siguiente"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>`;
+    <button type="button" class="btn" data-act="back"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>${T('Volver al menú','Back to menu')}</button>
+    <div class="dots" aria-label="${i+1} ${T('de','of')} ${ITEMS.length}">${ITEMS.map((_,k)=>`<span class="${k===i?'on':''}"></span>`).join('')}</div>
+    <div class="pager"><button type="button" class="btn round" data-act="prev" aria-label="${T('Anterior','Previous')}"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="btn round" data-act="next" aria-label="${T('Siguiente','Next')}"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>`;
   let info='';
   if(it.kind==='game'||it.kind==='project'){
     // el enlace para jugar o comprar (itch.io, Steam, tienda o página del juego) va justo debajo del tráiler
@@ -1527,7 +1590,7 @@ function render(i){
     const H=(t)=>`<h4 class="g-h"><span>${t}</span><i></i><em>// ${n2(++sn)}</em></h4>`;
     // proyectos: sin «Mi rol» (son trabajos propios); los que no tienen proceso (modelos y similares) solo llevan el título y las capturas
     const PJ=it.kind==='project', simple=PJ&&!it.process&&!it.play;   // un proyecto jugable lleva su descripción completa
-    const meta=PJ?[]:[['Estudio',it.studio],['Publisher',it.publisher],['Plataformas',it.platforms],['Género',it.genre]].filter(([,v])=>v);
+    const meta=PJ?[]:[[T('Estudio','Studio'),it.studio],['Publisher',it.publisher],[T('Plataformas','Platforms'),it.platforms],[T('Género','Genre'),it.genre]].filter(([,v])=>v);
     const kick=simple?'':[it.year,it.engine].filter(Boolean).join(' // ');
     panel.innerHTML = bar + `<article class="g-sheet" style="--cc:${it.cc||it.b}">
       <header class="g-ban${it.ccLight?' light':''}">
@@ -1540,21 +1603,21 @@ function render(i){
       ${it.video?`<div class="g-block">${trailer(it)}</div>`:''}
       ${it.blurb&&!simple?`<p class="g-lead">${xpHL(it.blurb)}</p>`:''}
       ${buy.length?`<div class="g-block g-buy">${linksHTML(buy)}</div>`:''}
-      ${PJ?'':`<section class="g-block">${H('Mi rol en el proyecto')}
-        ${it.role?`<strong class="g-role${it.ccLight?' light':''}">${it.role}</strong>`:`<span class="tag todo">Por completar</span>`}
+      ${PJ?'':`<section class="g-block">${H(T('Mi rol en el proyecto','My role in the project'))}
+        ${it.role?`<strong class="g-role${it.ccLight?' light':''}">${it.role}</strong>`:`<span class="tag todo">${T('Por completar','Coming soon')}</span>`}
         ${it.did?`<ul class="did">${it.did.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}
-        ${it.tools?`<div class="sec"><span class="lbl">Herramientas</span>${chips(it.tools)}</div>`:''}
-        ${it.team?`<div class="sec g-team"><span class="lbl">Equipo</span>${it.team.name?`<strong class="g-team-n">${it.team.name}</strong>`:''}${it.team.people.length?chips(it.team.people):''}</div>`:''}
+        ${it.tools?`<div class="sec"><span class="lbl">${T('Herramientas','Tools')}</span>${chips(it.tools)}</div>`:''}
+        ${it.team?`<div class="sec g-team"><span class="lbl">${T('Equipo','Team')}</span>${it.team.name?`<strong class="g-team-n">${it.team.name}</strong>`:''}${it.team.people.length?chips(it.team.people):''}</div>`:''}
       </section>`}
-      ${(()=>{const Pr=()=>it.process?`<section class="g-block">${H('El proceso')}<div class="g-proc">${it.process.map((x,k)=>`<div class="g-step">
+      ${(()=>{const Pr=()=>it.process?`<section class="g-block">${H(T('El proceso','The process'))}<div class="g-proc">${it.process.map((x,k)=>`<div class="g-step">
         ${x.im?`<button type="button" class="g-step-im" data-act="view" data-src="${x.im}" data-t="${(x.cap||x.t).replace(/"/g,'')}"><img src="${x.im}" alt="${x.cap||x.t}" loading="lazy" decoding="async"></button>`:''}
         <div class="g-step-tx"><span class="g-step-n">${n2(k+1)}</span><h5>${x.t}</h5><p>${x.txt}</p>${x.cap?`<small>${x.cap}</small>`:''}
-        ${x.url?`<a class="btn g-step-a" href="${x.url}" target="_blank" rel="noopener">${x.lbl} ↗</a>`:''}</div></div>`).join('')}</div></section>`:'', R=()=>it.research?`<section class="g-block">${H('Investigación')}<div class="g-tfg">
+        ${x.url?`<a class="btn g-step-a" href="${x.url}" target="_blank" rel="noopener">${x.lbl} ↗</a>`:''}</div></div>`).join('')}</div></section>`:'', R=()=>it.research?`<section class="g-block">${H(T('Investigación','Research'))}<div class="g-tfg">
         ${it.research.im?`<div class="g-tfg-im"><img src="${it.research.im}" alt="" loading="lazy" decoding="async"></div>`:''}
         <div class="g-tfg-tx"><span class="g-kick">PDF${it.research.pages?' · '+it.research.pages:''}</span><h5>${it.research.t}</h5>${it.research.sub?`<small>${it.research.sub}</small>`:''}
         ${it.research.txt?`<p>${it.research.txt}</p>`:''}
         ${it.research.pts.length?`<ul class="g-tfg-pts">${it.research.pts.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}
-        ${it.research.pdf?`<div class="actions"><a class="btn g-tfg-btn" href="${it.research.pdf}" target="_blank" rel="noopener">Leer el TFG (PDF) ↗</a></div>`:''}</div></div></section>`:'', G=()=>it.gallery?`<section class="g-block">${simple?'':H('Arte del proyecto')}${gallery(it.gallery)}</section>`:'', S=()=>(it.sprites?`<section class="g-block">${H('Sprites y animaciones')}<div class="g-spr">${it.sprites.map(g=>`<div class="g-spr-grp">
+        ${it.research.pdf?`<div class="actions"><a class="btn g-tfg-btn" href="${it.research.pdf}" target="_blank" rel="noopener">${T('Leer el TFG (PDF)','Read the final degree project (PDF)')} ↗</a></div>`:''}</div></div></section>`:'', G=()=>it.gallery?`<section class="g-block">${simple?'':H(T('Arte del proyecto','Project art'))}${gallery(it.gallery)}</section>`:'', S=()=>(it.sprites?`<section class="g-block">${H(T('Sprites y animaciones','Sprites and animations'))}<div class="g-spr">${it.sprites.map(g=>`<div class="g-spr-grp">
         <div class="g-spr-hd"><h5>${g.t}</h5>${g.txt?`<p>${g.txt}</p>`:''}</div>
         ${(()=>{const it1=x=>`<button type="button" class="g-spr-it" data-act="view" data-src="${x.im}" data-t="${((x.row||g.t)+' · '+x.t).replace(/"/g,'')}"><span class="g-spr-im${x.light?' light':''}"><img src="${x.im}" alt="${x.t}" loading="lazy" decoding="async"></span><small>${x.t}</small></button>`,
           grid=l=>`<div class="g-spr-grid${g.wide?' wide':''}">${l.map(it1).join('')}</div>`;
@@ -1562,20 +1625,20 @@ function render(i){
           const rows=[]; g.items.forEach(x=>{const r=rows.find(r=>r.n===x.row); r?r.l.push(x):rows.push({n:x.row,l:[x]});});
           return `<div class="g-spr-rows">${rows.map(r=>`<div class="g-spr-row">${r.n&&rows.length>1?`<span class="g-spr-rn">${r.n}</span>`:''}${grid(r.l)}</div>`).join('')}</div>`;})()}</div>`).join('')}</div></section>`:'');
         return it.sprites ? S()+G()+Pr()+R() : Pr()+R()+G(); })()}
-      ${it.awards||it.scores?`<section class="g-block">${H('Premios y críticas')}${reception(it)}</section>`:''}
-      ${rest.length?`<section class="g-block">${H('Enlaces')}${linksHTML(rest,false)}</section>`:''}
+      ${it.awards||it.scores?`<section class="g-block">${H(T('Premios y críticas','Awards and reviews'))}${reception(it)}</section>`:''}
+      ${rest.length?`<section class="g-block">${H(T('Enlaces','Links'))}${linksHTML(rest,false)}</section>`:''}
     </article>`;
     fitBan(panel.querySelector('.g-ban'));
     return;
   } else if(it.kind==='art'){
-    info=`<div class="tags"><span class="tag">${it.genre}</span><span class="tag">${it.pieces.length} piezas</span></div>
+    info=`<div class="tags"><span class="tag">${it.genre}</span><span class="tag">${it.pieces.length} ${T('piezas','pieces')}</span></div>
       <h3 id="scr-title">${it.title}</h3><p>${it.blurb}</p>
       ${gallery(it.pieces.map(([t,s,u,im])=>[im,t,u,s]))}`;
   } else if(it.kind==='about'){
     // misma ficha que los juegos: banner del color del cartel (azul; amarillo en modo oscuro) con la foto, datos y secciones numeradas
     const bio = String(PERFIL.bio || '').split(/\n\s*\n/).map(t => t.trim()).filter(Boolean).map(t => `<p class="g-lead">${esc(t)}</p>`).join('');
     const idiomas = Array.isArray(PERFIL.idiomas) ? PERFIL.idiomas : String(PERFIL.idiomas || '').split(/\s*[·,]\s*/).filter(Boolean);
-    const meta=[['Profesión',PERFIL.profesion],['Ciudad',PERFIL.ciudad],['Idiomas',idiomas.join(' · ')],['Disponibilidad',PERFIL.disponibilidad]].filter(([,v])=>v);
+    const meta=[[T('Profesión','Role'),PERFIL.profesion],[T('Ciudad','City'),PERFIL.ciudad],[T('Idiomas','Languages'),idiomas.join(' · ')],[T('Disponibilidad','Availability'),PERFIL.disponibilidad]].filter(([,v])=>v);
     let sn=0; const H=(t)=>`<h4 class="g-h"><span>${t}</span><i></i><em>// ${n2(++sn)}</em></h4>`;
     const cs=(t,v)=>{ const x=strs(v); return x?`<section class="g-block">${H(t)}${chips(x)}</section>`:''; };
     const sw=(t,v,m)=>{ const x=swSec(t,v,m,true); return x?`<section class="g-block">${H(t)}${x}</section>`:''; };
@@ -1584,34 +1647,34 @@ function render(i){
       <header class="g-ban ab-ban">
         <span class="g-str" aria-hidden="true"></span>
         <div class="ab-top">
-          ${foto?`<img class="ab-foto" src="${foto}" alt="Foto de ${esc(PERFIL.nombre||'')}" decoding="async">`:''}
-          <div><span class="g-kick">Sobre mí</span><h3 id="scr-title">${esc(PERFIL.nombre||'Sobre mí')}</h3></div>
+          ${foto?`<img class="ab-foto" src="${foto}" alt="${T('Foto de','Photo of')} ${esc(PERFIL.nombre||'')}" decoding="async">`:''}
+          <div><span class="g-kick">${T('Sobre mí','About me')}</span><h3 id="scr-title">${esc(PERFIL.nombre||T('Sobre mí','About me'))}</h3></div>
         </div>
         ${meta.length?`<dl class="g-meta">${meta.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`:''}
       </header>
-      ${bio?`<section class="g-block">${H('Quién soy')}${bio}</section>`:''}
-      ${cs('Especialidades',PERFIL.especialidades)}
-      ${cs('Otras habilidades',PERFIL.habilidadesBasicas)}
+      ${bio?`<section class="g-block">${H(T('Quién soy','Who I am'))}${bio}</section>`:''}
+      ${cs(T('Especialidades','Specialties'),PERFIL.especialidades)}
+      ${cs(T('Otras habilidades','Other skills'),PERFIL.habilidadesBasicas)}
       ${sw('Software',PERFIL.software,true)}
-      ${sw('Software de trabajo',PERFIL.equipo,false)}
+      ${sw(T('Software de trabajo','Team tools'),PERFIL.equipo,false)}
     </article>`;
     fitBan(panel.querySelector('.g-ban'));
     return;
   } else {
     // contacto con la misma ficha: banner de color con el mensaje y la disponibilidad, correo grande para copiar y redes con su color
     const redes = list(PERFIL.redes).filter(x => x.url).map(x => [esc(x.texto || x.url), esc(x.url)]);
-    const meta=[['Disponibilidad',PERFIL.disponibilidad],['Ciudad',PERFIL.ciudad]].filter(([,v])=>v);
+    const AV=T('Disponibilidad','Availability'), meta=[[AV,PERFIL.disponibilidad],[T('Ciudad','City'),PERFIL.ciudad]].filter(([,v])=>v);
     let sn=0; const H=(t)=>`<h4 class="g-h"><span>${t}</span><i></i><em>// ${n2(++sn)}</em></h4>`;
     panel.innerHTML = bar + `<article class="g-sheet ab-sheet" style="--cc:var(--poster)">
       <header class="g-ban ab-ban">
         <span class="g-str" aria-hidden="true"></span>
-        <span class="g-kick">Contacto</span>
-        <h3 id="scr-title">¿Hablamos?</h3>
+        <span class="g-kick">${T('Contacto','Contact')}</span>
+        <h3 id="scr-title">${T('¿Hablamos?',"Let's talk")}</h3>
         ${PERFIL.mensajeContacto ? `<p class="ct-msg">${esc(PERFIL.mensajeContacto)}</p>` : ''}
-        ${meta.length?`<dl class="g-meta">${meta.map(([k,v],i)=>`<div><dt>${k}</dt><dd>${k==='Disponibilidad'?'<span class="ct-dot" aria-hidden="true"></span>':''}${esc(v)}</dd></div>`).join('')}</dl>`:''}
+        ${meta.length?`<dl class="g-meta">${meta.map(([k,v],i)=>`<div><dt>${k}</dt><dd>${k===AV?'<span class="ct-dot" aria-hidden="true"></span>':''}${esc(v)}</dd></div>`).join('')}</dl>`:''}
       </header>
-      ${PERFIL.email ? `<section class="g-block">${H('Correo')}<div class="ct-mail"><code id="mail">${esc(PERFIL.email)}</code><button type="button" class="btn primary" data-act="copy">Copiar</button></div></section>` : ''}
-      ${redes.length ? `<section class="g-block">${H('Dónde encontrarme')}${linksHTML(redes,false)}</section>` : ''}
+      ${PERFIL.email ? `<section class="g-block">${H(T('Correo','Email'))}<div class="ct-mail"><code id="mail">${esc(PERFIL.email)}</code><button type="button" class="btn primary" data-act="copy">${T('Copiar','Copy')}</button></div></section>` : ''}
+      ${redes.length ? `<section class="g-block">${H(T('Dónde encontrarme','Where to find me'))}${linksHTML(redes,false)}</section>` : ''}
     </article>`;
     fitBan(panel.querySelector('.g-ban'));
     return;
@@ -1638,12 +1701,12 @@ panel.addEventListener('click',e=>{
     if(rq) rq.call(el); else window.open(box.querySelector('iframe').src,'_blank'); return; }
   if(a==='back') closeItem(); else if(a==='prev') step(-1); else if(a==='next') step(1);
   else if(a==='view') openLB(b.dataset.src,b.dataset.t,b);
-  else if(a==='copy'){ const done=()=>{b.textContent='Copiado';tone([1319,1760],.06)};
+  else if(a==='copy'){ const done=()=>{b.textContent=T('Copiado','Copied');tone([1319,1760],.06)};
     try{ navigator.clipboard.writeText(PERFIL.email || '').then(done,selectMail); }catch(err){ selectMail(); } }
 });
 /* ---------- vídeos de YouTube como cintas VHS ---------- */
 const VIDS = list(videos).map(v => { const id = ytId(v.url); return id ? {id, title: esc(v.titulo), url: `https://www.youtube.com/watch?v=${id}`, dur: esc(v.duracion),
-  date: v.fecha ? new Date(v.fecha + 'T12:00').toLocaleDateString('es-ES', {day:'numeric', month:'short', year:'numeric'}) : '',
+  date: v.fecha ? new Date(v.fecha + 'T12:00').toLocaleDateString(T('es-ES','en-GB'), {day:'numeric', month:'short', year:'numeric'}) : '',
   thumb: v.miniatura ? P(v.miniatura) : `https://i.ytimg.com/vi/${id}/hqdefault.jpg`} : null; }).filter(Boolean);
 const vhsHTML = v => `<div class="vhs"><div class="vhs-top"></div><div class="vhs-win l"><span class="reel"></span></div><div class="vhs-win r"><span class="reel"></span></div>
   <div class="vhs-label" style="background-image:url(${v.thumb})"></div></div>`;
@@ -1651,7 +1714,7 @@ if (VIDS.length) {
   document.getElementById('sec-vid').hidden = false;
   const grid = document.getElementById('grid-vid');
   VIDS.forEach(v => {
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'tile vhs-tile'; b.setAttribute('aria-label', 'Ver ' + v.title);
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'tile vhs-tile'; b.setAttribute('aria-label', T('Ver ','Watch ') + v.title);
     b.innerHTML = `<span class="frame">${vhsHTML(v)}</span><span class="caption"><span class="vt"><span class="vt-in">${v.title}</span></span><small>${[v.date, v.dur].filter(Boolean).join(' · ')}</small></span>`;
     const pick = snd => { if (b.classList.contains('is-sel')) return; markSel(b);
       setSel(v.title); selMeta.textContent = ['YouTube', v.date, v.dur].filter(Boolean).join(' · ');
