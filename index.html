@@ -674,6 +674,7 @@ html.poster .lid-front.case.cs-light .cs-top{color:#1d1e22}
 .g-ban::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(rgba(255,255,255,.22) 1.2px,transparent 1.6px) var(--gx,0) var(--gy,0)/var(--gs,14px) var(--gs,14px);
   -webkit-mask:linear-gradient(100deg,transparent 40%,#000 85%);mask:linear-gradient(100deg,transparent 40%,#000 85%)}
 .g-ban.light{color:#1d1e22}
+.g-ban:not(:has(> .g-meta)){padding-bottom:clamp(20px,3vw,30px)}   /* sin la franja de estudio/género el recuadro se quedaba sin aire abajo */
 .g-ban.light::before{background-image:radial-gradient(rgba(0,0,0,.16) 1.2px,transparent 1.6px)}
 .g-str{position:absolute;right:clamp(20px,3vw,34px);top:clamp(20px,3vw,30px);width:112px;height:18px;background:currentColor;opacity:.85;
   -webkit-mask:var(--stripes) 0 0/auto 100% repeat-x;mask:var(--stripes) 0 0/auto 100% repeat-x}
