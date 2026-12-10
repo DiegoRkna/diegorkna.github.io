@@ -1069,9 +1069,22 @@ const artHTML = it => {
    Chrome las reduce entonces sin suavizar y salen dientes de sierra. Aquí se reducen antes, con calidad alta,
    a unas 2 veces el tamaño en pantalla. */
 const crispCache = {};
+/* las versiones reducidas se guardan en la caché del navegador: al recargar (p. ej. al cambiar de idioma) no hay que volver a calcularlas */
+const CRISP_STORE = 'crisp-v1';
+const crispKey = key => new URL('__crisp/' + encodeURIComponent(key), location.href).href;
 function shrinkTo(src, w){
   const key = src + '@' + w;
-  return crispCache[key] || (crispCache[key] = new Promise(res => {
+  if (crispCache[key]) return crispCache[key];
+  return crispCache[key] = (async () => {
+    try { if (window.caches) { const hit = await (await caches.open(CRISP_STORE)).match(crispKey(key)); if (hit) return URL.createObjectURL(await hit.blob()); } } catch (e) {}
+    const blob = await shrinkBlob(src, w);
+    if (!blob) return null;
+    try { if (window.caches) (await caches.open(CRISP_STORE)).put(crispKey(key), new Response(blob, {headers: {'Content-Type': blob.type}})); } catch (e) {}
+    return URL.createObjectURL(blob);
+  })();
+}
+function shrinkBlob(src, w){
+  return new Promise(res => {
     const im = new Image(); im.decoding = 'async';
     im.onload = () => {
       let cw = im.naturalWidth, ch = im.naturalHeight;
@@ -1083,24 +1096,25 @@ function shrinkTo(src, w){
         const x = n.getContext('2d'); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'; x.drawImage(c, 0, 0, nw, nh);
         c = n; cw = nw; ch = nh;
       }
-      c.toBlob(b => res(b ? URL.createObjectURL(b) : null), /\.png($|\?)/i.test(src) ? 'image/png' : 'image/webp', .92);
+      c.toBlob(b => res(b || null), /\.png($|\?)/i.test(src) ? 'image/png' : 'image/webp', .92);
     };
     im.onerror = () => res(null); im.src = src;
-  }));
+  });
 }
 function crispen(root){
-  const k = 2 * (devicePixelRatio || 1);
+  const k = 2 * (devicePixelRatio || 1), ps = [];
   root.querySelectorAll('.tile [style*="background-image"]').forEach(el => {
     if (el.style.backgroundSize && !/cover/.test(el.style.backgroundSize)) return;
     const m = /url\(["']?([^"')]+)["']?\)/.exec(el.style.backgroundImage); if (!m || m[1].startsWith('blob:')) return;
     const r = el.getBoundingClientRect(); if (!r.width) return;
-    shrinkTo(m[1], Math.round(Math.max(r.width, r.height) * k)).then(u => { if (u) el.style.backgroundImage = `url(${u})`; });
+    ps.push(shrinkTo(m[1], Math.round(Math.max(r.width, r.height) * k)).then(u => { if (u) el.style.backgroundImage = `url(${u})`; }));
   });
   root.querySelectorAll('.tile img').forEach(el => {
     const src = el.getAttribute('src'); if (!src || src.startsWith('blob:') || /\.gif/i.test(src)) return;
     const r = el.getBoundingClientRect(); if (!r.width) return;
-    shrinkTo(src, Math.round(r.width * k)).then(u => { if (u) el.src = u; });
+    ps.push(shrinkTo(src, Math.round(r.width * k)).then(u => { if (u) { el.src = u; return el.decode ? el.decode().catch(() => {}) : null; } }));
   });
+  return Promise.all(ps);   // la entrada de la página espera a que estén puestas las versiones nítidas (si no, se ve el cambio)
 }
 const crispAll = () => crispen(document);
 if (document.readyState === 'complete') setTimeout(crispAll, 50); else addEventListener('load', crispAll);
@@ -1134,12 +1148,6 @@ ITEMS.forEach((it,i)=>{
   document.getElementById('grid-'+it.kind).appendChild(b); tiles[i]=b;
 });
 const order = Object.keys(tiles).map(Number);
-/* se enseña todo de golpe con un fundido cuando las fuentes y las portadas están listas (como mucho, 0,8 s de espera) */
-(() => {
-  const imgs = [...document.querySelectorAll('.wrap img')].filter(im => !im.complete).map(im => im.decode ? im.decode().catch(() => {}) : null);
-  Promise.race([Promise.all([document.fonts.ready, ...imgs]), new Promise(r => setTimeout(r, 800))])
-    .then(() => requestAnimationFrame(() => document.documentElement.classList.remove('loading')));
-})();
 
 const selTitle=document.getElementById('sel-title'), selMeta=document.getElementById('sel-meta');
 /* mismo desplazamiento que los títulos largos de las cintas, medido cada vez que cambia el texto o el ancho */
@@ -1832,6 +1840,21 @@ document.addEventListener('keydown',e=>{
     t.focus(); t._pick?.();
   } else if(e.key==='Enter' && e.target===document.body && sel>=0){ openItem(sel,true); }
 });
+/* se enseña todo de golpe con un fundido cuando las fuentes, las portadas (ya en su versión nítida) y el color de fondo
+   de los cartuchos están listos; así no se ve ninguna imagen cambiar después. Como mucho, 1,8 s de espera */
+(async () => {
+  const load = u => new Promise(r => { const im = new Image(); im.onload = im.onerror = () => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(r); im.src = u; });
+  const urls = new Set();
+  document.querySelectorAll('.wrap [style*="background-image"]').forEach(el => { const m = /url\(["']?([^"')]+)["']?\)/.exec(el.style.backgroundImage); if (m) urls.add(m[1]); });
+  document.querySelectorAll('.wrap img').forEach(im => { const u = im.getAttribute('src'); if (u) urls.add(u); });
+  document.querySelectorAll('.wrap svg image').forEach(im => { const u = im.getAttribute('href'); if (u) urls.add(u); });
+  const ready = (async () => {
+    await Promise.all([document.fonts.ready, ...[...urls].map(load)]);
+    await Promise.all([crispen(document), ...ITEMS.filter(it => it.kind === 'project').map(it => edgeColor(it.img))]);
+  })();
+  await Promise.race([ready, new Promise(r => setTimeout(r, 1800))]);
+  requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove('loading')));
+})();
 function fromHash(){
   if(selfHash) return; const h=decodeURIComponent(location.hash.slice(1)); const i=ITEMS.findIndex(it=>it.id===h);
   if(i>=0 && screen.hidden){ if(tiles[i]) select(i,{sound:false}); openItem(i,false); }
