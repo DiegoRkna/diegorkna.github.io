@@ -1341,19 +1341,14 @@ function tone(freqs,dur=.08,vol=.05){ if(!soundOn) return; try{
     const s=t0+k*dur*.8; g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(vol,s+.008);g.gain.exponentialRampToValueAtTime(.0001,s+dur*1.6);
     o.connect(g).connect(AC.destination);o.start(s);o.stop(s+dur*1.7)});}catch(e){} }
 
-/* «tic» de menú tipo consola: golpe corto que baja de tono + chasquido de ruido filtrado */
+/* «pop» de menú: senoidal limpia, como el resto de sonidos, con una caída de tono muy corta */
 function navClick(d=1){ if(!soundOn) return; try{
   AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume();
-  const t=AC.currentTime+.005, f=d>0?1900:1500;
-  const o=AC.createOscillator(), g=AC.createGain(); o.type='triangle';
-  o.frequency.setValueAtTime(f,t); o.frequency.exponentialRampToValueAtTime(f*.45,t+.035);
-  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.09,t+.002); g.gain.exponentialRampToValueAtTime(.0001,t+.06);
-  o.connect(g).connect(AC.destination); o.start(t); o.stop(t+.07);
-  const n=Math.floor(AC.sampleRate*.02), buf=AC.createBuffer(1,n,AC.sampleRate), ch=buf.getChannelData(0);
-  for(let i=0;i<n;i++) ch[i]=(Math.random()*2-1)*Math.pow(1-i/n,4);
-  const src=AC.createBufferSource(), bp=AC.createBiquadFilter(), ng=AC.createGain(); src.buffer=buf;
-  bp.type='bandpass'; bp.frequency.value=4200; bp.Q.value=1.2; ng.gain.value=.12;
-  src.connect(bp).connect(ng).connect(AC.destination); src.start(t);
+  const t=AC.currentTime+.005, f=d>0?1320:1175;
+  const o=AC.createOscillator(), g=AC.createGain(); o.type='sine';
+  o.frequency.setValueAtTime(f*1.25,t); o.frequency.exponentialRampToValueAtTime(f,t+.025);
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.05,t+.006); g.gain.exponentialRampToValueAtTime(.0001,t+.11);
+  o.connect(g).connect(AC.destination); o.start(t); o.stop(t+.12);
 }catch(e){} }
 
 /* ---------- estuche 3D ---------- */
