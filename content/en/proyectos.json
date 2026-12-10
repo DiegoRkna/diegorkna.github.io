@@ -169,6 +169,11 @@
         "enlace": "https://www.artstation.com/artwork/rJ5Xkm"
       },
       {
+        "archivo": "img/gb-tex-111.jpg",
+        "titulo": "Hand-painted colour texture",
+        "enlace": ""
+      },
+      {
         "archivo": "img/gb-tex-123.jpg",
         "titulo": "Painted normals of the buttons",
         "enlace": ""
@@ -201,22 +206,28 @@
     },
     "proceso": [
       {
-        "titulo": "A regular model and its base texture",
-        "texto": "First I model the console in Blender like any other model and paint its base colour texture. From that texture I generate a normal map in Photoshop, which is the one I later repaint.",
-        "imagen": "img/gb-tex-126.jpg",
-        "pie": "The Game Boy in Blender"
+        "titulo": "A regular model",
+        "texto": "First I model the console in Blender like any other model: shell, D-pad, buttons and slots, nothing special yet.",
+        "imagen": "img/gb-wip-127.jpg",
+        "pie": "The model in Blender"
+      },
+      {
+        "titulo": "The base texture and its normal map",
+        "texto": "I paint the base colour texture and, from that texture, I generate a normal map in Photoshop. The console already looks right, but the light is still that of a regular 3D model.",
+        "imagen": "img/gb-wip-128.jpg",
+        "pie": "With the base texture applied"
       },
       {
         "titulo": "Brushstrokes in the normal colours",
-        "texto": "On top of that normal map I paint by hand with brushstrokes, picking the same colours they already have. Each colour is a direction, so the volume stays, but now it is made of strokes.",
+        "texto": "On top of that normal map I paint by hand with brushstrokes, picking the same colours it already has. Each colour is a direction, so the volume stays, but now it is made of strokes.",
         "imagen": "img/gb-tex-122.jpg",
         "pie": "Normals repainted with a brush"
       },
       {
         "titulo": "Swapping one texture for the other",
-        "texto": "Finally I replace the generated normal map with the painted one. Together with the colour and roughness, also painted by hand, the light breaks along the brush and the console looks like an illustration.",
-        "imagen": "img/gb-tex-111.jpg",
-        "pie": "Hand-painted colour texture",
+        "texto": "Finally I replace the generated normal map with the painted one. Light and shadows break along the brush and the console starts to look like an illustration.",
+        "imagen": "img/gb-wip-129.jpg",
+        "pie": "With the painted normal map",
         "enlace": "https://www.youtube.com/watch?v=s8N00rjil_4",
         "textoEnlace": "See the technique on YouTube"
       }

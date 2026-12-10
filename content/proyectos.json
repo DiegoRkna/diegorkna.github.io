@@ -169,6 +169,11 @@
         "enlace": "https://www.artstation.com/artwork/rJ5Xkm"
       },
       {
+        "archivo": "img/gb-tex-111.jpg",
+        "titulo": "Textura de color pintada a mano",
+        "enlace": ""
+      },
+      {
         "archivo": "img/gb-tex-123.jpg",
         "titulo": "Normales pintadas de los botones",
         "enlace": ""
@@ -201,22 +206,28 @@
     },
     "proceso": [
       {
-        "titulo": "Un modelo normal y su textura base",
-        "texto": "Primero modelo la consola en Blender como cualquier modelo y le pinto la textura base de color. A partir de esa textura genero un mapa de normales en Photoshop, que es el que luego repinto.",
-        "imagen": "img/gb-tex-126.jpg",
-        "pie": "La Game Boy en Blender"
+        "titulo": "Un modelo normal",
+        "texto": "Primero modelo la consola en Blender como cualquier modelo: carcasa, cruceta, botones y ranuras, sin nada especial todavía.",
+        "imagen": "img/gb-wip-127.jpg",
+        "pie": "El modelo en Blender"
+      },
+      {
+        "titulo": "La textura base y su mapa de normales",
+        "texto": "Le pinto la textura base de color y, a partir de esa textura, genero un mapa de normales en Photoshop. Con esto la consola ya se ve bien, pero la luz todavía es la de un modelo 3D normal.",
+        "imagen": "img/gb-wip-128.jpg",
+        "pie": "Con la textura base aplicada"
       },
       {
         "titulo": "Pinceladas con los colores de las normales",
-        "texto": "Encima de ese mapa de normales pinto a mano con pinceladas, cogiendo los mismos colores que ya tienen. Cada color es una dirección, así que el volumen se mantiene, pero ahora está hecho de trazos.",
+        "texto": "Encima de ese mapa de normales pinto a mano con pinceladas, cogiendo los mismos colores que ya tiene. Cada color es una dirección, así que el volumen se mantiene, pero ahora está hecho de trazos.",
         "imagen": "img/gb-tex-122.jpg",
         "pie": "Normales repintadas a pincel"
       },
       {
         "titulo": "Cambiar una textura por otra",
-        "texto": "Al final sustituyo el mapa de normales generado por el pintado. Junto con el color y la rugosidad, también pintados a mano, la luz se rompe siguiendo el pincel y la consola parece una ilustración.",
-        "imagen": "img/gb-tex-111.jpg",
-        "pie": "Textura de color pintada a mano",
+        "texto": "Al final sustituyo el mapa de normales generado por el pintado. La luz y las sombras se rompen siguiendo el pincel y la consola pasa a parecer una ilustración.",
+        "imagen": "img/gb-wip-129.jpg",
+        "pie": "Con el mapa de normales pintado",
         "enlace": "https://www.youtube.com/watch?v=s8N00rjil_4",
         "textoEnlace": "Ver la técnica en YouTube"
       }
