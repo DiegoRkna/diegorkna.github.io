@@ -150,11 +150,11 @@
       "secundario": "#8a9440"
     },
     "imagenDisco": "img/gb-1.jpg",
-    "descripcion": "Una serie de consolas clásicas modeladas en Blender con un acabado pintado a mano, inspirado en el estilo de Teenage Mutant Ninja Turtles: Mutant Mayhem. La primera es la Game Boy; iré añadiendo más consolas con la misma metodología.\n\nEl truco está en las normales: primero hago un modelo normal y saco su mapa de normales. Después lo repinto a mano con pinceladas, usando los mismos colores de las normales base, y al final sustituyo una textura por la otra. La luz se rompe siguiendo el trazo del pincel y el modelo 3D parece un dibujo que se mueve.",
+    "descripcion": "Una serie de consolas clásicas modeladas en Blender con un acabado pintado a mano, inspirado en el estilo de Teenage Mutant Ninja Turtles: Mutant Mayhem. La primera es la Game Boy; iré añadiendo más consolas con la misma metodología.\n\nEl truco está en las normales: primero hago un modelo normal con su textura base y, a partir de esa textura, genero un mapa de normales en Photoshop. Después lo repinto a mano con pinceladas, usando los mismos colores de las normales base, y al final sustituyo una textura por la otra. La luz se rompe siguiendo el trazo del pincel y el modelo 3D parece un dibujo que se mueve.",
     "papel": "Modelado 3D, texturizado y render",
     "queHice": [
       "Modelado de la consola en Blender",
-      "Horneado del mapa de normales del modelo base",
+      "Mapa de normales generado en Photoshop a partir de la textura base",
       "Repintado a mano de las normales con pinceladas",
       "Texturas de color y rugosidad pintadas a mano",
       "Render en turntable"
@@ -177,6 +177,21 @@
         "archivo": "img/gb-tex-121.jpg",
         "titulo": "Rugosidad pintada a mano",
         "enlace": ""
+      },
+      {
+        "archivo": "img/gb-tex-126.jpg",
+        "titulo": "Game Boy · Render",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/gb-tex-124.jpg",
+        "titulo": "Logotipos y serigrafía",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/gb-tex-125.jpg",
+        "titulo": "Marco de la pantalla pintado a mano",
+        "enlace": ""
       }
     ],
     "enlaces": [],
@@ -186,20 +201,20 @@
     },
     "proceso": [
       {
-        "titulo": "Un modelo normal y su mapa de normales",
-        "texto": "Primero modelo la consola en Blender como cualquier modelo: carcasa, botones, ranuras y relieves. De ahí saco el mapa de normales, que guarda hacia dónde mira cada punto de la superficie.",
-        "imagen": "img/gb-tex-114.jpg",
-        "pie": "Mapa de normales de la carcasa"
+        "titulo": "Un modelo normal y su textura base",
+        "texto": "Primero modelo la consola en Blender como cualquier modelo y le pinto la textura base de color. A partir de esa textura genero un mapa de normales en Photoshop, que es el que luego repinto.",
+        "imagen": "img/gb-tex-126.jpg",
+        "pie": "La Game Boy en Blender"
       },
       {
         "titulo": "Pinceladas con los colores de las normales",
-        "texto": "Encima de las normales base pinto a mano con pinceladas, cogiendo los mismos colores que ya tienen. Cada color es una dirección, así que el volumen se mantiene, pero ahora está hecho de trazos.",
+        "texto": "Encima de ese mapa de normales pinto a mano con pinceladas, cogiendo los mismos colores que ya tienen. Cada color es una dirección, así que el volumen se mantiene, pero ahora está hecho de trazos.",
         "imagen": "img/gb-tex-122.jpg",
         "pie": "Normales repintadas a pincel"
       },
       {
         "titulo": "Cambiar una textura por otra",
-        "texto": "Al final sustituyo el mapa de normales original por el pintado. Junto con el color y la rugosidad, también pintados a mano, la luz se rompe siguiendo el pincel y la consola parece una ilustración.",
+        "texto": "Al final sustituyo el mapa de normales generado por el pintado. Junto con el color y la rugosidad, también pintados a mano, la luz se rompe siguiendo el pincel y la consola parece una ilustración.",
         "imagen": "img/gb-tex-111.jpg",
         "pie": "Textura de color pintada a mano",
         "enlace": "https://www.youtube.com/watch?v=s8N00rjil_4",
