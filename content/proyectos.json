@@ -1,6 +1,180 @@
 [
   {
+    "titulo": "Handpainted Consoles",
+    "categoria": "3d",
+    "anio": "2023",
+    "motor": "Blender",
+    "genero": "Serie de consolas 3D pintadas a mano",
+    "estudio": "Proyecto personal",
+    "colorCaja": "#8a9440",
+    "colores": {
+      "principal": "#c9cf8f",
+      "secundario": "#8a9440"
+    },
+    "imagenDisco": "img/gb-1.jpg",
+    "descripcion": "Una serie de consolas clásicas modeladas en Blender con un acabado pintado a mano, inspirado en el estilo de Teenage Mutant Ninja Turtles: Mutant Mayhem. La primera es la Game Boy; iré añadiendo más consolas con la misma metodología.\n\nEl truco está en las normales: primero hago un modelo normal con su textura base y, a partir de esa textura, genero un mapa de normales en Photoshop. Después lo repinto a mano con pinceladas, usando los mismos colores de las normales base, y al final sustituyo una textura por la otra. La luz se rompe siguiendo el trazo del pincel y el modelo 3D parece un dibujo que se mueve.",
+    "papel": "Modelado 3D, texturizado y render",
+    "queHice": [
+      "Modelado de la consola en Blender",
+      "Mapa de normales generado en Photoshop a partir de la textura base",
+      "Repintado a mano de las normales con pinceladas",
+      "Texturas de color y rugosidad pintadas a mano",
+      "Render en turntable"
+    ],
+    "herramientas": [
+      "Blender"
+    ],
+    "galeria": [
+      {
+        "archivo": "img/as-gameboy.jpg",
+        "titulo": "Game Boy · Render final",
+        "enlace": "https://www.artstation.com/artwork/rJ5Xkm"
+      },
+      {
+        "archivo": "img/gb-tex-111.jpg",
+        "titulo": "Textura de color pintada a mano",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/gb-tex-122.jpg",
+        "titulo": "Mapa de normales pintado a mano",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/gb-tex-123.jpg",
+        "titulo": "Normales pintadas de los botones",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/gb-tex-121.jpg",
+        "titulo": "Rugosidad pintada a mano",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/gb-tex-126.jpg",
+        "titulo": "Game Boy · Render",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/gb-tex-124.jpg",
+        "titulo": "Logotipos y serigrafía",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/gb-tex-125.jpg",
+        "titulo": "Marco de la pantalla pintado a mano",
+        "enlace": ""
+      }
+    ],
+    "enlaces": [],
+    "trailer": {
+      "archivo": "img/gb-turntable.mp4",
+      "titulo": "Game Boy · Turnaround"
+    },
+    "proceso": [
+      {
+        "titulo": "Un modelo normal",
+        "texto": "Primero modelo la consola en Blender como cualquier modelo: carcasa, cruceta, botones y ranuras, sin nada especial todavía.",
+        "imagen": "img/gb-wip-127.jpg",
+        "pie": "El modelo en Blender"
+      },
+      {
+        "titulo": "La textura base y su mapa de normales",
+        "texto": "Le pinto la textura base de color y, a partir de esa textura, genero un mapa de normales en Photoshop. Con esto la consola ya se ve bien, pero la luz todavía es la de un modelo 3D normal.",
+        "imagen": "img/gb-wip-128.jpg",
+        "pie": "Con la textura base aplicada"
+      },
+      {
+        "titulo": "Pinceladas con los colores de las normales",
+        "texto": "Encima de ese mapa de normales pinto a mano con pinceladas, cogiendo los mismos colores que ya tiene. Cada color es una dirección, así que el volumen se mantiene, pero ahora está hecho de trazos.",
+        "imagen": "img/gb-tex-122.jpg",
+        "pie": "Normales repintadas a pincel"
+      },
+      {
+        "titulo": "Cambiar una textura por otra",
+        "texto": "Al final sustituyo el mapa de normales generado por el pintado. La luz y las sombras se rompen siguiendo el pincel y la consola pasa a parecer una ilustración.",
+        "imagen": "img/gb-wip-129.jpg",
+        "pie": "Con el mapa de normales pintado",
+        "enlace": "https://www.youtube.com/watch?v=s8N00rjil_4",
+        "textoEnlace": "Ver la técnica en YouTube"
+      }
+    ]
+  },
+  {
+    "titulo": "Jelly Fruits",
+    "categoria": "2d",
+    "anio": "2026",
+    "motor": "JavaScript + Claude Code",
+    "genero": "Puzle casual · Suelta y fusiona",
+    "estudio": "Proyecto personal",
+    "colorCaja": "#ff6fa0",
+    "colores": {
+      "principal": "#ff6fa0",
+      "secundario": "#5fc8b4"
+    },
+    "imagenDisco": "img/jf-cart.jpg",
+    "jugable": {
+      "url": "juegos/jelly-fruits/index.html",
+      "titulo": "Jugar aquí",
+      "proporcion": "711/1104",
+      "portada": "img/jf-ss-1.jpg",
+      "fondo": "img/jf-fondo.jpg"
+    },
+    "descripcion": "Jelly Fruits es una versión jugable que hice para reaprovechar los assets de un proyecto abandonado: un juego casual en el que fui el artista general de assets.\n\nEs un puzle de soltar y fusionar frutas de gelatina: dos iguales se fusionan en una más grande hasta llegar a la sandía, y encadenar fusiones sube el multiplicador de combo. Las frutas son blanditas, parpadean, se sorprenden con los golpes y hacen grititos.\n\nNo soy programador: el juego está programado con IA (Claude Code), a partir de mis assets y mis indicaciones.",
+    "papel": "",
+    "queHice": [],
+    "herramientas": [
+      "JavaScript",
+      "HTML5 Canvas",
+      "Claude Code"
+    ],
+    "galeria": [
+      {
+        "archivo": "img/jf-partida.webp",
+        "titulo": "Partida",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/jf-concept-ui.jpg",
+        "titulo": "Concept art de la interfaz (proyecto original)",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/jf-ss-1.jpg",
+        "titulo": "Menú principal",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/jf-ss-2.jpg",
+        "titulo": "Combo x10",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/jf-ss-3.jpg",
+        "titulo": "Sandía y combo x8",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/jf-ss-4.jpg",
+        "titulo": "Bote casi lleno",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/jf-ss-5.jpg",
+        "titulo": "Game over",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/jf-evolucion.webp",
+        "titulo": "Cadena de evolución de las frutas",
+        "enlace": ""
+      }
+    ],
+    "enlaces": []
+  },
+  {
     "titulo": "Stanley Parable meets Portal",
+    "categoria": "ld",
     "anio": "2023",
     "motor": "Portal 2 · BEEMod",
     "genero": "Level design · Puzles",
@@ -140,6 +314,7 @@
   },
   {
     "titulo": "Physics",
+    "categoria": "ld",
     "anio": "2022",
     "motor": "Unreal Engine",
     "genero": "Level design · Untitled Project, nivel 1",
@@ -227,6 +402,7 @@
   },
   {
     "titulo": "Collision",
+    "categoria": "ld",
     "anio": "2022",
     "motor": "Unreal Engine",
     "genero": "Level design · Untitled Project, nivel 2",
@@ -330,6 +506,7 @@
   },
   {
     "titulo": "Visibility",
+    "categoria": "ld",
     "anio": "2022",
     "motor": "Unreal Engine",
     "genero": "Level design · Untitled Project, nivel 3",
@@ -422,6 +599,7 @@
   },
   {
     "titulo": "Animation",
+    "categoria": "ld",
     "anio": "2022",
     "motor": "Unreal Engine",
     "genero": "Level design · Untitled Project, nivel 4",
@@ -506,176 +684,5 @@
         "url": "https://ramon-matas.itch.io/untitled-project"
       }
     ]
-  },
-  {
-    "titulo": "Handpainted Consoles",
-    "anio": "2023",
-    "motor": "Blender",
-    "genero": "Serie de consolas 3D pintadas a mano",
-    "estudio": "Proyecto personal",
-    "colorCaja": "#8a9440",
-    "colores": {
-      "principal": "#c9cf8f",
-      "secundario": "#8a9440"
-    },
-    "imagenDisco": "img/gb-1.jpg",
-    "descripcion": "Una serie de consolas clásicas modeladas en Blender con un acabado pintado a mano, inspirado en el estilo de Teenage Mutant Ninja Turtles: Mutant Mayhem. La primera es la Game Boy; iré añadiendo más consolas con la misma metodología.\n\nEl truco está en las normales: primero hago un modelo normal con su textura base y, a partir de esa textura, genero un mapa de normales en Photoshop. Después lo repinto a mano con pinceladas, usando los mismos colores de las normales base, y al final sustituyo una textura por la otra. La luz se rompe siguiendo el trazo del pincel y el modelo 3D parece un dibujo que se mueve.",
-    "papel": "Modelado 3D, texturizado y render",
-    "queHice": [
-      "Modelado de la consola en Blender",
-      "Mapa de normales generado en Photoshop a partir de la textura base",
-      "Repintado a mano de las normales con pinceladas",
-      "Texturas de color y rugosidad pintadas a mano",
-      "Render en turntable"
-    ],
-    "herramientas": [
-      "Blender"
-    ],
-    "galeria": [
-      {
-        "archivo": "img/as-gameboy.jpg",
-        "titulo": "Game Boy · Render final",
-        "enlace": "https://www.artstation.com/artwork/rJ5Xkm"
-      },
-      {
-        "archivo": "img/gb-tex-111.jpg",
-        "titulo": "Textura de color pintada a mano",
-        "enlace": ""
-      },
-      {
-        "archivo": "img/gb-tex-122.jpg",
-        "titulo": "Mapa de normales pintado a mano",
-        "enlace": ""
-      },
-      {
-        "archivo": "img/gb-tex-123.jpg",
-        "titulo": "Normales pintadas de los botones",
-        "enlace": ""
-      },
-      {
-        "archivo": "img/gb-tex-121.jpg",
-        "titulo": "Rugosidad pintada a mano",
-        "enlace": ""
-      },
-      {
-        "archivo": "img/gb-tex-126.jpg",
-        "titulo": "Game Boy · Render",
-        "enlace": ""
-      },
-      {
-        "archivo": "img/gb-tex-124.jpg",
-        "titulo": "Logotipos y serigrafía",
-        "enlace": ""
-      },
-      {
-        "archivo": "img/gb-tex-125.jpg",
-        "titulo": "Marco de la pantalla pintado a mano",
-        "enlace": ""
-      }
-    ],
-    "enlaces": [],
-    "trailer": {
-      "archivo": "img/gb-turntable.mp4",
-      "titulo": "Game Boy · Turnaround"
-    },
-    "proceso": [
-      {
-        "titulo": "Un modelo normal",
-        "texto": "Primero modelo la consola en Blender como cualquier modelo: carcasa, cruceta, botones y ranuras, sin nada especial todavía.",
-        "imagen": "img/gb-wip-127.jpg",
-        "pie": "El modelo en Blender"
-      },
-      {
-        "titulo": "La textura base y su mapa de normales",
-        "texto": "Le pinto la textura base de color y, a partir de esa textura, genero un mapa de normales en Photoshop. Con esto la consola ya se ve bien, pero la luz todavía es la de un modelo 3D normal.",
-        "imagen": "img/gb-wip-128.jpg",
-        "pie": "Con la textura base aplicada"
-      },
-      {
-        "titulo": "Pinceladas con los colores de las normales",
-        "texto": "Encima de ese mapa de normales pinto a mano con pinceladas, cogiendo los mismos colores que ya tiene. Cada color es una dirección, así que el volumen se mantiene, pero ahora está hecho de trazos.",
-        "imagen": "img/gb-tex-122.jpg",
-        "pie": "Normales repintadas a pincel"
-      },
-      {
-        "titulo": "Cambiar una textura por otra",
-        "texto": "Al final sustituyo el mapa de normales generado por el pintado. La luz y las sombras se rompen siguiendo el pincel y la consola pasa a parecer una ilustración.",
-        "imagen": "img/gb-wip-129.jpg",
-        "pie": "Con el mapa de normales pintado",
-        "enlace": "https://www.youtube.com/watch?v=s8N00rjil_4",
-        "textoEnlace": "Ver la técnica en YouTube"
-      }
-    ]
-  },
-  {
-    "titulo": "Jelly Fruits",
-    "anio": "2026",
-    "motor": "JavaScript + Claude Code",
-    "genero": "Puzle casual · Suelta y fusiona",
-    "estudio": "Proyecto personal",
-    "colorCaja": "#ff6fa0",
-    "colores": {
-      "principal": "#ff6fa0",
-      "secundario": "#5fc8b4"
-    },
-    "imagenDisco": "img/jf-cart.jpg",
-    "jugable": {
-      "url": "juegos/jelly-fruits/index.html",
-      "titulo": "Jugar aquí",
-      "proporcion": "711/1104",
-      "portada": "img/jf-ss-1.jpg",
-      "fondo": "img/jf-fondo.jpg"
-    },
-    "descripcion": "Jelly Fruits es una versión jugable que hice para reaprovechar los assets de un proyecto abandonado: un juego casual en el que fui el artista general de assets.\n\nEs un puzle de soltar y fusionar frutas de gelatina: dos iguales se fusionan en una más grande hasta llegar a la sandía, y encadenar fusiones sube el multiplicador de combo. Las frutas son blanditas, parpadean, se sorprenden con los golpes y hacen grititos.\n\nNo soy programador: el juego está programado con IA (Claude Code), a partir de mis assets y mis indicaciones.",
-    "papel": "",
-    "queHice": [],
-    "herramientas": [
-      "JavaScript",
-      "HTML5 Canvas",
-      "Claude Code"
-    ],
-    "galeria": [
-      {
-        "archivo": "img/jf-partida.webp",
-        "titulo": "Partida",
-        "enlace": ""
-      },
-      {
-        "archivo": "img/jf-concept-ui.jpg",
-        "titulo": "Concept art de la interfaz (proyecto original)",
-        "enlace": ""
-      },
-      {
-        "archivo": "img/jf-ss-1.jpg",
-        "titulo": "Menú principal",
-        "enlace": ""
-      },
-      {
-        "archivo": "img/jf-ss-2.jpg",
-        "titulo": "Combo x10",
-        "enlace": ""
-      },
-      {
-        "archivo": "img/jf-ss-3.jpg",
-        "titulo": "Sandía y combo x8",
-        "enlace": ""
-      },
-      {
-        "archivo": "img/jf-ss-4.jpg",
-        "titulo": "Bote casi lleno",
-        "enlace": ""
-      },
-      {
-        "archivo": "img/jf-ss-5.jpg",
-        "titulo": "Game over",
-        "enlace": ""
-      },
-      {
-        "archivo": "img/jf-evolucion.webp",
-        "titulo": "Cadena de evolución de las frutas",
-        "enlace": ""
-      }
-    ],
-    "enlaces": []
   }
 ]

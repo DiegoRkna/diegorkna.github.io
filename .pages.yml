@@ -399,6 +399,15 @@ content:
         type: string
         required: true
         description: El orden de la lista es el orden en que salen los juegos en la web.
+      - name: categoria
+        label: Tipo
+        type: select
+        description: Fila en la que sale el cartucho
+        options:
+          values:
+            - { name: 3d, label: Arte 3D }
+            - { name: 2d, label: Arte 2D }
+            - { name: ld, label: Level Design }
       - name: anio
         label: Año
         type: string
@@ -1280,6 +1289,15 @@ content:
         type: string
         required: true
         description: El orden de la lista es el orden en que salen los juegos en la web.
+      - name: categoria
+        label: Tipo
+        type: select
+        description: Fila en la que sale el cartucho
+        options:
+          values:
+            - { name: 3d, label: Arte 3D }
+            - { name: 2d, label: Arte 2D }
+            - { name: ld, label: Level Design }
       - name: anio
         label: Año
         type: string

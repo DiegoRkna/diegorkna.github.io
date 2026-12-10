@@ -1,6 +1,180 @@
 [
   {
+    "titulo": "Handpainted Consoles",
+    "categoria": "3d",
+    "anio": "2023",
+    "motor": "Blender",
+    "genero": "Series of hand-painted 3D consoles",
+    "estudio": "Personal project",
+    "colorCaja": "#8a9440",
+    "colores": {
+      "principal": "#c9cf8f",
+      "secundario": "#8a9440"
+    },
+    "imagenDisco": "img/gb-1.jpg",
+    "descripcion": "A series of classic consoles modelled in Blender with a hand-painted finish, inspired by the look of Teenage Mutant Ninja Turtles: Mutant Mayhem. The Game Boy is the first one; more consoles made with the same method are on the way.\n\nThe trick is in the normals: first I make a regular model with its base texture and, from that texture, I generate a normal map in Photoshop. Then I repaint it by hand with brushstrokes, using the same colours as the base normals, and finally I swap one texture for the other. The light breaks along the brushstrokes and the 3D model looks like a moving drawing.",
+    "papel": "3D modelling, texturing and rendering",
+    "queHice": [
+      "Console modelling in Blender",
+      "Normal map generated in Photoshop from the base texture",
+      "Repainting the normals by hand with brushstrokes",
+      "Hand-painted colour and roughness textures",
+      "Turntable render"
+    ],
+    "herramientas": [
+      "Blender"
+    ],
+    "galeria": [
+      {
+        "archivo": "img/as-gameboy.jpg",
+        "titulo": "Game Boy · Final render",
+        "enlace": "https://www.artstation.com/artwork/rJ5Xkm"
+      },
+      {
+        "archivo": "img/gb-tex-111.jpg",
+        "titulo": "Hand-painted colour texture",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/gb-tex-122.jpg",
+        "titulo": "Hand-painted normal map",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/gb-tex-123.jpg",
+        "titulo": "Painted normals of the buttons",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/gb-tex-121.jpg",
+        "titulo": "Hand-painted roughness",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/gb-tex-126.jpg",
+        "titulo": "Game Boy · Render",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/gb-tex-124.jpg",
+        "titulo": "Logos and printing",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/gb-tex-125.jpg",
+        "titulo": "Hand-painted screen frame",
+        "enlace": ""
+      }
+    ],
+    "enlaces": [],
+    "trailer": {
+      "archivo": "img/gb-turntable.mp4",
+      "titulo": "Game Boy · Turnaround"
+    },
+    "proceso": [
+      {
+        "titulo": "A regular model",
+        "texto": "First I model the console in Blender like any other model: shell, D-pad, buttons and slots, nothing special yet.",
+        "imagen": "img/gb-wip-127.jpg",
+        "pie": "The model in Blender"
+      },
+      {
+        "titulo": "The base texture and its normal map",
+        "texto": "I paint the base colour texture and, from that texture, I generate a normal map in Photoshop. The console already looks right, but the light is still that of a regular 3D model.",
+        "imagen": "img/gb-wip-128.jpg",
+        "pie": "With the base texture applied"
+      },
+      {
+        "titulo": "Brushstrokes in the normal colours",
+        "texto": "On top of that normal map I paint by hand with brushstrokes, picking the same colours it already has. Each colour is a direction, so the volume stays, but now it is made of strokes.",
+        "imagen": "img/gb-tex-122.jpg",
+        "pie": "Normals repainted with a brush"
+      },
+      {
+        "titulo": "Swapping one texture for the other",
+        "texto": "Finally I replace the generated normal map with the painted one. Light and shadows break along the brush and the console starts to look like an illustration.",
+        "imagen": "img/gb-wip-129.jpg",
+        "pie": "With the painted normal map",
+        "enlace": "https://www.youtube.com/watch?v=s8N00rjil_4",
+        "textoEnlace": "See the technique on YouTube"
+      }
+    ]
+  },
+  {
+    "titulo": "Jelly Fruits",
+    "categoria": "2d",
+    "anio": "2026",
+    "motor": "JavaScript + Claude Code",
+    "genero": "Casual puzzle · Drop and merge",
+    "estudio": "Personal project",
+    "colorCaja": "#ff6fa0",
+    "colores": {
+      "principal": "#ff6fa0",
+      "secundario": "#5fc8b4"
+    },
+    "imagenDisco": "img/jf-cart.jpg",
+    "jugable": {
+      "url": "juegos/jelly-fruits/index.html",
+      "titulo": "Play here",
+      "proporcion": "711/1104",
+      "portada": "img/jf-ss-1.jpg",
+      "fondo": "img/jf-fondo.jpg"
+    },
+    "descripcion": "Jelly Fruits is a playable game I made to reuse the assets from an abandoned project: a casual game where I was the main asset artist.\n\nIt's a drop-and-merge puzzle with jelly fruits: two identical fruits merge into a bigger one, all the way up to the watermelon, and chaining merges raises the combo multiplier. The fruits are squishy, they blink, get startled when they're hit and let out little squeals.\n\nI'm not a programmer: the game was coded with AI (Claude Code), based on my assets and my directions.",
+    "papel": "",
+    "queHice": [],
+    "herramientas": [
+      "JavaScript",
+      "HTML5 Canvas",
+      "Claude Code"
+    ],
+    "galeria": [
+      {
+        "archivo": "img/jf-partida.webp",
+        "titulo": "Gameplay",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/jf-concept-ui.jpg",
+        "titulo": "UI concept art (original project)",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/jf-ss-1.jpg",
+        "titulo": "Main menu",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/jf-ss-2.jpg",
+        "titulo": "Combo x10",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/jf-ss-3.jpg",
+        "titulo": "Watermelon and x8 combo",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/jf-ss-4.jpg",
+        "titulo": "Jar almost full",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/jf-ss-5.jpg",
+        "titulo": "Game over",
+        "enlace": ""
+      },
+      {
+        "archivo": "img/jf-evolucion.webp",
+        "titulo": "Fruit evolution chain",
+        "enlace": ""
+      }
+    ],
+    "enlaces": []
+  },
+  {
     "titulo": "Stanley Parable meets Portal",
+    "categoria": "ld",
     "anio": "2023",
     "motor": "Portal 2 · BEEMod",
     "genero": "Level design · Puzzles",
@@ -140,6 +314,7 @@
   },
   {
     "titulo": "Physics",
+    "categoria": "ld",
     "anio": "2022",
     "motor": "Unreal Engine",
     "genero": "Level design · Untitled Project, level 1",
@@ -227,6 +402,7 @@
   },
   {
     "titulo": "Collision",
+    "categoria": "ld",
     "anio": "2022",
     "motor": "Unreal Engine",
     "genero": "Level design · Untitled Project, level 2",
@@ -330,6 +506,7 @@
   },
   {
     "titulo": "Visibility",
+    "categoria": "ld",
     "anio": "2022",
     "motor": "Unreal Engine",
     "genero": "Level design · Untitled Project, level 3",
@@ -422,6 +599,7 @@
   },
   {
     "titulo": "Animation",
+    "categoria": "ld",
     "anio": "2022",
     "motor": "Unreal Engine",
     "genero": "Level design · Untitled Project, level 4",
@@ -506,176 +684,5 @@
         "url": "https://ramon-matas.itch.io/untitled-project"
       }
     ]
-  },
-  {
-    "titulo": "Handpainted Consoles",
-    "anio": "2023",
-    "motor": "Blender",
-    "genero": "Series of hand-painted 3D consoles",
-    "estudio": "Personal project",
-    "colorCaja": "#8a9440",
-    "colores": {
-      "principal": "#c9cf8f",
-      "secundario": "#8a9440"
-    },
-    "imagenDisco": "img/gb-1.jpg",
-    "descripcion": "A series of classic consoles modelled in Blender with a hand-painted finish, inspired by the look of Teenage Mutant Ninja Turtles: Mutant Mayhem. The Game Boy is the first one; more consoles made with the same method are on the way.\n\nThe trick is in the normals: first I make a regular model with its base texture and, from that texture, I generate a normal map in Photoshop. Then I repaint it by hand with brushstrokes, using the same colours as the base normals, and finally I swap one texture for the other. The light breaks along the brushstrokes and the 3D model looks like a moving drawing.",
-    "papel": "3D modelling, texturing and rendering",
-    "queHice": [
-      "Console modelling in Blender",
-      "Normal map generated in Photoshop from the base texture",
-      "Repainting the normals by hand with brushstrokes",
-      "Hand-painted colour and roughness textures",
-      "Turntable render"
-    ],
-    "herramientas": [
-      "Blender"
-    ],
-    "galeria": [
-      {
-        "archivo": "img/as-gameboy.jpg",
-        "titulo": "Game Boy · Final render",
-        "enlace": "https://www.artstation.com/artwork/rJ5Xkm"
-      },
-      {
-        "archivo": "img/gb-tex-111.jpg",
-        "titulo": "Hand-painted colour texture",
-        "enlace": ""
-      },
-      {
-        "archivo": "img/gb-tex-122.jpg",
-        "titulo": "Hand-painted normal map",
-        "enlace": ""
-      },
-      {
-        "archivo": "img/gb-tex-123.jpg",
-        "titulo": "Painted normals of the buttons",
-        "enlace": ""
-      },
-      {
-        "archivo": "img/gb-tex-121.jpg",
-        "titulo": "Hand-painted roughness",
-        "enlace": ""
-      },
-      {
-        "archivo": "img/gb-tex-126.jpg",
-        "titulo": "Game Boy · Render",
-        "enlace": ""
-      },
-      {
-        "archivo": "img/gb-tex-124.jpg",
-        "titulo": "Logos and printing",
-        "enlace": ""
-      },
-      {
-        "archivo": "img/gb-tex-125.jpg",
-        "titulo": "Hand-painted screen frame",
-        "enlace": ""
-      }
-    ],
-    "enlaces": [],
-    "trailer": {
-      "archivo": "img/gb-turntable.mp4",
-      "titulo": "Game Boy · Turnaround"
-    },
-    "proceso": [
-      {
-        "titulo": "A regular model",
-        "texto": "First I model the console in Blender like any other model: shell, D-pad, buttons and slots, nothing special yet.",
-        "imagen": "img/gb-wip-127.jpg",
-        "pie": "The model in Blender"
-      },
-      {
-        "titulo": "The base texture and its normal map",
-        "texto": "I paint the base colour texture and, from that texture, I generate a normal map in Photoshop. The console already looks right, but the light is still that of a regular 3D model.",
-        "imagen": "img/gb-wip-128.jpg",
-        "pie": "With the base texture applied"
-      },
-      {
-        "titulo": "Brushstrokes in the normal colours",
-        "texto": "On top of that normal map I paint by hand with brushstrokes, picking the same colours it already has. Each colour is a direction, so the volume stays, but now it is made of strokes.",
-        "imagen": "img/gb-tex-122.jpg",
-        "pie": "Normals repainted with a brush"
-      },
-      {
-        "titulo": "Swapping one texture for the other",
-        "texto": "Finally I replace the generated normal map with the painted one. Light and shadows break along the brush and the console starts to look like an illustration.",
-        "imagen": "img/gb-wip-129.jpg",
-        "pie": "With the painted normal map",
-        "enlace": "https://www.youtube.com/watch?v=s8N00rjil_4",
-        "textoEnlace": "See the technique on YouTube"
-      }
-    ]
-  },
-  {
-    "titulo": "Jelly Fruits",
-    "anio": "2026",
-    "motor": "JavaScript + Claude Code",
-    "genero": "Casual puzzle · Drop and merge",
-    "estudio": "Personal project",
-    "colorCaja": "#ff6fa0",
-    "colores": {
-      "principal": "#ff6fa0",
-      "secundario": "#5fc8b4"
-    },
-    "imagenDisco": "img/jf-cart.jpg",
-    "jugable": {
-      "url": "juegos/jelly-fruits/index.html",
-      "titulo": "Play here",
-      "proporcion": "711/1104",
-      "portada": "img/jf-ss-1.jpg",
-      "fondo": "img/jf-fondo.jpg"
-    },
-    "descripcion": "Jelly Fruits is a playable game I made to reuse the assets from an abandoned project: a casual game where I was the main asset artist.\n\nIt's a drop-and-merge puzzle with jelly fruits: two identical fruits merge into a bigger one, all the way up to the watermelon, and chaining merges raises the combo multiplier. The fruits are squishy, they blink, get startled when they're hit and let out little squeals.\n\nI'm not a programmer: the game was coded with AI (Claude Code), based on my assets and my directions.",
-    "papel": "",
-    "queHice": [],
-    "herramientas": [
-      "JavaScript",
-      "HTML5 Canvas",
-      "Claude Code"
-    ],
-    "galeria": [
-      {
-        "archivo": "img/jf-partida.webp",
-        "titulo": "Gameplay",
-        "enlace": ""
-      },
-      {
-        "archivo": "img/jf-concept-ui.jpg",
-        "titulo": "UI concept art (original project)",
-        "enlace": ""
-      },
-      {
-        "archivo": "img/jf-ss-1.jpg",
-        "titulo": "Main menu",
-        "enlace": ""
-      },
-      {
-        "archivo": "img/jf-ss-2.jpg",
-        "titulo": "Combo x10",
-        "enlace": ""
-      },
-      {
-        "archivo": "img/jf-ss-3.jpg",
-        "titulo": "Watermelon and x8 combo",
-        "enlace": ""
-      },
-      {
-        "archivo": "img/jf-ss-4.jpg",
-        "titulo": "Jar almost full",
-        "enlace": ""
-      },
-      {
-        "archivo": "img/jf-ss-5.jpg",
-        "titulo": "Game over",
-        "enlace": ""
-      },
-      {
-        "archivo": "img/jf-evolucion.webp",
-        "titulo": "Fruit evolution chain",
-        "enlace": ""
-      }
-    ],
-    "enlaces": []
   }
 ]
