@@ -690,6 +690,8 @@ html.poster .lid-front.case.cs-light .cs-top{color:#1d1e22}
 .g-ban::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(rgba(255,255,255,.22) 1.2px,transparent 1.6px) var(--gx,0) var(--gy,0)/var(--gs,14px) var(--gs,14px);
   -webkit-mask:linear-gradient(100deg,transparent 40%,#000 85%);mask:linear-gradient(100deg,transparent 40%,#000 85%)}
 .g-ban.light{color:#1d1e22}
+.g-model > * + *{margin-top:14px}
+.g-model .g-mk{display:inline-block;font:700 11px/1 var(--f-mono,monospace);letter-spacing:.12em;text-transform:uppercase;padding:6px 9px;border-radius:6px;background:var(--cc);color:#fff}
 .g-ban:not(:has(> .g-meta)){padding-bottom:clamp(20px,3vw,30px)}   /* sin la franja de estudio/género el recuadro se quedaba sin aire abajo */
 .g-ban.light::before{background-image:radial-gradient(rgba(0,0,0,.16) 1.2px,transparent 1.6px)}
 .g-str{position:absolute;right:clamp(20px,3vw,34px);top:clamp(20px,3vw,30px);width:112px;height:18px;background:currentColor;opacity:.85;
@@ -1003,6 +1005,10 @@ function fromGame(g){
     clip: tr.archivo ? {src: P(tr.archivo), poster: tr.miniatura ? P(tr.miniatura) : '', label: esc(tr.titulo || 'Turnaround')} : null,
     video: vid ? {id: vid, label: esc(tr.titulo || T('Tráiler','Trailer')), thumb: tr.miniatura ? P(tr.miniatura) : `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`} : null,
     blurb: esc(g.descripcion), role: esc(g.papel), did: strs(g.queHice), tools: strs(g.herramientas), team: (g.equipo && (g.equipo.estudio || list(g.equipo.integrantes).length)) ? {name: esc(g.equipo.estudio), people: (strs(g.equipo.integrantes) || [])} : null,
+    models: (m => m.length ? m : null)(list(g.modelos).filter(x => x.titulo).map(x => ({t: esc(x.titulo), method: esc(x.metodo), txt: esc(x.texto), tools: strs(x.herramientas),
+      clip: x.video ? {src: P(x.video), poster: x.miniatura ? P(x.miniatura) : ''} : null,
+      gal: list(x.galeria).filter(y => y.archivo).map(y => [P(y.archivo), esc(y.titulo), esc(y.enlace)]),
+      url: esc(x.enlace), lbl: esc(x.textoEnlace || T('Ver en ArtStation', 'View on ArtStation'))}))),
     process: pr.length ? pr : null, research: iv, sprites: sp.length ? sp : null,
     gallery: gal.length ? gal : null, awards: aw.length ? aw : null, scores: sc.length ? sc : null, links: ln
   };
@@ -1681,7 +1687,7 @@ function render(i){
     let sn=0;
     const H=(t)=>`<h4 class="g-h"><span>${t}</span><i></i><em>// ${n2(++sn)}</em></h4>`;
     // proyectos: sin «Mi rol» (son trabajos propios); los que no tienen proceso (modelos y similares) solo llevan el título y las capturas
-    const PJ=it.kind==='project', simple=PJ&&!it.process&&!it.play;   // un proyecto jugable lleva su descripción completa
+    const PJ=it.kind==='project', simple=PJ&&!it.process&&!it.play&&!it.models;   // un proyecto jugable lleva su descripción completa
     const meta=PJ?[]:[[T('Estudio','Studio'),it.studio],['Publisher',it.publisher],[T('Plataformas','Platforms'),it.platforms],[T('Género','Genre'),it.genre]].filter(([,v])=>v);
     const kick=simple?'':[it.year,it.engine].filter(Boolean).join(' // ');
     panel.innerHTML = bar + `<article class="g-sheet" style="--cc:${it.cc||it.b}">
@@ -1717,7 +1723,15 @@ function render(i){
           if(!g.items.some(x=>x.row)) return grid(g.items);
           const rows=[]; g.items.forEach(x=>{const r=rows.find(r=>r.n===x.row); r?r.l.push(x):rows.push({n:x.row,l:[x]});});
           return `<div class="g-spr-rows">${rows.map(r=>`<div class="g-spr-row">${r.n&&rows.length>1?`<span class="g-spr-rn">${r.n}</span>`:''}${grid(r.l)}</div>`).join('')}</div>`;})()}</div>`).join('')}</div></section>`:'');
-        return it.sprites ? S()+G()+Pr()+R() : Pr()+R()+G(); })()}
+        // varios modelos en un mismo cartucho: cada uno con su vídeo, método, texto, herramientas, imágenes y enlace
+        const Mo=()=>it.models?it.models.map(m=>`<section class="g-block g-model">${H(m.t)}
+          ${m.method?`<span class="g-mk">${m.method}</span>`:''}
+          ${m.clip?`<video class="g-clip" src="${m.clip.src}"${m.clip.poster?` poster="${m.clip.poster}"`:''} autoplay muted loop playsinline preload="metadata" aria-label="${m.t}"></video>`:''}
+          ${m.txt?m.txt.split(/\n\s*\n/).map(p=>`<p class="g-lead">${p}</p>`).join(''):''}
+          ${m.tools?`<div class="sec"><span class="lbl">${T('Herramientas','Tools')}</span>${chips(m.tools)}</div>`:''}
+          ${m.gal.length?gallery(m.gal):''}
+          ${m.url?`<div class="actions"><a class="btn g-step-a" href="${m.url}" target="_blank" rel="noopener">${m.lbl} ↗</a></div>`:''}</section>`).join(''):'';
+        return it.sprites ? S()+G()+Pr()+R() : Pr()+Mo()+R()+G(); })()}
       ${it.awards||it.scores?`<section class="g-block">${H(T('Premios y críticas','Awards and reviews'))}${reception(it)}</section>`:''}
       ${rest.length?`<section class="g-block">${H(T('Enlaces','Links'))}${linksHTML(rest,false)}</section>`:''}
     </article>`;

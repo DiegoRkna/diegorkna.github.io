@@ -651,6 +651,60 @@ content:
             label: Archivo PDF
             type: file
             options: { media: documentos, categories: [document] }
+      - name: modelos
+        label: Modelos (varios trabajos en un mismo cartucho)
+        description: Cada modelo sale con su vídeo, texto, herramientas, imágenes y enlace.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{titulo}"
+        fields:
+          - name: titulo
+            label: Título
+            type: string
+          - name: metodo
+            label: Método (etiqueta corta)
+            type: string
+          - name: video
+            label: Vídeo (mp4)
+            type: file
+            options: { media: imagenes, categories: [video] }
+          - name: miniatura
+            label: Miniatura del vídeo
+            type: image
+            options: { media: imagenes }
+          - name: texto
+            label: Texto
+            type: text
+          - name: herramientas
+            label: Herramientas
+            type: string
+            list: true
+          - name: galeria
+            label: Imágenes
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{titulo}"
+            fields:
+              - name: archivo
+                label: Imagen
+                type: file
+                options: { media: imagenes, categories: [image, video] }
+              - name: titulo
+                label: Título
+                type: string
+              - name: enlace
+                label: Enlace (opcional)
+                type: string
+          - name: enlace
+            label: Enlace (ArtStation)
+            type: string
+          - name: textoEnlace
+            label: Texto del enlace
+            type: string
       - name: galeria
         label: Arte del proyecto (galería)
         type: object
@@ -1541,6 +1595,60 @@ content:
             label: Archivo PDF
             type: file
             options: { media: documentos, categories: [document] }
+      - name: modelos
+        label: Modelos (varios trabajos en un mismo cartucho)
+        description: Cada modelo sale con su vídeo, texto, herramientas, imágenes y enlace.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{titulo}"
+        fields:
+          - name: titulo
+            label: Título
+            type: string
+          - name: metodo
+            label: Método (etiqueta corta)
+            type: string
+          - name: video
+            label: Vídeo (mp4)
+            type: file
+            options: { media: imagenes, categories: [video] }
+          - name: miniatura
+            label: Miniatura del vídeo
+            type: image
+            options: { media: imagenes }
+          - name: texto
+            label: Texto
+            type: text
+          - name: herramientas
+            label: Herramientas
+            type: string
+            list: true
+          - name: galeria
+            label: Imágenes
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{titulo}"
+            fields:
+              - name: archivo
+                label: Imagen
+                type: file
+                options: { media: imagenes, categories: [image, video] }
+              - name: titulo
+                label: Título
+                type: string
+              - name: enlace
+                label: Enlace (opcional)
+                type: string
+          - name: enlace
+            label: Enlace (ArtStation)
+            type: string
+          - name: textoEnlace
+            label: Texto del enlace
+            type: string
       - name: galeria
         label: Arte del proyecto (galería)
         type: object

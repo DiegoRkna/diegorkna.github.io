@@ -101,6 +101,169 @@
     ]
   },
   {
+    "titulo": "Props y personaje 3D",
+    "categoria": "3d",
+    "anio": "2024",
+    "motor": "3ds Max · ZBrush · Substance · Marmoset",
+    "genero": "Tres modelos game ready · Tres métodos de modelado",
+    "estudio": "Proyecto de universidad",
+    "colorCaja": "#6c4fa3",
+    "colores": {
+      "principal": "#c9a2f0",
+      "secundario": "#6c4fa3"
+    },
+    "imagenDisco": "img/u3d-cart.jpg",
+    "descripcion": "Tres trabajos de 3D de la universidad: un cofre, un troll y una pistola sci-fi. Cada uno sigue un proceso de modelado distinto, de un prop con low poly y high poly a un personaje esculpido y un arma hard surface.\n\nLos tres están modelados en 3ds Max, texturizados en Substance Painter y renderizados en Marmoset Toolbag.",
+    "papel": "Modelado 3D, texturizado y render",
+    "queHice": [
+      "Modelado low poly y high poly en 3ds Max",
+      "Esculpido orgánico en ZBrush",
+      "Retopología y bakeado de texturas",
+      "Texturizado en Substance Painter",
+      "Render en Marmoset Toolbag"
+    ],
+    "herramientas": [
+      "3ds Max",
+      "ZBrush",
+      "Substance 3D Painter",
+      "Marmoset Toolbag"
+    ],
+    "modelos": [
+      {
+        "titulo": "Cofre del tesoro",
+        "metodo": "Low poly + high poly · Esculpido",
+        "video": "img/u3d-cofre.mp4",
+        "miniatura": "img/u3d-cofre-poster.jpg",
+        "texto": "Un prop estilizado con dos procesos en uno. El cofre está modelado en low poly y en high poly, y las texturas del high poly se bakean sobre el low poly.\n\nLa calavera es modelado orgánico: se esculpió en ZBrush, después se hizo la retopología y se bakearon sus texturas sobre el modelo low poly.",
+        "herramientas": [
+          "3ds Max",
+          "ZBrush",
+          "Substance 3D Painter",
+          "Marmoset Toolbag"
+        ],
+        "galeria": [
+          {
+            "archivo": "img/u3d-cofre-1.jpg",
+            "titulo": "Render 1",
+            "enlace": ""
+          },
+          {
+            "archivo": "img/u3d-cofre-2.jpg",
+            "titulo": "Render 2",
+            "enlace": ""
+          },
+          {
+            "archivo": "img/u3d-cofre-3.jpg",
+            "titulo": "Modelo low poly",
+            "enlace": ""
+          },
+          {
+            "archivo": "img/u3d-cofre-4.jpg",
+            "titulo": "Low poly y high poly",
+            "enlace": ""
+          },
+          {
+            "archivo": "img/u3d-cofre-5.jpg",
+            "titulo": "Turnaround",
+            "enlace": ""
+          }
+        ],
+        "enlace": "https://www.artstation.com/artwork/lDQb6G",
+        "textoEnlace": "Ver en ArtStation (Marmoset Viewer)"
+      },
+      {
+        "titulo": "Troll",
+        "metodo": "Modelado orgánico",
+        "video": "img/u3d-troll.mp4",
+        "miniatura": "img/u3d-troll-poster.jpg",
+        "texto": "Un personaje de modelado orgánico. El troll se esculpió en ZBrush, la retopología se hizo en 3ds Max y las texturas del esculpido se bakearon sobre el modelo low poly.\n\nDespués se texturizó en Substance Painter, que en un modelo orgánico pide trabajar la piel, los volúmenes y los detalles de forma distinta a un prop.",
+        "herramientas": [
+          "ZBrush",
+          "3ds Max",
+          "Substance 3D Painter",
+          "Marmoset Toolbag"
+        ],
+        "galeria": [
+          {
+            "archivo": "img/u3d-troll-1.jpg",
+            "titulo": "Render 1",
+            "enlace": ""
+          },
+          {
+            "archivo": "img/u3d-troll-2.jpg",
+            "titulo": "Render 2",
+            "enlace": ""
+          },
+          {
+            "archivo": "img/u3d-troll-3.jpg",
+            "titulo": "Modelo low poly",
+            "enlace": ""
+          },
+          {
+            "archivo": "img/u3d-troll-4.jpg",
+            "titulo": "Low poly y high poly",
+            "enlace": ""
+          },
+          {
+            "archivo": "img/u3d-troll-5.jpg",
+            "titulo": "Turnaround del esculpido",
+            "enlace": ""
+          }
+        ],
+        "enlace": "https://www.artstation.com/artwork/WBoowE",
+        "textoEnlace": "Ver en ArtStation (Marmoset Viewer)"
+      },
+      {
+        "titulo": "Pistola sci-fi",
+        "metodo": "Hard surface",
+        "video": "img/u3d-pistola.mp4",
+        "miniatura": "img/u3d-pistola-poster.jpg",
+        "texto": "Un arma con metodología hard surface. La pistola está modelada en low poly y en high poly en 3ds Max, y las texturas del high poly se bakean sobre el low poly.\n\nLas piezas se separan en la vista en explosión para que se vea cómo está construida.",
+        "herramientas": [
+          "3ds Max",
+          "Substance 3D Painter",
+          "Marmoset Toolbag"
+        ],
+        "galeria": [
+          {
+            "archivo": "img/u3d-pistola-1.jpg",
+            "titulo": "Render 1",
+            "enlace": ""
+          },
+          {
+            "archivo": "img/u3d-pistola-2.jpg",
+            "titulo": "Render 2",
+            "enlace": ""
+          },
+          {
+            "archivo": "img/u3d-pistola-3.jpg",
+            "titulo": "Modelo low poly",
+            "enlace": ""
+          },
+          {
+            "archivo": "img/u3d-pistola-4.jpg",
+            "titulo": "Low poly en explosión",
+            "enlace": ""
+          },
+          {
+            "archivo": "img/u3d-pistola-5.jpg",
+            "titulo": "High poly y low poly",
+            "enlace": ""
+          },
+          {
+            "archivo": "img/u3d-pistola-6.jpg",
+            "titulo": "Turnaround",
+            "enlace": ""
+          }
+        ],
+        "enlace": "https://www.artstation.com/artwork/w0GQK6",
+        "textoEnlace": "Ver en ArtStation (Marmoset Viewer)"
+      }
+    ],
+    "galeria": [],
+    "enlaces": []
+  },
+  {
     "titulo": "Stanley Parable meets Portal",
     "categoria": "ld",
     "anio": "2023",
