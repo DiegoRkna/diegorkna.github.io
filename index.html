@@ -140,10 +140,10 @@ a.ico{text-decoration:none;color:inherit}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:clamp(14px,2vw,24px)}
 /* juegos: una sola fila; si no caben todos se desplaza en horizontal con flechas */
 .g-scroll{position:relative}
-.grid.game-row{--gg:clamp(14px,2vw,24px);gap:var(--gg);grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:max(140px,calc((100% - 6 * var(--gg)) / 7));
-  overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;padding:24px 16px 28px;margin:-24px -16px -28px;scroll-padding-inline:16px}
+.grid.game-row{--gg:clamp(14px,2vw,24px);gap:var(--gg);grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:max(140px,calc((100% - 4 * var(--gg)) / 5));
+  overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:24px 16px 28px;margin:-24px -16px -28px;scroll-padding-inline:16px}
 .grid.game-row::-webkit-scrollbar{display:none}
-.grid.game-row > .tile{scroll-snap-align:start}
+.grid.game-row > .tile,.grid.game-row > .g-ghost{scroll-snap-align:start}
 .g-arr{position:absolute;top:calc(50% - 30px);z-index:4;width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:50%;cursor:pointer;
   background:var(--white,#fff);color:var(--ink,#1d1e22);box-shadow:0 0 0 2px var(--ink,#1d1e22),0 8px 18px -8px rgba(0,0,0,.45);transition:transform .15s,opacity .2s}
 .g-arr[hidden]{display:none}
@@ -1179,13 +1179,22 @@ ITEMS.forEach((it,i)=>{
   b.innerHTML=`<span class="frame case${light?' cs-light':''}" style="${vars(it)};--cc:${cc}">${it.caseInner}</span><span class="caption">${it.title}</span>`;
   document.getElementById('grid-'+it.kind).appendChild(b); tiles[i]=b;
 });
-/* flechas de la fila de juegos: solo salen cuando hay más juegos a ese lado */
+/* flechas de la fila de juegos: pasan de página en página (5 juegos por página en escritorio);
+   la última página se completa con huecos vacíos para que no repita juegos de la anterior */
 {
   const row = document.getElementById('grid-game'), box = row.parentElement, prev = box.querySelector('.prev'), next = box.querySelector('.next');
+  const geo = () => { const t = row.querySelector('.tile'), gap = parseFloat(getComputedStyle(row).columnGap) || 0, step = t ? t.getBoundingClientRect().width + gap : 1;
+    return {step, per: Math.max(1, Math.round((row.clientWidth - 32 + gap) / step))}; };
+  const fill = () => {
+    row.querySelectorAll('.g-ghost').forEach(g => g.remove());
+    const {per} = geo(), n = row.querySelectorAll('.tile').length;
+    if (per >= 3 && n > per) for (let k = (per - n % per) % per; k > 0; k--) { const g = document.createElement('div'); g.className = 'g-ghost'; g.setAttribute('aria-hidden', 'true'); row.appendChild(g); }
+  };
   const upd = () => { const max = row.scrollWidth - row.clientWidth; prev.hidden = row.scrollLeft < 4; next.hidden = row.scrollLeft > max - 4 || max < 4; };
-  const go = d => row.scrollBy({left: d * row.clientWidth * .8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  const go = d => { const {step, per} = geo(); row.scrollBy({left: d * step * per, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); };
   prev.addEventListener('click', () => go(-1)); next.addEventListener('click', () => go(1));
-  row.addEventListener('scroll', upd, {passive: true}); addEventListener('resize', upd); addEventListener('load', upd); upd();
+  row.addEventListener('scroll', upd, {passive: true});
+  addEventListener('resize', () => { fill(); upd(); }); addEventListener('load', () => { fill(); upd(); }); fill(); upd();
 }
 const order = Object.keys(tiles).map(Number);
 /* logo del cartucho («PROJECT ▢▢ RK») centrado en la pegatina: se mide cuando las fuentes ya están */
