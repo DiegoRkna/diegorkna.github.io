@@ -2011,31 +2011,32 @@ function runIntro(){
     if (bl.length) {
       svg = mk('svg', {class: 'wf', width: root.scrollWidth, height: root.scrollHeight}); svg.style.setProperty('--wf', accent);
       bl.forEach((b, i) => {
-        const t0 = i * STEP, {r} = b, x = r.left + sx, y = r.top + sy, w = r.width, h = r.height;
+        /* la malla sigue la silueta de la pieza: caja del juego, cartucho o cinta (el marco, sin el pie de texto) */
         const fr = b.el.matches('.tile') ? (b.el.querySelector('.frame') || b.el) : b.el;
-        const rad = Math.min(parseFloat(getComputedStyle(fr).borderTopLeftRadius) || 0, w / 2, h / 2);
+        const t0 = i * STEP, r = fr.getBoundingClientRect(), x = r.left + sx, y = r.top + sy, w = r.width, h = r.height;
+        const rad = Math.min(parseFloat(getComputedStyle(fr.querySelector('.vhs') || fr).borderTopLeftRadius) || 0, w / 2, h / 2);
+        const k = rad * .4477;
+        let shape = `M${x + rad} ${y}H${x + w - rad}C${x + w - k} ${y} ${x + w} ${y + k} ${x + w} ${y + rad}V${y + h - rad}C${x + w} ${y + h - k} ${x + w - k} ${y + h} ${x + w - rad} ${y + h}H${x + rad}C${x + k} ${y + h} ${x} ${y + h - k} ${x} ${y + h - rad}V${y + rad}C${x} ${y + k} ${x + k} ${y} ${x + rad} ${y}Z`, tf = null;
+        const ds = fr.querySelector(':scope > svg.dsc');   // cartucho: se usa su propio contorno
+        if (ds) { const vb = ds.viewBox.baseVal, sc = Math.min(w / vb.width, h / vb.height);
+          shape = ds.querySelector('path').getAttribute('d'); tf = `translate(${x + (w - vb.width * sc) / 2} ${y + (h - vb.height * sc) / 2}) scale(${sc})`; }
         const g = mk('g', {class: 'el'}); g.style.setProperty('--d', ms(t0 + SHOW + 60));
-        const cid = 'wfc' + Math.random().toString(36).slice(2), cp = mk('clipPath', {id: cid}); cp.append(mk('rect', {x, y, width: w, height: h, rx: rad})); g.append(cp);
+        const cid = 'wfc' + Math.random().toString(36).slice(2), cp = mk('clipPath', {id: cid}), cpp = mk('path', {d: shape});
+        if (tf) cpp.setAttribute('transform', tf); cp.append(cpp); g.append(cp);
         const mesh = mk('g', {'clip-path': `url(#${cid})`}); g.append(mesh);
-        /* wireframe de cuadrados (quads) sobre una superficie algo abombada: las líneas se curvan y se juntan hacia los bordes */
-        const cols = Math.max(3, Math.round(w / 34)), rows = Math.max(3, Math.round(h / 34));
-        const ease = t => (1 - Math.cos(t * Math.PI)) / 2, bow = t => Math.sin(t * Math.PI);
-        const P = (u, v) => { const eu = (u + ease(u)) / 2, ev = (v + ease(v)) / 2;
-          return [x + w * (eu + .3 * (eu - .5) * bow(eu) * (bow(v) - .55)), y + h * (ev + .3 * (ev - .5) * bow(ev) * (bow(u) - .55))]; };   // los bordes no se mueven
-        const f2 = p => p[0].toFixed(1) + ' ' + p[1].toFixed(1), SEG = 6;
-        const curve = (fn) => { let d = ''; for (let s = 0; s <= SEG; s++) d += (s ? 'L' : 'M') + f2(fn(s / SEG)); return d; };
+        /* wireframe de cuadrados rectos */
+        const cols = Math.max(3, Math.round(w / 30)), rows = Math.max(3, Math.round(h / 30));
+        const X = c => x + w * c / cols, Y = q => y + h * q / rows;
         for (let q = 0; q < rows; q++) for (let c = 0; c < cols; c++) {
-          const u0 = c / cols, u1 = (c + 1) / cols, v0 = q / rows, v1 = (q + 1) / rows;
-          const pg = mk('polygon', {points: [P(u0, v0), P(u1, v0), P(u1, v1), P(u0, v1)].map(p => p.map(n => n.toFixed(1)).join(',')).join(' ')});
+          const pg = mk('polygon', {points: [[X(c), Y(q)], [X(c + 1), Y(q)], [X(c + 1), Y(q + 1)], [X(c), Y(q + 1)]].map(p => p.join(',')).join(' ')});
           pg.style.setProperty('--d', ms(t0 + FILL - 220 + Math.random() * 220));
           pg.style.setProperty('--a', (.32 + (((c * 3 + q * 5) % 7) / 6) * .3).toFixed(2));   // sombreado plano: cada cara con su tono
           mesh.append(pg);
         }
         const line = (d, cls, del, t) => { const pth = mk('path', {d, class: cls, pathLength: 1}); pth.style.setProperty('--d', ms(del)); if (t) pth.style.setProperty('--t', ms(t)); return pth; };
-        for (let c = 1; c < cols; c++) mesh.append(line(curve(v => P(c / cols, v)), 'm', t0 + 110 + c * 18, 420));
-        for (let q = 1; q < rows; q++) mesh.append(line(curve(u => P(u, q / rows)), 'm', t0 + 150 + q * 18, 420));
-        const k = rad * .4477;
-        g.append(line(`M${x + rad} ${y}H${x + w - rad}C${x + w - k} ${y} ${x + w} ${y + k} ${x + w} ${y + rad}V${y + h - rad}C${x + w} ${y + h - k} ${x + w - k} ${y + h} ${x + w - rad} ${y + h}H${x + rad}C${x + k} ${y + h} ${x} ${y + h - k} ${x} ${y + h - rad}V${y + rad}C${x} ${y + k} ${x + k} ${y} ${x + rad} ${y}Z`, 'o', t0, 460));
+        for (let c = 1; c < cols; c++) mesh.append(line(`M${X(c)} ${y}V${y + h}`, 'm', t0 + 110 + c * 18, 420));
+        for (let q = 1; q < rows; q++) mesh.append(line(`M${x} ${Y(q)}H${x + w}`, 'm', t0 + 150 + q * 18, 420));
+        const ol = line(shape, 'o', t0, 460); if (tf) ol.setAttribute('transform', tf); g.append(ol);
         [[x, y], [x + w, y], [x + w, y + h], [x, y + h]].forEach(([vx, vy], j) => {
           const v = mk('rect', {class: 'v', x: vx - 3, y: vy - 3, width: 6, height: 6}); v.style.setProperty('--d', ms(t0 + j * 90)); g.append(v);
         });
