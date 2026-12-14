@@ -531,7 +531,7 @@ html.poster .lid-back::before,html.poster .lid-back::after{background:#3a3d44;bo
 .wf{position:absolute;left:0;top:0;pointer-events:none;z-index:50;overflow:visible}
 .wf path{fill:none;stroke:var(--wf);stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;animation:wf-draw var(--t,.45s) var(--d,0s) cubic-bezier(.5,0,.2,1) forwards}
 .wf .o{stroke-width:2}
-.wf .m{stroke-width:1;opacity:.55}
+.wf .m{stroke-width:1.1;opacity:.75}
 .wf polygon{fill:var(--wf);stroke:none;opacity:0;animation:wf-face .18s var(--d,0s) ease-out forwards}
 .wf rect.v{fill:var(--wf);opacity:0;animation:wf-face .15s var(--d,0s) forwards;--a:1}
 .wf g.el{animation:wf-out .35s var(--d) ease forwards}
@@ -1963,7 +1963,10 @@ function runIntro(){
   const mk = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
   const ms = v => (v / 1000).toFixed(3) + 's';
   const STEP = 55, FILL = 640, SHOW = 860;
-  const units = [...wrap.querySelectorAll('.top, .tile, .now, .group-label, .hints')].filter(el => el.getClientRects().length);
+  /* en la fila de juegos solo cuentan los que se ven: los de la página siguiente aparecen ya hechos, sin animación */
+  const offRow = el => { const row = el.closest('.game-row'); if (!row) return false;
+    const a = row.getBoundingClientRect(), r = el.getBoundingClientRect(); return r.right <= a.left + 2 || r.left >= a.right - 2; };
+  const units = [...wrap.querySelectorAll('.top, .tile, .now, .group-label, .hints')].filter(el => el.getClientRects().length && !offRow(el));
   /* textos: lo que falta por escribir se queda en su sitio pero invisible (así no se mueve nada) */
   const texts = new Map(units.map(u => [u, []]));
   const walker = document.createTreeWalker(wrap, NodeFilter.SHOW_TEXT, {acceptNode: n => {
@@ -2014,25 +2017,23 @@ function runIntro(){
         const g = mk('g', {class: 'el'}); g.style.setProperty('--d', ms(t0 + SHOW + 60));
         const cid = 'wfc' + Math.random().toString(36).slice(2), cp = mk('clipPath', {id: cid}); cp.append(mk('rect', {x, y, width: w, height: h, rx: rad})); g.append(cp);
         const mesh = mk('g', {'clip-path': `url(#${cid})`}); g.append(mesh);
-        const cols = Math.max(2, Math.round(w / 64)), rows = Math.max(2, Math.round(h / 64));
-        const X = c => x + w * c / cols, Y = q => y + h * q / rows;
-        const faces = [];
+        /* wireframe de cuadrados (quads) sobre una superficie algo abombada: las líneas se curvan y se juntan hacia los bordes */
+        const cols = Math.max(3, Math.round(w / 34)), rows = Math.max(3, Math.round(h / 34));
+        const ease = t => (1 - Math.cos(t * Math.PI)) / 2, bow = t => Math.sin(t * Math.PI);
+        const P = (u, v) => { const eu = (u + ease(u)) / 2, ev = (v + ease(v)) / 2;
+          return [x + w * (eu + .3 * (eu - .5) * bow(eu) * (bow(v) - .55)), y + h * (ev + .3 * (ev - .5) * bow(ev) * (bow(u) - .55))]; };   // los bordes no se mueven
+        const f2 = p => p[0].toFixed(1) + ' ' + p[1].toFixed(1), SEG = 6;
+        const curve = (fn) => { let d = ''; for (let s = 0; s <= SEG; s++) d += (s ? 'L' : 'M') + f2(fn(s / SEG)); return d; };
         for (let q = 0; q < rows; q++) for (let c = 0; c < cols; c++) {
-          const A = [X(c), Y(q)], B = [X(c + 1), Y(q)], C = [X(c + 1), Y(q + 1)], D = [X(c), Y(q + 1)];
-          if ((c + q) % 2) faces.push([A, B, C], [A, C, D]); else faces.push([A, B, D], [B, C, D]);
-        }
-        faces.forEach((f, k) => {
-          const pg = mk('polygon', {points: f.map(p => p.join(',')).join(' ')});
+          const u0 = c / cols, u1 = (c + 1) / cols, v0 = q / rows, v1 = (q + 1) / rows;
+          const pg = mk('polygon', {points: [P(u0, v0), P(u1, v0), P(u1, v1), P(u0, v1)].map(p => p.map(n => n.toFixed(1)).join(',')).join(' ')});
           pg.style.setProperty('--d', ms(t0 + FILL - 220 + Math.random() * 220));
-          pg.style.setProperty('--a', (.35 + ((k * 7) % 5) * .1).toFixed(2));   // sombreado plano: cada cara con su tono
+          pg.style.setProperty('--a', (.32 + (((c * 3 + q * 5) % 7) / 6) * .3).toFixed(2));   // sombreado plano: cada cara con su tono
           mesh.append(pg);
-        });
+        }
         const line = (d, cls, del, t) => { const pth = mk('path', {d, class: cls, pathLength: 1}); pth.style.setProperty('--d', ms(del)); if (t) pth.style.setProperty('--t', ms(t)); return pth; };
-        for (let c = 1; c < cols; c++) mesh.append(line(`M${X(c)} ${y}V${y + h}`, 'm', t0 + 120 + c * 20, 380));
-        for (let q = 1; q < rows; q++) mesh.append(line(`M${x} ${Y(q)}H${x + w}`, 'm', t0 + 120 + q * 30, 380));
-        for (let q = 0; q < rows; q++) for (let c = 0; c < cols; c++)
-          mesh.append((c + q) % 2 ? line(`M${X(c)} ${Y(q)}L${X(c + 1)} ${Y(q + 1)}`, 'm', t0 + 260 + (c + q) * 15, 260)
-                                  : line(`M${X(c + 1)} ${Y(q)}L${X(c)} ${Y(q + 1)}`, 'm', t0 + 260 + (c + q) * 15, 260));
+        for (let c = 1; c < cols; c++) mesh.append(line(curve(v => P(c / cols, v)), 'm', t0 + 110 + c * 18, 420));
+        for (let q = 1; q < rows; q++) mesh.append(line(curve(u => P(u, q / rows)), 'm', t0 + 150 + q * 18, 420));
         const k = rad * .4477;
         g.append(line(`M${x + rad} ${y}H${x + w - rad}C${x + w - k} ${y} ${x + w} ${y + k} ${x + w} ${y + rad}V${y + h - rad}C${x + w} ${y + h - k} ${x + w - k} ${y + h} ${x + w - rad} ${y + h}H${x + rad}C${x + k} ${y + h} ${x} ${y + h - k} ${x} ${y + h - rad}V${y + rad}C${x} ${y + k} ${x + k} ${y} ${x + rad} ${y}Z`, 'o', t0, 460));
         [[x, y], [x + w, y], [x + w, y + h], [x, y + h]].forEach(([vx, vy], j) => {
